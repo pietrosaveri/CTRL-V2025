@@ -31,11 +31,11 @@
 ...
 
 ## Team ##
-1. John Doe (Game Designer)
-2. Heath Harvey (Art) 
-3. Zelene Davis (Sound & Music)
-4. Erin Woolery (Developer)
-5. Ebenezer Paul (Developer)
+1. Pietro Saveri (Developer)
+2. Marco Caramazza (Developer)
+3. Simone Rodari (Developer)
+4. Cristian Summa (Developer)
+5. Elisa De Benedettis (Designer)
 
 ## Deadlines ##
 
