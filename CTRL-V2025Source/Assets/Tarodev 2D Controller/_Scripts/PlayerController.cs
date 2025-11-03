@@ -48,9 +48,17 @@ namespace TarodevController
         {
             _frameInput = new FrameInput
             {
-                JumpDown = Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.C),
-                JumpHeld = Input.GetButton("Jump") || Input.GetKey(KeyCode.C),
-                Move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"))
+                JumpDown = Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.L),
+                JumpHeld = Input.GetButton("Jump") || Input.GetKey(KeyCode.L),
+                Move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")),
+                
+                // Checks if the Ctrl key is being pressed
+                CtrlHeld = Input.GetKey(KeyCode.LeftControl),
+                
+                // Checks if the Copy button is clicked
+                Copy = Input.GetKeyDown(KeyCode.C),
+                // Checks if the Paste button is clicked
+                Paste = Input.GetKeyDown(KeyCode.V),
             };
 
             if (_stats.SnapInput)
@@ -63,6 +71,21 @@ namespace TarodevController
             {
                 _jumpToConsume = true;
                 _timeJumpWasPressed = _time;
+            }
+
+            // Handles the Ctrl abilities
+            if (_frameInput.CtrlHeld)
+            {
+                if (_frameInput.Copy)
+                {
+                    // TODO: Add Copy
+                    print("Copied");
+                } else if (_frameInput.Paste)
+                {
+                    // TODO: Paste
+                    print("Pasted");
+                }
+                // TODO: Add Cut and Undo
             }
         }
 
@@ -200,6 +223,14 @@ namespace TarodevController
         public bool JumpDown;
         public bool JumpHeld;
         public Vector2 Move;
+
+        // A boolean values specifying if the Ctrl key is being pressed or not
+        public bool CtrlHeld;
+        
+        // Copy
+        public bool Copy;
+        // Paste
+        public bool Paste;
     }
 
     public interface IPlayerController
