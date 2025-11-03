@@ -10,6 +10,7 @@ namespace TarodevController
     public class PlayerAbilities : MonoBehaviour
     {
         public KeyCode ctrlKey = KeyCode.LeftControl;
+        public KeyCode cmdLKey = KeyCode.LeftCommand;
         
         public KeyCode copyKey = KeyCode.C;
         public KeyCode pasteKey = KeyCode.V;
@@ -21,7 +22,8 @@ namespace TarodevController
         {
             // A Bool value specifying whether the CTRL button is being pressed.
             // Requires a prolonged press.
-            bool ctrlHeld = Input.GetKey(ctrlKey);
+            bool ctrlHeld = Input.GetKey(ctrlKey) || Input.GetKey(cmdLKey);
+            
             // A Bool value specifying whether the Copy button (C) is being pressed
             bool copy = Input.GetKeyDown(copyKey);
             // A Bool value specifying whether the Paste button (V) is being pressed
