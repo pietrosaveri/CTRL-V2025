@@ -1,56 +1,266 @@
 # CTRL-V #
 
-...
+A 2D side-scrolling platformer where you use copy-paste mechanics to manipulate the environment and save an infected computer system.
+
+## Changelog
+
+1.0 base draft to have a starting point
+
+2.0 corrected draft with team
+
+3.0 Final version in markdown
 
 ## Overview and vision statement ##
 
-...
+**CTRL-V** is a 2D side-scrolling platformer where you enter the digital world of your corrupted computer through a newly installed antivirus program called **CTRL-V**. Your goal is to clean infected areas, battle malicious entities unleashed by a rogue digital assistant, and recover corrupted files as rewards for completing each level.
+
+The **core mechanic** is the ability to **copy and paste objects**, allowing you to creatively alter the environment and overcome obstacles.
+
+The shortcuts are your keys to victory: use them wisely to manipulate your surroundings, overcome threats, and restore stability to the system.
 
 ## Gameplay ##
 
-...
+CTRL-V is a 2D platformer.
 
-## Characters (if applicable) ##
+The main movement mechanic is *jumping*. Players press the space bar to jump and move across platforms. No other movement mechanics are currently planned, as the game focuses on environment-altering mechanics.
 
-...
+However, certain environmental interactions may affect movement (e.g., a fan could push the player into the air or allow them to float).
 
-## Story (if applicable) ##
+The core mechanics revolve around the **CTRL** key.
 
-...
+### Core Mechanics
 
-## World (if applicable) ##
+- **CTRL-C (Copy):**
+    - Copies the closest highlighted object in the direction the player is looking.
+    - It can copy environmental items or various other objects.
+    - The player cannot copy an item that has already been pasted.
+    - This action has no cooldown.
+    - It can be used on enemies.
+    - It cannot copy items that are not “reachable”
+- **CTRL-V (Paste):**
+    - Pastes the item currently in the clipboard.
+    - It can only paste inside defined areas, such as on platforms or the ground.
+- **CTRL-X (Cut):**
+    - Cuts and copies an object.
+    - This mechanic has a cooldown.
+    - It can be used on environmental objects.
+    - Can be used on the enemies which are highlighted.
+- **CTRL-Z (Undo):**
+    - Undoes last event
+    - Player events: paste, cut
+    - Enemy events: shot projectiles
+    - Environment events: fallen objects
 
-...
+---
 
-## Media list ## 
+The **CTRL** key triggers these abilities. Based on feedback from the class presentation, we will keep the **CTRL + *key*** control scheme.
 
-...
+To accommodate these actions without using a mouse to select objects, we developed the following implementation.
 
-## Technical specification (if applicable) ## 
+While the **CTRL** key is pressed, items are automatically selected from those in the direction the player is facing (ideally, the closest). Since selection is automatic, we need to ensure the player's action targets the correct object. An on-screen overlay will highlight available targets in different colors while **CTRL** is held (before the second key is pressed).
 
-...
+For example, if the player has all abilities, they will see an item with a red* aura, indicating it can be copied or cut by pressing **C** or **X**. They will also see a blue* preview of the clipboard object in its paste position if they press **V**. Simultaneously, another object may have a yellow* aura, indicating its status will revert to a previous state if the player presses **Z**.
+
+Note: Since controller support is still under consideration, an alternative implementation could use a back trigger (e.g., RT or R2) with the four **ABXY** buttons (or PlayStation equivalent) as the second keys. However, this would require remapping the *jump* action.
+
+(*): Colors have not been decided yet.
+
+---
+### Limitations and restrictions
+
+Some restrictions are needed in order to avoid the player becoming so powerful that there is no challenge in this game.
+
+- **Clipboard:**
+    - The player can hold only **one** object in their copy slot.
+    - Every time a new object is copied, the previous one is overwritten and therefore lost.
+    - Pasting an object does not free the clipboard: objects can be reused.
+    - Cutting an object will also result in a copy, just like the real *cut* action in any OS.
+    - Enemies can also be copied/cut. 
+    In most situations copying an enemy doesn’t have any benefit for the player.
+    Cutting an enemy removes it from the environment but overwrites the clipboard’s current content, introducing a strategic trade-off.
+    - While this is not a puzzle game, level design will prompt the player to plan in advance what to copy/cut in order to progress in the level, and it will also allow multiple solutions to the same problems.
+- **RAM:**
+    - A resource mechanic visualized as a loading bar.
+    - Every time the player pastes an item, the bar increases.
+    - The bar slowly goes down over time.
+    - If the RAM bar is full, the player (only) freezes for less than 1s, everything else continues at normal speed.
+    This is a little “punishment” for players that may abuse of their abilities, introducing an extra challenge in the way the game works.
+    - While the “freeze” will not be too long (timing will need to be decided during play-test), it will be something that leaves the player briefly exposed to dangers.
+    - Players should avoid reaching this punishment state, which means they should not overuse their abilities and plan when and how to use them, or wait for the RAM bar to go down before continuing using their abilities.
+
+### Environment
+
+Possible Items (more to be defined):
+
+- **Fan:** an environment object that can push the player up in the air.
+    - Can be static (fixed to the environment, can’t be moved, copied or cut) or dynamic.
+    - Could be turned on with some environment mechanic (a button, a switch, or something else).
+- **Cable:**
+    - An object that can be used to climb or swing between platforms.
+- **Capacitor:**
+    - Can be found in the environment, it acts as a bomb.
+    - Once the player approaches it, it starts emitting sparks, meaning the countdown has started. After some seconds, it explodes.
+    - The player can copy or cut it, saving it into the clipboard. While in there, the object is “frozen in time”.
+    - Once it’s pasted, it continues the countdown from whatever point it was when it was copied, eventually exploding.
+
+### Enemies
+
+- *Bug :*
+    - An insect-shaped enemy.
+    - Can be found alone or in a group of bugs.
+    - Attaches to the player and, if it stays close for too long, corrupts the item that was stored inside the clipboard, deleting it.
+    - Can pass through “software items”, aka items that were pasted from the player.
+    They can be temporarily blocked by those platforms, but eventually they corrupt it and pass through.
+    - Once they sense the player in their vicinity, they move towards him.
+- *List:*
+    - A long-distance enemy.
+    - Shoots projectiles shaped like `0` and `1`.
+    - Projectiles kill the player instantly on contact.
+- *Trojan:*
+    - An enemy that mimics copyable objects.
+    - If a player copies one of them, one of the following happens (to be decided):
+        1. The player dies / receives harm of some kind (RAM becomes full?)
+        2. The T*rojan* gets copied, but if the player *pastes* it it shows its true look and attacks the player, potentially killing him.
+    - While a *Trojan* will look like other copyable platforms or objects, it will look slightly different, allowing players to recognize it if they pay attention.
+- *Virus :*
+    - An enemy that kills the player on contact.
+- BOSS:
+    - The evil digital assistant.
+
+### No Player Health
+
+There is no health bar, when the player dies the level restarts from the beginning or from a checkpoint.
+
+On death, a BSOD-like screen is shown as the “Game Over” screen.
+
+### Levels
+
+- The player unlocks new abilities as they progress through the levels.
+- Level concepts include:
+    - **LV.1:** Tutorial / BIOS/BOOT - learn movement, CTRL-C, CTRL-V
+    - **LV.2:** file explorer/speedrun - learn CTRL-X
+    - **LV.3:** GPU-themed - Learn CTRL-Z
+    - **LV.4:** A level possibly featuring all the mechanics together.
+    - **BOSS LEVEL:** Marks the end of the game. 
+    Will only be implemented if the team has enough time.
+    The four levels alone should provide 20 minutes of gameplay, as required.
+
+## Characters ##
+
+The player controls an avatar, currently envisioned as an antivirus program
+
+## Story ##
+
+### General description
+
+The player’s computer gets infected by a malware disguised as a digital assistant / AI that starts corrupting and stealing its data.
+To avoid losing all his data, the player downloads an antivirus program. We play as the antivirus’s avatar, moving through the player’s computer and saving it bit by bit from the malware’s corruption.
+
+### Potential cutscenes
+
+**Beginning of the game:**
+Scene in live action where defective machine is being shown being corrupted (possibly with a narrator talking about the events that have unfolded before this moment). 
+
+The user has installed a malevolent digital assistant onto their computer. The digital assistant has begun deleting files and wrecking havoc across the entire platform, and to save their computer the user decides to install an anti-virus named CTRL-V (Control Virus)
+
+The game unfolds as this new application tries to navigate through the system’s corruption, solving it area by area until it can rid the system of the malware.
+
+**Ending of the game:**
+We defeat the digital assistant and the system restarts. As the restart is happening we switch to live action where we see the system starting back up and the normal windows desktop showing.
+
+Possible narrator for the live action sequences of the game.
+
+## World ##
+
+The game world is the internal environment of an infected computer.
+Levels will be themed after different hardware and software components:
+
+- **BIOS/BOOT**:
+    - Acts as a tutorial for the game
+    - Player learns the movement system and the **CTRL C +**  **CTRL V** shortcut.
+- **File Explorer**:
+    - Player learns the **CTRL X** mechanic
+- **GPU**:
+    - Player learns the **CTRL Z**  mechanic
+- **System Core**:
+    - Level where the player has unlocked all the shortcuts.
+- **Desktop**:
+    - If implemented, ends with a boss fight against the Digital Assistant.
+
+## Media list ##
+
+- 2D Controller: https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller
+- **Sprites**
+    - Main character
+    - Enemies
+    - Items
+- **Tiles (see World)**
+    - Foreground
+    - Background
+- **Sounds**
+    - Menu?
+    - Main soundtrack
+    - Actions SFX
+        - Paste
+        - Cut
+        - Jump?
+        - Death
+
+## Technical specification ## 
+
+No specific requirements have been decided yet.
+The game will be a 2D platformer with an art style that is still being decided. 
+
+We don't expect it to be graphically demanding, so hardware requirements should be minimal.
 
 ## Team ##
 1. Pietro Saveri (Developer)
 2. Marco Caramazza (Developer)
 3. Simone Rodari (Developer)
-4. Cristian Summa (Developer)
+4. Cristian Summa (Developer) 
 5. Elisa De Benedettis (Designer)
+
+## Team Meetings ##
+
+### October 21st
+
+- First brainstorming session focused on game mechanics and features.
+- The team came up with the set of key player actions to be implemented, their behaviors and a general idea of how they will be integrated into the level-building phase.
+- Still some doubts on the control assignment for the actions, the team decided to come back on this topic once a playable build allows to playtest the various proposals.
+- Defined a preliminary set of levels, what mechanic they will focus on, and a general idea of the setting that will be used for each.
+- Defined the set of enemies that will populate the game, their behaviors and features.
+- Discussed about ways of limiting the player’s actions so that the game can be balanced and challenging enough. The main topics were *pasting limits* (*cooldown*, *max number of structures*, …), *copying limits, health bar*, *number of copied elements hold in memory* (*RAM* vs *Cache*).
+    
+### Class Presentation (October 28th)
+
+- Presented the project to the whole class
+- Received feedback on the planned mechanics
+- Feedback on ability to *copy enemies*
+- Feedback on ability to *paste objects on top of other (pasted) objects*
+    
+### October 28th
+
+- Discussed the feedback from the class presentation.
+- Revisited what was discussed last time based on new feedback and ideas.
+- Rebalanced both player actions and enemies
+- Introduced first base draft for the story
+
 
 ## Deadlines ##
 
-### Week 1 (October 24 deadline) ###
-- First prototype of the main game mechanic (John Doe, Erin Woolery)
-- First prototype of the second game mechanic (John Doe, Ebenezer Paul)
-- Mood art and sound (Heath Harvey, Zelene Davis)
+### GDD First Submission (November 3rd)
 
-### Team meeting (October 24) ###
-- Ebenezer Paul could not joined; we agreed upon ...
-- All the deadlines were met except the prototype of the second mechanic that Paul could not complete ...
+- Complete and submit the first GDD draft on GitHub.
+    - The GDD is being written in Notion and will be pushed via a commit authored by all group members.
 
-### Week 2 (October 31 deadline) ### 
-- Second iteration of prototype of the main game mechanic (John Doe, Erin Woolery)
-- First prototype of the second game mechanic (John Doe, Ebenezer Paul)
-- Mood art and sound (Heath Harvey, Zelene Davis)
+### First Mechanics and Design (November 18th)
 
-### Week 3 ( ... ) ###
+- **Movement System Prototype:**
+    - Initial implementation of player movement and controls.
+- **Core Mechanics Prototypes:**
+    - **CTRL-C** and **CTRL-V**: First working version of the copy-paste gameplay
+    - **CTRL-X** and **CTRL-Z**: Preliminary implementation (if achievable within the timeframe)
+- **Art Direction and Style Proposals**:
+    - Initial mood and visual style concepts
+    - Early concept arts, if available
+    - Preliminary artistic and technical decisions (e.g. pixel-art resolution, color palette, animation style)
