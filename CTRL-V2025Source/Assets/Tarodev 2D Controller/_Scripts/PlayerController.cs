@@ -15,7 +15,7 @@ namespace TarodevController
     {
         [SerializeField] private ScriptableStats _stats;
         private Rigidbody2D _rb;
-        private BoxCollider2D _col;
+        private CapsuleCollider2D _col;
         private FrameInput _frameInput;
         private Vector2 _frameVelocity;
         private bool _cachedQueryStartInColliders;
@@ -33,7 +33,7 @@ namespace TarodevController
         private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
-            _col = GetComponent<BoxCollider2D>();
+            _col = GetComponent<CapsuleCollider2D>();
 
             _cachedQueryStartInColliders = Physics2D.queriesStartInColliders;
         }
@@ -50,15 +50,7 @@ namespace TarodevController
             {
                 JumpDown = Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.L),
                 JumpHeld = Input.GetButton("Jump") || Input.GetKey(KeyCode.L),
-                Move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")),
-                
-                // Checks if the Ctrl key is being pressed
-                CtrlHeld = Input.GetKey(KeyCode.LeftControl),
-                
-                // Checks if the Copy button is clicked
-                Copy = Input.GetKeyDown(KeyCode.C),
-                // Checks if the Paste button is clicked
-                Paste = Input.GetKeyDown(KeyCode.V),
+                Move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"))
             };
 
             if (_stats.SnapInput)
@@ -71,21 +63,6 @@ namespace TarodevController
             {
                 _jumpToConsume = true;
                 _timeJumpWasPressed = _time;
-            }
-
-            // Handles the Ctrl abilities
-            if (_frameInput.CtrlHeld)
-            {
-                if (_frameInput.Copy)
-                {
-                    // TODO: Add Copy
-                    print("Copied");
-                } else if (_frameInput.Paste)
-                {
-                    // TODO: Paste
-                    print("Pasted");
-                }
-                // TODO: Add Cut and Undo
             }
         }
 
@@ -110,8 +87,8 @@ namespace TarodevController
             Physics2D.queriesStartInColliders = false;
 
             // Ground and Ceiling
-            bool groundHit = Physics2D.BoxCast(_col.bounds.center, _col.size, 0, Vector2.down, _stats.GrounderDistance, ~_stats.PlayerLayer);
-            bool ceilingHit = Physics2D.BoxCast(_col.bounds.center, _col.size, 0, Vector2.up, _stats.GrounderDistance, ~_stats.PlayerLayer);
+            bool groundHit = Physics2D.CapsuleCast(_col.bounds.center, _col.size, _col.direction, 0, Vector2.down, _stats.GrounderDistance, ~_stats.PlayerLayer);
+            bool ceilingHit = Physics2D.CapsuleCast(_col.bounds.center, _col.size, _col.direction, 0, Vector2.up, _stats.GrounderDistance, ~_stats.PlayerLayer);
 
             // Hit a Ceiling
             if (ceilingHit) _frameVelocity.y = Mathf.Min(0, _frameVelocity.y);
@@ -223,14 +200,6 @@ namespace TarodevController
         public bool JumpDown;
         public bool JumpHeld;
         public Vector2 Move;
-
-        // A boolean values specifying if the Ctrl key is being pressed or not
-        public bool CtrlHeld;
-        
-        // Copy
-        public bool Copy;
-        // Paste
-        public bool Paste;
     }
 
     public interface IPlayerController
