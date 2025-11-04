@@ -23,6 +23,11 @@ namespace ActionController
         [SerializeField] private float viewAngle = 45f;
         [SerializeField] private LayerMask copyableMask;
         [SerializeField] private float pasteOffset = 2f;
+        
+        // Overlay in UI to display Targets
+        [SerializeField] private ScreenOverlayFade overlayFade;
+        // A Bool specifying if the overlay is currently visible or not
+        private bool _overlayVisible = false;
 
         // Current facing/look direction
         private Vector2 _lookDirection = Vector2.right;
@@ -47,13 +52,28 @@ namespace ActionController
             if (ctrlHeld)
             {
                 // CTRL is pressed
-                // TODO: Implement hint overlay for Abilities targets
+                
+                // Show the overlay (if not already shown)
+                if (!_overlayVisible)
+                {
+                    overlayFade.FadeIn();
+                    _overlayVisible = !_overlayVisible;
+                }
 
                 // 2nd key
                 if (copy) TryCopy();
                 else if (paste) TryPaste();
                 else if (cut) TryCut();
                 else if (undo) TryUndo();
+            }
+            else
+            {
+                // Hide the overlay (if not already hidden)
+                if (_overlayVisible)
+                {
+                    overlayFade.FadeOut();
+                    _overlayVisible = !_overlayVisible;
+                }
             }
 
             // Look direction
