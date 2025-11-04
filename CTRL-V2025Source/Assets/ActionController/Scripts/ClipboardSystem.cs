@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace ActionController
+namespace ActionController.Scripts
 {
     public class ClipboardSystem : MonoBehaviour
     {

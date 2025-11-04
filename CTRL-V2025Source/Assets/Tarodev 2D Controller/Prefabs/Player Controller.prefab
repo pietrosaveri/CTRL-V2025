@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1544650614272011793}
   - component: {fileID: -3262755934866876359}
   - component: {fileID: 5201826600839852734}
+  - component: {fileID: -2757065733624797016}
   m_Layer: 0
   m_Name: Player Controller
   m_TagString: Untagged
@@ -63,18 +64,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clipboardSystem: {fileID: 0}
+  detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
   ctrlKey: 306
   cmdKey: 310
   copyKey: 99
   pasteKey: 118
   cutKey: 120
   undoKey: 122
-  viewDistance: 5
-  viewAngle: 45
-  copyableMask:
-    serializedVersion: 2
-    m_Bits: 0
-  pasteOffset: 2
 --- !u!50 &1544650614272011793
 Rigidbody2D:
   serializedVersion: 5
@@ -185,6 +181,21 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.75}
   m_Size: {x: 1, y: 1.4}
   m_Direction: 0
+--- !u!114 &-2757065733624797016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa18b96e4f332c544bcc9e739bf64f7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
+  playerTransform: {fileID: 0}
+  overlayFade: {fileID: 0}
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0
