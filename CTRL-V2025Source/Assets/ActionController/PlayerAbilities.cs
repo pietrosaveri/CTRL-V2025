@@ -31,6 +31,9 @@ namespace ActionController
 
         // Current facing/look direction
         private Vector2 _lookDirection = Vector2.right;
+        
+        // Targets
+        private GameObject _copyTarget = null;
 
         private void Awake()
         {
@@ -53,6 +56,24 @@ namespace ActionController
             {
                 // CTRL is pressed
                 
+                // Find the current target in view
+                GameObject newTarget = FindCopyableInView();
+
+                // Handle target transitions
+                if (newTarget != _copyTarget)
+                {
+                    // Unhighlight the previous target (if any)
+                    if (_copyTarget != null)
+                        HighlightTarget(_copyTarget, false);
+
+                    // Update and highlight the new target (if any)
+                    _copyTarget = newTarget;
+                    if (_copyTarget != null)
+                        HighlightTarget(_copyTarget, true);
+                }
+
+
+                
                 // Show the overlay (if not already shown)
                 if (!_overlayVisible)
                 {
@@ -74,6 +95,13 @@ namespace ActionController
                     overlayFade.FadeOut();
                     _overlayVisible = !_overlayVisible;
                 }
+
+                if (_copyTarget != null)
+                {
+                    HighlightTarget(_copyTarget, false);
+                }
+
+                _copyTarget = null;
             }
 
             // Look direction
@@ -85,10 +113,9 @@ namespace ActionController
         // A function that handles the Copy Ability (CTRL-C)
         private void TryCopy()
         {
-            GameObject target = FindCopyableInView();
-            if (target)
+            if (_copyTarget)
             {
-                clipboardSystem.Copy(target);
+                clipboardSystem.Copy(_copyTarget);
             }
             else
             {
@@ -179,5 +206,27 @@ namespace ActionController
             }
         }
         #endregion
+        
+        private void HighlightTarget(GameObject target, bool enable)
+        {
+            if (target != null)
+            {
+                if (enable)
+                {
+                    // Add aura if it doesn't already exist
+                    if (!target.TryGetComponent(out AuraEffect aura))
+                        aura = target.AddComponent<AuraEffect>();
+
+                    aura.SetVisible(true);
+                }
+                else
+                {
+                    // Remove aura when deselecting
+                    if (target.TryGetComponent(out AuraEffect aura))
+                        Destroy(aura);
+                }
+            }
+        }
     }
+
 }
