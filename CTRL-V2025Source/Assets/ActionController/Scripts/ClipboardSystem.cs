@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace ActionController.Scripts
@@ -12,6 +14,8 @@ namespace ActionController.Scripts
         private Vector2 _copiedSize;
         // Track whether the prototype was created by us so we can clean it up when overwritten
         private bool _ownsPrototype;
+        // Track all the actions that we are interested in undoing
+        private Stack<GameObject> _undoSequence = new Stack<GameObject>();
 
         private void Awake()
         {
@@ -90,6 +94,14 @@ namespace ActionController.Scripts
             _copiedObject = proto;
             _ownsPrototype = true;
 
+            // Add a copy of the object to the Undo Stack,
+            GameObject cutObject = Instantiate(target);
+            cutObject.name = target.name + "_Undone";
+            cutObject.SetActive(false);
+            cutObject.tag = "Cut";
+            _undoSequence.Push(cutObject);
+
+            
             // Remove the original from the scene
             Destroy(target);
             Debug.Log($"Cut and copied: {proto.name}");
@@ -147,6 +159,13 @@ namespace ActionController.Scripts
 
             // Instantiate
             GameObject clone = Instantiate(_copiedObject, finalPos, Quaternion.identity);
+            
+            // Add a copy of the object to the Undo Stack,, specifying that now it can be undone since it will be a copy
+            clone.GetComponent<ClipboardCapabilities>().canUndo = true;
+            clone.tag = "Pasted";
+            _undoSequence.Push(clone);
+            //AddToUndoStack(clone, "Pasted");
+            
             // Ensure the pasted instance is active, even if the prototype we cut from is inactive
             if (!clone.activeSelf) clone.SetActive(true);
             clone.name = _copiedObject.name.Replace("_Proto", string.Empty) + "_Copy";
@@ -160,6 +179,37 @@ namespace ActionController.Scripts
             }
             Debug.Log($"Pasted {clone.name} at {finalPos}");
         }
+
+
+        public void Undo()
+        {
+            if (!_undoSequence.Any())
+            {
+                Debug.LogWarning("No undo sequence to undo!");
+                return;
+            }
+            
+            //Pops fromm the stack the oldest object
+            GameObject undoneGO = _undoSequence.Pop();
+            Debug.LogWarning($"Undoing {undoneGO.name}: {undoneGO.tag}");
+            
+            //If the object was pasted it destroys it
+            if (undoneGO.CompareTag("Pasted")) Destroy(undoneGO);
+            //If the object was cut it checks if it was the original
+            else if (undoneGO.CompareTag("Cut"))
+            {
+                undoneGO.SetActive(true);
+                if (undoneGO.GetComponent<ClipboardCapabilities>().canUndo)
+                {
+                    undoneGO.tag = "Pasted";
+                    _undoSequence.Push(undoneGO);
+                }
+                // TODO
+            } //else if (undoneGO.CompareTag("Fallen")) undoneGO.SetActive(true);
+            
+
+        }
+        
 
 
         private void OnDrawGizmosSelected()

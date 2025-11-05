@@ -13,5 +13,8 @@ namespace ActionController.Scripts
 
         [Tooltip("If true, this object can be targeted by CTRL-X cut.")]
         public bool canCut = true;
+        
+        [Tooltip("If true, this object can be targeted by CTRL-Z undone.")] 
+        public bool canUndo = true;
     }
 }

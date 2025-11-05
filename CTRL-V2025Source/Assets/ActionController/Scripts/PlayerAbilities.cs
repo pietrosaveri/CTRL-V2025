@@ -25,7 +25,9 @@ namespace ActionController.Scripts
         private Vector2 _lookDirection = Vector2.right;
         // Targets
         private GameObject _copyTarget;
-    private GameObject _highlighted;
+        private GameObject _highlighted;
+        //Holds actions that occur on screen
+
 
         private void Awake()
         {
@@ -43,7 +45,7 @@ namespace ActionController.Scripts
             bool paste = Input.GetKeyDown(pasteKey);
             bool cut = Input.GetKeyDown(cutKey);
             bool undo = Input.GetKeyDown(undoKey);
-
+            
             if (ctrlHeld)
             {
                 _copyTarget = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
@@ -119,8 +121,7 @@ namespace ActionController.Scripts
         // A function that handles the Undo Ability (CTRL-Z)
         private void TryUndo()
         {
-            print("Undone!");
-            // TODO: Implement undo
+            clipboardSystem.Undo();
         }
 
 
