@@ -25,6 +25,7 @@ namespace ActionController.Scripts
         private Vector2 _lookDirection = Vector2.right;
         // Targets
         private GameObject _copyTarget;
+    private GameObject _highlighted;
 
         private void Awake()
         {
@@ -47,11 +48,19 @@ namespace ActionController.Scripts
             {
                 _copyTarget = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
 
+                // Highlight current target with aura while holding ctrl/cmd
+                UpdateHighlight(_copyTarget);
+
                 // 2nd key
                 if (copy) TryCopy();
                 if (paste) TryPaste();
                 if (cut) TryCut();
                 if (undo) TryUndo();
+            }
+            else
+            {
+                // Hide highlight when not holding ctrl/cmd
+                UpdateHighlight(null);
             }
 
             // Look direction
@@ -63,10 +72,20 @@ namespace ActionController.Scripts
         // A function that handles the Copy Ability (CTRL-C)
         private void TryCopy()
         {
-            if (_copyTarget)
-                clipboardSystem.Copy(_copyTarget);
-            else
+            if (_copyTarget == null)
+            {
                 Debug.Log("No copyable object in view");
+                return;
+            }
+
+            var caps = GetCapabilities(_copyTarget);
+            if (caps != null && !caps.canCopy)
+            {
+                Debug.Log("Target cannot be copied");
+                return;
+            }
+
+            clipboardSystem.Copy(_copyTarget);
         }
 
         // A function that handles the Paste Ability (CTRL-V)
@@ -79,8 +98,22 @@ namespace ActionController.Scripts
         // A function that handles the Cut Ability (CTRL-X)
         private void TryCut()
         {
-            print("Cut!");
-            // TODO: Implement cut
+            if (_copyTarget == null)
+            {
+                Debug.Log("No cuttable object in view");
+                return;
+            }
+
+            var caps = GetCapabilities(_copyTarget);
+            if (caps != null && !caps.canCut)
+            {
+                Debug.Log("Target cannot be cut");
+                return;
+            }
+
+            clipboardSystem.Cut(_copyTarget);
+            // Clear highlight since the object was removed
+            UpdateHighlight(null);
         }
 
         // A function that handles the Undo Ability (CTRL-Z)
@@ -124,6 +157,34 @@ namespace ActionController.Scripts
             }
         }
         #endregion
+
+        // Find capability component on the root or current object
+        private ClipboardCapabilities GetCapabilities(GameObject go)
+        {
+            if (go == null) return null;
+            var caps = go.GetComponent<ClipboardCapabilities>();
+            if (caps != null) return caps;
+            return go.transform.root.GetComponent<ClipboardCapabilities>();
+        }
+
+        // Toggle green aura visibility on the currently targeted object
+        private void UpdateHighlight(GameObject target)
+        {
+            if (_highlighted == target) return;
+
+            if (_highlighted != null)
+            {
+                var prevAura = _highlighted.GetComponent<AuraEffect>();
+                if (prevAura != null) prevAura.SetVisible(false);
+            }
+
+            _highlighted = target;
+            if (_highlighted != null)
+            {
+                var aura = _highlighted.GetComponent<AuraEffect>();
+                if (aura != null) aura.SetVisible(true);
+            }
+        }
     }
 
 }

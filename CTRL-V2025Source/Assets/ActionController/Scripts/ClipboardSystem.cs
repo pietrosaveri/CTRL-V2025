@@ -6,7 +6,12 @@ namespace ActionController.Scripts
     {
         public static ClipboardSystem Instance { get; private set; }
 
+        // Prototype we instantiate from on paste. Can be the original object (copy) or a hidden clone (cut)
         private GameObject _copiedObject;
+        // Cached collider size at copy time for stable placement even if prototype is inactive
+        private Vector2 _copiedSize;
+        // Track whether the prototype was created by us so we can clean it up when overwritten
+        private bool _ownsPrototype;
 
         private void Awake()
         {
@@ -20,8 +25,74 @@ namespace ActionController.Scripts
 
         public void Copy(GameObject target)
         {
+            if (target == null)
+            {
+                Debug.LogWarning("Copy target is null");
+                return;
+            }
+
+            // Clean previous owned prototype, if any
+            CleanupOwnedPrototype();
+
+            var col = target.GetComponent<Collider2D>();
+            if (col == null)
+            {
+                Debug.LogWarning("Target has no Collider2D — cannot copy for paste placement");
+                return;
+            }
+
             _copiedObject = target;
+            _copiedSize = col.bounds.size * 0.98f;
+            _ownsPrototype = false;
             Debug.Log($"Copied: {target.name}");
+        }
+
+        /// <summary>
+        /// Cuts the target: copies it to clipboard and removes it from the scene.
+        /// We capture a hidden prototype so pasting still works after the original is destroyed.
+        /// </summary>
+        public void Cut(GameObject target)
+        {
+            if (target == null)
+            {
+                Debug.LogWarning("Cut target is null");
+                return;
+            }
+
+            var col = target.GetComponent<Collider2D>();
+            if (col == null)
+            {
+                Debug.LogWarning("Target has no Collider2D — cannot cut for paste placement");
+                return;
+            }
+
+            // Clean previous owned prototype, if any
+            CleanupOwnedPrototype();
+
+            // Store size before we destroy the original
+            _copiedSize = col.bounds.size * 0.98f;
+
+            // Create a hidden prototype we can instantiate from later
+            GameObject proto = Instantiate(target);
+            proto.name = target.name + "_Proto";
+            // Keep it inactive so it doesn't affect gameplay; we will still be able to Instantiate from it
+            proto.SetActive(false);
+
+            // Ensure aura is not visible/stored as active on the prototype
+            var protoAura = proto.GetComponent<AuraEffect>();
+            if (protoAura != null) protoAura.SetVisible(false);
+            // Also defensively disable any child named "Aura" copied from the source
+            foreach (var r in proto.GetComponentsInChildren<Transform>(true))
+            {
+                if (r.name == "Aura") r.gameObject.SetActive(false);
+            }
+
+            _copiedObject = proto;
+            _ownsPrototype = true;
+
+            // Remove the original from the scene
+            Destroy(target);
+            Debug.Log($"Cut and copied: {proto.name}");
         }
 
         public void Paste(Vector3 position)
@@ -32,14 +103,18 @@ namespace ActionController.Scripts
                 return;
             }
 
-            Collider2D sourceCollider = _copiedObject.GetComponent<Collider2D>();
-            if (sourceCollider == null)
+            // Use cached size if available, else fall back to reading from prototype
+            Vector2 size = _copiedSize;
+            if (size == Vector2.zero)
             {
-                Debug.LogWarning("Copied object has no collider — can't check overlap!");
-                return;
+                var sourceCollider = _copiedObject.GetComponent<Collider2D>();
+                if (sourceCollider == null)
+                {
+                    Debug.LogWarning("Copied object has no collider — can't check overlap!");
+                    return;
+                }
+                size = sourceCollider.bounds.size * 0.98f;
             }
-
-            Vector2 size = sourceCollider.bounds.size * 0.98f;
 
             // Start by assuming we'll paste at the desired position (temp)
             Vector3 finalPos = position;
@@ -72,7 +147,17 @@ namespace ActionController.Scripts
 
             // Instantiate
             GameObject clone = Instantiate(_copiedObject, finalPos, Quaternion.identity);
-            clone.name = _copiedObject.name + "_Copy";
+            // Ensure the pasted instance is active, even if the prototype we cut from is inactive
+            if (!clone.activeSelf) clone.SetActive(true);
+            clone.name = _copiedObject.name.Replace("_Proto", string.Empty) + "_Copy";
+
+            // Ensure aura is not visible on pasted instance
+            var aura = clone.GetComponent<AuraEffect>();
+            if (aura != null) aura.SetVisible(false);
+            foreach (var r in clone.GetComponentsInChildren<Transform>(true))
+            {
+                if (r.name == "Aura") r.gameObject.SetActive(false);
+            }
             Debug.Log($"Pasted {clone.name} at {finalPos}");
         }
 
@@ -86,6 +171,17 @@ namespace ActionController.Scripts
                 if (col != null)
                     Gizmos.DrawCube(_copiedObject.transform.position, col.bounds.size);
             }
+        }
+
+        private void CleanupOwnedPrototype()
+        {
+            if (_ownsPrototype && _copiedObject != null)
+            {
+                Destroy(_copiedObject);
+            }
+            _ownsPrototype = false;
+            _copiedObject = null;
+            _copiedSize = Vector2.zero;
         }
     }
 }
