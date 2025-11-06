@@ -65,7 +65,7 @@ namespace ActionController.Scripts
         // A function that handles the Copy Ability (CTRL-C)
         private void TryCopy()
         {
-            GameObject target = GetCurrentTarget();
+            GameObject target = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
             if (target == null)
             {
                 Debug.Log("No copyable object in view");
@@ -92,7 +92,7 @@ namespace ActionController.Scripts
         // A function that handles the Cut Ability (CTRL-X)
         private void TryCut()
         {
-            GameObject target = GetCurrentTarget();
+            GameObject target = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
             if (target == null)
             {
                 Debug.Log("No cuttable object in view");
@@ -116,8 +116,19 @@ namespace ActionController.Scripts
             // TODO: Implement undo
         }
 
+        // Find capability component on the root or current object
+        private ClipboardCapabilities GetCapabilities(GameObject go)
+        {
+            if (go == null) return null;
+            var caps = go.GetComponent<ClipboardCapabilities>();
+            if (caps != null) return caps;
+            return go.transform.root.GetComponent<ClipboardCapabilities>();
+        }
 
         #region Gizmo
+        //**************************************************************************************************************
+        // Gizmo
+        //**************************************************************************************************************
         private void OnDrawGizmosSelected()
         {
             // Detection radius: cyan circle
@@ -149,22 +160,8 @@ namespace ActionController.Scripts
                 Gizmos.DrawLine(origin, origin + (Vector3)(dir * distance));
             }
         }
+        //**************************************************************************************************************
         #endregion
-
-        // Get current target from the highlight manager (UI concern handled there)
-        private GameObject GetCurrentTarget()
-        {
-            return highlightManager != null ? highlightManager.CurrentTarget : null;
-        }
-
-        // Find capability component on the root or current object
-        private ClipboardCapabilities GetCapabilities(GameObject go)
-        {
-            if (go == null) return null;
-            var caps = go.GetComponent<ClipboardCapabilities>();
-            if (caps != null) return caps;
-            return go.transform.root.GetComponent<ClipboardCapabilities>();
-        }
     }
 
 }
