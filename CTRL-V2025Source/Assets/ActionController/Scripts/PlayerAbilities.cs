@@ -45,7 +45,11 @@ namespace ActionController.Scripts
 
             if (ctrlHeld)
             {
+                // Update copy target
                 _copyTarget = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
+                // Update paste preview position
+                var startingPosition = transform.position + (Vector3)(_lookDirection * detectSettings.pasteOffset);
+                clipboardSystem.UpdatePastePosition(startingPosition);
 
                 // 2nd key
                 if (copy) TryCopy();
@@ -72,8 +76,7 @@ namespace ActionController.Scripts
         // A function that handles the Paste Ability (CTRL-V)
         private void TryPaste()
         {
-            Vector3 pastePos = transform.position + (Vector3)(_lookDirection * detectSettings.pasteOffset);
-            clipboardSystem.Paste(pastePos);
+            clipboardSystem.Paste();
         }
 
         // A function that handles the Cut Ability (CTRL-X)
