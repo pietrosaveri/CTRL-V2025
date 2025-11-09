@@ -20,17 +20,6 @@ namespace UI.Scripts
         private Vector2 _lookDirection = Vector2.right;
         // Targets
         private GameObject _currentTarget;
-
-        private void Awake()
-        {
-            // Se non è assegnato nell’Inspector, lo trova automaticamente
-            if (playerTransform == null)
-            {
-                PlayerAbilities player = FindFirstObjectByType<PlayerAbilities>();
-                if (player != null)
-                    playerTransform = player.transform;
-            }
-        }
         
         private void Update()
         {
