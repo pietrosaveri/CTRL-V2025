@@ -46,7 +46,7 @@ namespace ActionController.Scripts
             bool paste = Input.GetKeyDown(pasteKey);
             bool cut = Input.GetKeyDown(cutKey);
             bool undo = Input.GetKeyDown(undoKey);
-
+            
             if (ctrlHeld)
             {
                 // Update copy target
@@ -117,8 +117,7 @@ namespace ActionController.Scripts
         // A function that handles the Undo Ability (CTRL-Z)
         private void TryUndo()
         {
-            print("Undone!");
-            // TODO: Implement undo
+            clipboardSystem.Undo();
         }
 
         // Find capability component on the root or current object
