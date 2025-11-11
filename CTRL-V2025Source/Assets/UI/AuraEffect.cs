@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AuraEffect : MonoBehaviour
 {
-    [SerializeField] private Color auraColor = new Color(0.5f, 1f, 0.5f);
+    [SerializeField] public Color auraColor = new Color(0.5f, 1f, 0.5f);
     [SerializeField] private float auraScale = 1.15f;
     [SerializeField] private int auraSortingOffset = -1;
 

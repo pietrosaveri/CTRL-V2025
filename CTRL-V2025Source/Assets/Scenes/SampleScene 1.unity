@@ -1116,6 +1116,18 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 1185140216}
+    - target: {fileID: -2311132033582877753, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: detectSettings
+      value: 
+      objectReference: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
+    - target: {fileID: -2311132033582877753, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: clipboardSystem
+      value: 
+      objectReference: {fileID: 1185140227}
+    - target: {fileID: -2311132033582877753, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: playerTransform
+      value: 
+      objectReference: {fileID: 1185140216}
     - target: {fileID: 1544650614272011793, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_AngularDamping
       value: 0.05
@@ -1130,7 +1142,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.8
+      value: 2.08
       objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1181,11 +1193,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 685889309}
     - target: {fileID: 4585781665682239449, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: clipboardSystem
+      value: 
+      objectReference: {fileID: 1185140227}
+    - target: {fileID: 4585781665682239449, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: copyableMask.m_Bits
       value: 64
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 1544650614272011794, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+    - {fileID: 0}
     m_RemovedGameObjects:
     - {fileID: 2969068313184073011, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
     m_AddedGameObjects: []

@@ -21,6 +21,11 @@ namespace UI.Scripts
         // Targets
         private GameObject _currentTarget;
 
+        /// <summary>
+        /// Publicly accessible current target for other systems (e.g., PlayerAbilities)
+        /// </summary>
+        public GameObject CurrentTarget => _currentTarget;
+
         private void Awake()
         {
             // Se non è assegnato nell’Inspector, lo trova automaticamente
