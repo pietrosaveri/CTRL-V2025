@@ -1,6 +1,7 @@
 using ActionController.Scripts;
 using ActionController.Settings;
 using UnityEngine;
+using UI.Scripts;
 
 namespace ActionController.Scripts
 {
@@ -12,6 +13,7 @@ namespace ActionController.Scripts
         // Actions script
         [SerializeField] private ClipboardSystem clipboardSystem;
         [SerializeField] private DetectSettings detectSettings;
+        [SerializeField] private CopyHighlightManager highlightManager;
 
         // Actions
         [SerializeField] private KeyCode ctrlKey = KeyCode.LeftControl;
@@ -29,7 +31,11 @@ namespace ActionController.Scripts
         private void Awake()
         {
             if (clipboardSystem == null)
-                clipboardSystem = gameObject.AddComponent<ClipboardSystem>();
+                clipboardSystem = FindFirstObjectByType<ClipboardSystem>();
+            
+            // Find highlight manager if not assigned
+            if (highlightManager == null)
+                highlightManager = FindFirstObjectByType<CopyHighlightManager>();
         }
 
         // Checks input
@@ -42,7 +48,7 @@ namespace ActionController.Scripts
             bool paste = Input.GetKeyDown(pasteKey);
             bool cut = Input.GetKeyDown(cutKey);
             bool undo = Input.GetKeyDown(undoKey);
-
+            
             if (ctrlHeld)
             {
                 // Update copy target
@@ -67,10 +73,20 @@ namespace ActionController.Scripts
         // A function that handles the Copy Ability (CTRL-C)
         private void TryCopy()
         {
-            if (_copyTarget)
-                clipboardSystem.Copy(_copyTarget);
-            else
+            if (_copyTarget == null)
+            {
                 Debug.Log("No copyable object in view");
+                return;
+            }
+
+            var caps = GetCapabilities(_copyTarget);
+            if (caps != null && !caps.canCopy)
+            {
+                Debug.Log("Target cannot be copied");
+                return;
+            }
+
+            clipboardSystem.Copy(_copyTarget);
         }
 
         // A function that handles the Paste Ability (CTRL-V)
@@ -82,19 +98,41 @@ namespace ActionController.Scripts
         // A function that handles the Cut Ability (CTRL-X)
         private void TryCut()
         {
-            print("Cut!");
-            // TODO: Implement cut
+            if (_copyTarget == null)
+            {
+                Debug.Log("No cuttable object in view");
+                return;
+            }
+
+            var caps = GetCapabilities(_copyTarget);
+            if (caps != null && !caps.canCut)
+            {
+                Debug.Log("Target cannot be cut");
+                return;
+            }
+
+            clipboardSystem.Cut(_copyTarget);
         }
 
         // A function that handles the Undo Ability (CTRL-Z)
         private void TryUndo()
         {
-            print("Undone!");
-            // TODO: Implement undo
+            clipboardSystem.Undo();
         }
 
+        // Find capability component on the root or current object
+        private ClipboardCapabilities GetCapabilities(GameObject go)
+        {
+            if (go == null) return null;
+            var caps = go.GetComponent<ClipboardCapabilities>();
+            if (caps != null) return caps;
+            return go.transform.root.GetComponent<ClipboardCapabilities>();
+        }
 
         #region Gizmo
+        //**************************************************************************************************************
+        // Gizmo
+        //**************************************************************************************************************
         private void OnDrawGizmosSelected()
         {
             // Detection radius: cyan circle
@@ -126,6 +164,7 @@ namespace ActionController.Scripts
                 Gizmos.DrawLine(origin, origin + (Vector3)(dir * distance));
             }
         }
+        //**************************************************************************************************************
         #endregion
     }
 
