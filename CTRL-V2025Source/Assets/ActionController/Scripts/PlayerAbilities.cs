@@ -1,6 +1,7 @@
 using ActionController.Scripts;
 using ActionController.Settings;
 using UnityEngine;
+using UI.Scripts;
 
 namespace ActionController.Scripts
 {
@@ -12,6 +13,7 @@ namespace ActionController.Scripts
         // Actions script
         [SerializeField] private ClipboardSystem clipboardSystem;
         [SerializeField] private DetectSettings detectSettings;
+        [SerializeField] private CopyHighlightManager highlightManager;
 
         // Actions
         [SerializeField] private KeyCode ctrlKey = KeyCode.LeftControl;
@@ -23,16 +25,15 @@ namespace ActionController.Scripts
 
         // Current facing/look direction
         private Vector2 _lookDirection = Vector2.right;
-        // Targets
-        private GameObject _copyTarget;
-        private GameObject _highlighted;
-        //Holds actions that occur on screen
-
 
         private void Awake()
         {
             if (clipboardSystem == null)
                 clipboardSystem = gameObject.AddComponent<ClipboardSystem>();
+            
+            // Find highlight manager if not assigned
+            if (highlightManager == null)
+                highlightManager = FindFirstObjectByType<CopyHighlightManager>();
         }
 
         // Checks input
@@ -48,21 +49,17 @@ namespace ActionController.Scripts
             
             if (ctrlHeld)
             {
+                // Update copy target
                 _copyTarget = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
-
-                // Highlight current target with aura while holding ctrl/cmd
-                UpdateHighlight(_copyTarget);
+                // Update paste preview position
+                var startingPosition = transform.position + (Vector3)(_lookDirection * detectSettings.pasteOffset);
+                clipboardSystem.UpdatePastePosition(startingPosition);
 
                 // 2nd key
                 if (copy) TryCopy();
                 if (paste) TryPaste();
                 if (cut) TryCut();
                 if (undo) TryUndo();
-            }
-            else
-            {
-                // Hide highlight when not holding ctrl/cmd
-                UpdateHighlight(null);
             }
 
             // Look direction
@@ -74,48 +71,47 @@ namespace ActionController.Scripts
         // A function that handles the Copy Ability (CTRL-C)
         private void TryCopy()
         {
-            if (_copyTarget == null)
+            GameObject target = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
+            if (target == null)
             {
                 Debug.Log("No copyable object in view");
                 return;
             }
 
-            var caps = GetCapabilities(_copyTarget);
+            var caps = GetCapabilities(target);
             if (caps != null && !caps.canCopy)
             {
                 Debug.Log("Target cannot be copied");
                 return;
             }
 
-            clipboardSystem.Copy(_copyTarget);
+            clipboardSystem.Copy(target);
         }
 
         // A function that handles the Paste Ability (CTRL-V)
         private void TryPaste()
         {
-            Vector3 pastePos = transform.position + (Vector3)(_lookDirection * detectSettings.pasteOffset);
-            clipboardSystem.Paste(pastePos);
+            clipboardSystem.Paste();
         }
 
         // A function that handles the Cut Ability (CTRL-X)
         private void TryCut()
         {
-            if (_copyTarget == null)
+            GameObject target = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
+            if (target == null)
             {
                 Debug.Log("No cuttable object in view");
                 return;
             }
 
-            var caps = GetCapabilities(_copyTarget);
+            var caps = GetCapabilities(target);
             if (caps != null && !caps.canCut)
             {
                 Debug.Log("Target cannot be cut");
                 return;
             }
 
-            clipboardSystem.Cut(_copyTarget);
-            // Clear highlight since the object was removed
-            UpdateHighlight(null);
+            clipboardSystem.Cut(target);
         }
 
         // A function that handles the Undo Ability (CTRL-Z)
@@ -124,8 +120,19 @@ namespace ActionController.Scripts
             clipboardSystem.Undo();
         }
 
+        // Find capability component on the root or current object
+        private ClipboardCapabilities GetCapabilities(GameObject go)
+        {
+            if (go == null) return null;
+            var caps = go.GetComponent<ClipboardCapabilities>();
+            if (caps != null) return caps;
+            return go.transform.root.GetComponent<ClipboardCapabilities>();
+        }
 
         #region Gizmo
+        //**************************************************************************************************************
+        // Gizmo
+        //**************************************************************************************************************
         private void OnDrawGizmosSelected()
         {
             // Detection radius: cyan circle
@@ -157,35 +164,8 @@ namespace ActionController.Scripts
                 Gizmos.DrawLine(origin, origin + (Vector3)(dir * distance));
             }
         }
+        //**************************************************************************************************************
         #endregion
-
-        // Find capability component on the root or current object
-        private ClipboardCapabilities GetCapabilities(GameObject go)
-        {
-            if (go == null) return null;
-            var caps = go.GetComponent<ClipboardCapabilities>();
-            if (caps != null) return caps;
-            return go.transform.root.GetComponent<ClipboardCapabilities>();
-        }
-
-        // Toggle green aura visibility on the currently targeted object
-        private void UpdateHighlight(GameObject target)
-        {
-            if (_highlighted == target) return;
-
-            if (_highlighted != null)
-            {
-                var prevAura = _highlighted.GetComponent<AuraEffect>();
-                if (prevAura != null) prevAura.SetVisible(false);
-            }
-
-            _highlighted = target;
-            if (_highlighted != null)
-            {
-                var aura = _highlighted.GetComponent<AuraEffect>();
-                if (aura != null) aura.SetVisible(true);
-            }
-        }
     }
 
 }
