@@ -25,6 +25,9 @@ namespace UI.Scripts
                 PlayerAbilities player = FindFirstObjectByType<PlayerAbilities>();
                 if (player != null)
                     playerTransform = player.transform;
+                
+                if (clipboardSystem == null)
+                    clipboardSystem = FindFirstObjectByType<ClipboardSystem>();
             }
             
             _preview =  new GameObject("Paste Preview");
@@ -37,7 +40,7 @@ namespace UI.Scripts
             if (ctrlHeld)
             {
                 // Retrieve the object from the clipboard
-                GameObject copiedObject = clipboardSystem.copiedObject;
+                GameObject copiedObject = clipboardSystem._copiedObject;
 
                 if (copiedObject != null)
                 {

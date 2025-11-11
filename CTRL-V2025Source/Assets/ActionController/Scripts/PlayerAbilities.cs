@@ -25,11 +25,13 @@ namespace ActionController.Scripts
 
         // Current facing/look direction
         private Vector2 _lookDirection = Vector2.right;
+        // Targets
+        private GameObject _copyTarget;
 
         private void Awake()
         {
             if (clipboardSystem == null)
-                clipboardSystem = gameObject.AddComponent<ClipboardSystem>();
+                clipboardSystem = FindFirstObjectByType<ClipboardSystem>();
             
             // Find highlight manager if not assigned
             if (highlightManager == null)
@@ -71,21 +73,20 @@ namespace ActionController.Scripts
         // A function that handles the Copy Ability (CTRL-C)
         private void TryCopy()
         {
-            GameObject target = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
-            if (target == null)
+            if (_copyTarget == null)
             {
                 Debug.Log("No copyable object in view");
                 return;
             }
 
-            var caps = GetCapabilities(target);
+            var caps = GetCapabilities(_copyTarget);
             if (caps != null && !caps.canCopy)
             {
                 Debug.Log("Target cannot be copied");
                 return;
             }
 
-            clipboardSystem.Copy(target);
+            clipboardSystem.Copy(_copyTarget);
         }
 
         // A function that handles the Paste Ability (CTRL-V)
@@ -97,21 +98,20 @@ namespace ActionController.Scripts
         // A function that handles the Cut Ability (CTRL-X)
         private void TryCut()
         {
-            GameObject target = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
-            if (target == null)
+            if (_copyTarget == null)
             {
                 Debug.Log("No cuttable object in view");
                 return;
             }
 
-            var caps = GetCapabilities(target);
+            var caps = GetCapabilities(_copyTarget);
             if (caps != null && !caps.canCut)
             {
                 Debug.Log("Target cannot be cut");
                 return;
             }
 
-            clipboardSystem.Cut(target);
+            clipboardSystem.Cut(_copyTarget);
         }
 
         // A function that handles the Undo Ability (CTRL-Z)
