@@ -15,7 +15,7 @@ namespace ActionController.Scripts
         public static ClipboardSystem Instance { get; private set; }
 
         // Prototype we instantiate from on paste. Can be the original object (copy) or a hidden clone (cut)
-        public GameObject _copiedObject;
+        public GameObject copiedObject;
         // Cached collider size at copy time for stable placement even if prototype is inactive
         private Vector2 _copiedSize;
         // Track whether the prototype was created by us so we can clean it up when overwritten
@@ -36,10 +36,10 @@ namespace ActionController.Scripts
 
         public void UpdatePastePosition(Vector3 startingPosition)
         {
-            if (_copiedObject != null)
+            if (copiedObject != null)
             {
 
-                Collider2D sourceCollider = _copiedObject.GetComponent<Collider2D>();
+                Collider2D sourceCollider = copiedObject.GetComponent<Collider2D>();
                 if (sourceCollider == null)
                 {
                     Debug.LogWarning("Copied object has no collider — can't check overlap!");
@@ -99,7 +99,7 @@ namespace ActionController.Scripts
                 return;
             }
 
-            _copiedObject = target;
+            copiedObject = target;
             _copiedSize = col.bounds.size * 0.98f;
             _ownsPrototype = false;
             Debug.Log($"Copied: {target.name}");
@@ -146,7 +146,7 @@ namespace ActionController.Scripts
                 if (r.name == "Aura") r.gameObject.SetActive(false);
             }
 
-            _copiedObject = proto;
+            copiedObject = proto;
             _ownsPrototype = true;
 
             // Add a copy of the object to the Undo Stack,
@@ -164,7 +164,7 @@ namespace ActionController.Scripts
 
         public void Paste()
         {
-            if (_copiedObject == null)
+            if (copiedObject == null)
             {
                 Debug.LogWarning("Nothing copied to paste!");
                 return;
@@ -177,7 +177,7 @@ namespace ActionController.Scripts
             }
 
             // Instantiate
-            GameObject clone = Instantiate(_copiedObject, pastePosition, Quaternion.identity);
+            GameObject clone = Instantiate(copiedObject, pastePosition, Quaternion.identity);
             
             // Add a copy of the object to the Undo Stack, specifying that now it can be undone since it will be a copy
             clone.GetComponent<ClipboardCapabilities>().canUndo = true;
@@ -187,7 +187,7 @@ namespace ActionController.Scripts
             
             // Ensure the pasted instance is active, even if the prototype we cut from is inactive
             if (!clone.activeSelf) clone.SetActive(true);
-            clone.name = _copiedObject.name.Replace("_Proto", string.Empty) + "_Copy";
+            clone.name = copiedObject.name.Replace("_Proto", string.Empty) + "_Copy";
 
             // Ensure aura is not visible on pasted instance
             var aura = clone.GetComponent<AuraEffect>();
@@ -233,23 +233,23 @@ namespace ActionController.Scripts
 
         private void OnDrawGizmosSelected()
         {
-            if (_copiedObject != null)
+            if (copiedObject != null)
             {
                 Gizmos.color = new Color(0f, 1f, 1f, 0.25f);
-                Collider2D col = _copiedObject.GetComponent<Collider2D>();
+                Collider2D col = copiedObject.GetComponent<Collider2D>();
                 if (col != null)
-                    Gizmos.DrawCube(_copiedObject.transform.position, col.bounds.size);
+                    Gizmos.DrawCube(copiedObject.transform.position, col.bounds.size);
             }
         }
 
         private void CleanupOwnedPrototype()
         {
-            if (_ownsPrototype && _copiedObject != null)
+            if (_ownsPrototype && copiedObject != null)
             {
-                Destroy(_copiedObject);
+                Destroy(copiedObject);
             }
             _ownsPrototype = false;
-            _copiedObject = null;
+            copiedObject = null;
             _copiedSize = Vector2.zero;
         }
     }

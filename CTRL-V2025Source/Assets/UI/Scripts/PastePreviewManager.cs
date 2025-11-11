@@ -40,7 +40,7 @@ namespace UI.Scripts
             if (ctrlHeld)
             {
                 // Retrieve the object from the clipboard
-                GameObject copiedObject = clipboardSystem._copiedObject;
+                GameObject copiedObject = clipboardSystem.copiedObject;
 
                 if (copiedObject != null)
                 {
