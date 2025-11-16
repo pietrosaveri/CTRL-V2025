@@ -6,7 +6,7 @@ public class RamSystem : MonoBehaviour
     [SerializeField] private RamSettings settings;
     
     // The RAM bar
-    private float _ramCapacity;
+    public float RamCapacity { get; private set; }
     
     // A boolean value that signals whether the RAM is in the CRITICAL STATE
     public bool IsCritical { get; private set; }
@@ -14,17 +14,17 @@ public class RamSystem : MonoBehaviour
     void Start()
     {
         // Initializes the RAM to the specified initial value
-        _ramCapacity = settings.initialRam;
+        RamCapacity = settings.initialRam;
     }
 
     void Update()
     {
         // Decrements the RAM at each frame
-        _ramCapacity -= settings.decreasePerSecond * Time.deltaTime;
-        _ramCapacity = Mathf.Clamp(_ramCapacity, 0f, 100f);
+        RamCapacity -= settings.decreasePerSecond * Time.deltaTime;
+        RamCapacity = Mathf.Clamp(RamCapacity, 0f, 100f);
         
         // Checks if it's in the CRITICAL STATE
-        IsCritical = _ramCapacity >= settings.criticalThreshold;
+        IsCritical = RamCapacity >= settings.criticalThreshold;
     }
     
     public enum Ability
@@ -43,13 +43,13 @@ public class RamSystem : MonoBehaviour
     {
         switch (type)
         {
-            case Ability.Copy: _ramCapacity += settings.copyCost; break;
-            case Ability.Paste: _ramCapacity += settings.pasteCost; break;
-            case Ability.Cut: _ramCapacity += settings.cutCost;  break;
-            case Ability.Undo: _ramCapacity += settings.undoCost;  break;
+            case Ability.Copy: RamCapacity += settings.copyCost; break;
+            case Ability.Paste: RamCapacity += settings.pasteCost; break;
+            case Ability.Cut: RamCapacity += settings.cutCost;  break;
+            case Ability.Undo: RamCapacity += settings.undoCost;  break;
         }
         
         // Make sure RAM doesn't go beyond 100%
-        _ramCapacity = Mathf.Clamp(_ramCapacity, 0f, 100f);
+        RamCapacity = Mathf.Clamp(RamCapacity, 0f, 100f);
     }
 }
