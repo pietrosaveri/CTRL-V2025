@@ -418,6 +418,26 @@ MonoBehaviour:
   topThreshold: 3
   bottomThreshold: 1
   additionalOffset: {x: 0, y: 0.2, z: -10}
+--- !u!1 &535792426 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4945615262339569314, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+  m_PrefabInstance: {fileID: 1659806557}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &535792428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 535792426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46434ca38e2afdbc0b982a2e89e18ba3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  settings: {fileID: 11400000, guid: 895ecce2b6d75e8d19e1801822456803, type: 2}
+  ramSystem: {fileID: 1185140236}
+  ramBar: {fileID: 1265985830}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1113,6 +1133,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   settings: {fileID: 11400000, guid: cf86d107f1edfc3cfb4300a71fd2d7ab, type: 2}
+--- !u!114 &1185140236 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7581463029409313518, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+  m_PrefabInstance: {fileID: 977706447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489725820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a70521cbcd5fc57db1686991769480d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1265985830 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8914885784548565982, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+  m_PrefabInstance: {fileID: 1659806557}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1653987057
 GameObject:
   m_ObjectHideFlags: 0
@@ -1343,6 +1385,10 @@ PrefabInstance:
       propertyPath: clipboard
       value: 
       objectReference: {fileID: 1185140227}
+    - target: {fileID: 8914885784548565982, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_FillAmount
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9072042760529210054, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_Name
       value: UI
@@ -1350,7 +1396,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4945615262339569314, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 535792428}
   m_SourcePrefab: {fileID: 100100000, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
 --- !u!1 &1923255600
 GameObject:
