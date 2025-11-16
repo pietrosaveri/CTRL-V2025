@@ -12,7 +12,7 @@ public static class DetectUtils
         if (settings == null) return null;
 
         Collider2D[] hits = Physics2D.OverlapCircleAll(origin, settings.viewDistance, settings.copyableMask);
-        Debug.Log("Hits found (in circle): " + hits.Length);
+        //Debug.Log("Hits found (in circle): " + hits.Length);
 
         GameObject nearest = null;
         float bestDist = Mathf.Infinity;
@@ -38,7 +38,7 @@ public static class DetectUtils
             }
         }
 
-        Debug.Log("Objects in vision cone: " + countInView);
+        //Debug.Log("Objects in vision cone: " + countInView);
         return nearest;
     }
 }

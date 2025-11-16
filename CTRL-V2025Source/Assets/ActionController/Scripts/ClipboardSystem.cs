@@ -79,6 +79,7 @@ namespace ActionController.Scripts
 
             CleanupOwnedPrototype();
             _copiedSize = col.bounds.size * 0.98f;
+            Debug.Log("Size "+ _copiedSize);
 
             GameObject proto = Instantiate(target);
             proto.name = target.name + "_Proto";
@@ -107,8 +108,6 @@ namespace ActionController.Scripts
                     Debug.LogWarning("Copied object has no cached size — can't check overlap!");
                     return;
                 }
-
-                Vector2 size = _copiedSize;
                 
                 // Try to find a valid position using a search pattern
                 Vector3? validPos = FindValidPastePosition(origin, lookDirection, settings);
@@ -121,61 +120,65 @@ namespace ActionController.Scripts
             }
         }
 
-        /// <summary>
-        /// Finds a valid position in the direction the player is looking.
-        /// Places the object above the floor or above any object already present, 
-        /// or below the player if in the air.
-        /// Returns null if no valid position is available.
-        /// </summary>
         public Vector3? FindValidPastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
         {
             if (_copiedObject == null) return null;
 
-            Collider2D col = _copiedObject.GetComponent<Collider2D>();
-            if (col == null) return null;
-
-            Vector2 size = col.bounds.size;
-
-            // Base horizontal paste position
+            Vector2 size = _copiedSize;
             Vector3 pastePos = origin + (Vector3)(lookDirection.normalized * settings.pasteOffset);
 
-            // Cast down to find floor or object below
-            RaycastHit2D hitDown = Physics2D.Raycast(pastePos + Vector3.up * 10f, Vector2.down, 50f, ~0);
+            // Punto di partenza del raycast
+            Vector3 rayStart = pastePos + Vector3.up * 10f;
+
+            // Raycast verso il basso per trovare terreno o oggetti sotto
+            RaycastHit2D hitDown = Physics2D.Raycast(rayStart, Vector2.down, 50f, ~0);
             if (hitDown.collider != null && !hitDown.collider.isTrigger)
-            {
-                Debug.Log("Size" + size.y);
                 pastePos.y = hitDown.point.y + size.y / 2f;
-            }
             else
             {
-                // If no ground below, cast up a little to see if we can place it in air
+                // Se non trova nulla sotto, prova verso l’alto
                 RaycastHit2D hitUp = Physics2D.Raycast(pastePos, Vector2.up, 50f, ~0);
                 if (hitUp.collider != null && !hitUp.collider.isTrigger)
-                {
-                    Debug.Log("Size" + size.y);
                     pastePos.y = hitUp.point.y - size.y / 2f;
-                }
                 else
-                {
-                    return null; // Nothing to place on or under
-                }
+                    return null; // niente dove piazzare
             }
 
-            // Check for overlap at paste position
+            // Calcola distanza tra inizio raycast e punto finale
+            float distance = Vector3.Distance(rayStart, pastePos);
+            float minDistance = size.y * 0.5f;
+            if (distance < minDistance)
+                return null; // troppo vicino, non piazzare
+
+            // Controllo overlap con altri oggetti
             Collider2D[] overlaps = Physics2D.OverlapBoxAll(pastePos, size, 0f);
+
+            bool validPosition = true;
+
             foreach (Collider2D o in overlaps)
             {
                 if (o.isTrigger) continue;
 
-                // Stack max one object above
                 float topY = o.bounds.max.y + size.y / 2f + 0.01f;
-                
-                pastePos.y = topY;
-                break;
+
+                // Se l'oggetto di fianco è più alto del punto di partenza del ray, invalida la posizione
+                if (o.bounds.max.y > rayStart.y)
+                {
+                    validPosition = false;
+                    break;
+                }
+
+                if (topY > pastePos.y)
+                    pastePos.y = topY;
             }
+
+            if (!validPosition)
+                return null;
 
             return pastePos;
         }
+
+
 
 
 
