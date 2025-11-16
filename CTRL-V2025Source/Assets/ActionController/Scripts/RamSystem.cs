@@ -51,5 +51,7 @@ public class RamSystem : MonoBehaviour
         
         // Make sure RAM doesn't go beyond 100%
         RamCapacity = Mathf.Clamp(RamCapacity, 0f, 100f);
+        
+        print($"Ram at {RamCapacity}%");
     }
 }

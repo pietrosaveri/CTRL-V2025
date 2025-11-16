@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,23 +17,20 @@ public class UIRamBarManager : MonoBehaviour
     private float _targetCapacity;
     private float _currentCapacity;
     private bool _isCritical;
-    
-    void Start()
+
+    private void Start()
     {
         if (ramBar != null)
             ramBar.fillAmount = ramSystem.RamCapacity / 100f;
     }
-    
-    
+
+
     // Update is called once per frame
     void Update()
     {
-        print(ramSystem.RamCapacity);
-        
         // Read values
         _isCritical = ramSystem.IsCritical;
-        _currentCapacity = ramSystem.RamCapacity;
-        // Target fill based on RAM percentage
+        _currentCapacity = ramBar.fillAmount;
         _targetCapacity = ramSystem.RamCapacity / 100f;
 
         // Determine speed depending on increase or decrease
@@ -47,13 +45,14 @@ public class UIRamBarManager : MonoBehaviour
         var color = GetBarColor();
         
         // Update the Image's color
-        ramBar.color = color;
+        //ramBar.color = color;
+        ramBar.color = Color.Lerp(ramBar.color, color, Time.deltaTime * speed);
     }
     
     // Calculates the appropriate color for the GUI
     private Color GetBarColor()
     {
-        var visualPercent = ramBar.fillAmount * 100f;
+        var visualPercent = _currentCapacity * 100f;
         
         if (_isCritical)
             return settings.criticalBarColor;

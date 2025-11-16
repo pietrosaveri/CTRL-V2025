@@ -13,6 +13,8 @@ namespace ActionController.Scripts
     public class ClipboardSystem : MonoBehaviour
     {
         public static ClipboardSystem Instance { get; private set; }
+        
+        [SerializeField] private RamSystem ramSystem;
 
         // Prototype we instantiate from on paste. Can be the original object (copy) or a hidden clone (cut)
         public GameObject copiedObject;
@@ -103,6 +105,9 @@ namespace ActionController.Scripts
             _copiedSize = col.bounds.size * 0.98f;
             _ownsPrototype = false;
             Debug.Log($"Copied: {target.name}");
+            
+            // Add Copy cost to RAM
+            ramSystem.IncrementRam(RamSystem.Ability.Copy);
         }
 
         /// <summary>
@@ -160,6 +165,9 @@ namespace ActionController.Scripts
             // Remove the original from the scene
             Destroy(target);
             Debug.Log($"Cut and copied: {proto.name}");
+            // Add Cut cost to RAM
+            ramSystem.IncrementRam(RamSystem.Ability.Cut);
+            
         }
 
         public void Paste()
@@ -197,6 +205,9 @@ namespace ActionController.Scripts
                 if (r.name == "Aura") r.gameObject.SetActive(false);
             }
             Debug.Log($"Pasted {clone.name} at {pastePosition}");
+            
+            // Add Paste cost to RAM
+            ramSystem.IncrementRam(RamSystem.Ability.Paste);
         }
 
 
@@ -226,7 +237,8 @@ namespace ActionController.Scripts
                 // TODO
             } //else if (undoneGO.CompareTag("Fallen")) undoneGO.SetActive(true);
             
-
+            // Add Undo cost to RAM
+            ramSystem.IncrementRam(RamSystem.Ability.Undo);
         }
         
 
