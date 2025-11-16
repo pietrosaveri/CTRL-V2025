@@ -32,6 +32,11 @@ namespace ActionController.Settings
         [Range(0f, 100f)]
         public float decreasePerSecond = 10f;
         
+        [Header("Initial State")]
+        [Tooltip("How much RAM is filled at the beginning")]
+        [Range(0f, 100f)]
+        public float initialRam = 0f;
+        
         [Header("Critical State")]
         [Tooltip("How much RAM needs to be filled to trigger the CRITICAL STATE")]
         [Range(0f, 100f)]
