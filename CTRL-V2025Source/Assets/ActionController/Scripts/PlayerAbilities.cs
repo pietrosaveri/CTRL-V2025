@@ -91,7 +91,7 @@ namespace ActionController.Scripts
         // A function that handles the Paste Ability (CTRL-V)
         private void TryPaste()
         {
-            if (_copyTarget == null && clipboardSystem.copiedObject == null)
+            if (clipboardSystem.copiedObject == null)
             {
                 Debug.Log("Nothing to paste");
                 return;
