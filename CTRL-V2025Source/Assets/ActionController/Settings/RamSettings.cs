@@ -28,12 +28,13 @@ namespace ActionController.Settings
 
 
         [Header("Automatic Decrease")]
-        [Tooltip("RAM drained automatically over time (0–100). Interpreted as amount lost per 'timeUnit'.")]
+        [Tooltip("RAM drained automatically over 1 second of time.")]
         [Range(0f, 100f)]
-        public float autoDecrease = 10f;
-
-        [Tooltip("The amount of real-world seconds before each auto-decrease tick (e.g. 0.2 = 5 times/second).")]
-        [Min(0.01f)]
-        public float timeUnit = 0.2f;
+        public float decreasePerSecond = 10f;
+        
+        [Header("Critical State")]
+        [Tooltip("How much RAM needs to be filled to trigger the CRITICAL STATE")]
+        [Range(0f, 100f)]
+        public float criticalThreshold = 90f;
     }
 }
