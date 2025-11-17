@@ -1032,6 +1032,10 @@ PrefabInstance:
       propertyPath: copyableMask.m_Bits
       value: 64
       objectReference: {fileID: 0}
+    - target: {fileID: 5193704532476807892, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: ramSystem
+      value: 
+      objectReference: {fileID: 1185140236}
     m_RemovedComponents:
     - {fileID: 0}
     m_RemovedGameObjects:
@@ -1090,6 +1094,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 69b0ef3db6a73b14687ccf3e2a203e9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1185140236 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7581463029409313518, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+  m_PrefabInstance: {fileID: 977706447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a70521cbcd5fc57db1686991769480d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1653987057
@@ -1234,14 +1249,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3144550353564373894, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325059185179188627, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: ramSystem
+      value: 
+      objectReference: {fileID: 1185140236}
+    - target: {fileID: 3540646173659182075, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3540646173659182075, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -41
+      objectReference: {fileID: 0}
     - target: {fileID: 5558995084215058091, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 2056221287}
-    - target: {fileID: 5558995084215058091, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -2072076455
-      objectReference: {fileID: 0}
     - target: {fileID: 5750008697308467913, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1321,6 +1348,10 @@ PrefabInstance:
     - target: {fileID: 5750008697308467913, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595701370467695887, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 7351983377678887673, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: clipboard

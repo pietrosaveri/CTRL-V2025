@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: -2757065733624797016}
   - component: {fileID: 5193704532476807892}
   - component: {fileID: -2311132033582877753}
+  - component: {fileID: 7581463029409313518}
   m_Layer: 0
   m_Name: Player Controller
   m_TagString: Untagged
@@ -67,6 +68,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clipboardSystem: {fileID: 0}
   detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
+  highlightManager: {fileID: 0}
   ctrlKey: 306
   cmdKey: 310
   copyKey: 99
@@ -228,6 +230,19 @@ MonoBehaviour:
   playerTransform: {fileID: 0}
   clipboardSystem: {fileID: 0}
   previewColor: {r: 0.14901958, g: 0.721482, b: 0.8, a: 0.72156864}
+--- !u!114 &7581463029409313518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a70521cbcd5fc57db1686991769480d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  settings: {fileID: 11400000, guid: cf86d107f1edfc3cfb4300a71fd2d7ab, type: 2}
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0
