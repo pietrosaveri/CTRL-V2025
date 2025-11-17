@@ -111,9 +111,9 @@ namespace ActionController.Scripts
 
             Destroy(target);
             Debug.Log($"Cut and copied: {proto.name}");
+            
             // Add Cut cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Cut);
-            
         }
         
         public void UpdatePastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
@@ -161,11 +161,6 @@ namespace ActionController.Scripts
                 else
                     return null; // no available position
             }
-            Debug.Log($"Pasted {clone.name} at {pastePosition}");
-            
-            // Add Paste cost to RAM
-            ramSystem.IncrementRam(RamSystem.Ability.Paste);
-        }
 
             // If there is an object near the start of the raycast, don't place anything (solves overlay problem)
             float distance = Vector3.Distance(rayStart, pastePos);
@@ -186,11 +181,6 @@ namespace ActionController.Scripts
                     validPosition = false;
                     break;
                 }
-                // TODO
-            } //else if (undoneGO.CompareTag("Fallen")) undoneGO.SetActive(true);
-            
-            // Add Undo cost to RAM
-            ramSystem.IncrementRam(RamSystem.Ability.Undo);
 
                 if (topY > pastePos.y)
                 { 
@@ -224,6 +214,9 @@ namespace ActionController.Scripts
             // Add to undo stack
             _undoSequence.Push(new UndoData(clone, "Pasted"));
             Debug.Log($"Pasted {clone.name} at {pastePos.Value}");
+            
+            // Add Paste cost to RAM
+            ramSystem.IncrementRam(RamSystem.Ability.Paste);
         }
 
         // Undo
@@ -248,6 +241,9 @@ namespace ActionController.Scripts
                 undoData.obj.SetActive(true);
                 AuraCleanupUtility.RemoveAuraFromHierarchy(undoData.obj);
             }
+            
+            // Add Undo cost to RAM
+            ramSystem.IncrementRam(RamSystem.Ability.Undo);
         }
 
         private void CleanupOwnedPrototype()
