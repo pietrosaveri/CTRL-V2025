@@ -768,17 +768,6 @@ Camera:
   m_OcclusionCulling: 0
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!114 &685889309 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4155701843665584640, guid: b924a2c13f6108b408395a26c699d7b2, type: 3}
-  m_PrefabInstance: {fileID: 1557482655382864576}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c39f284bc6f06814b91f18fd3b854080, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &694832931
 GameObject:
   m_ObjectHideFlags: 0
@@ -1334,46 +1323,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -3262755934866876359, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: m_Size.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -3262755934866876359, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: m_Size.y
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: -3262755934866876359, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: m_EdgeRadius
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: -2757065733624797016, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: overlayFade
       value: 
       objectReference: {fileID: 2105861848}
-    - target: {fileID: -2757065733624797016, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: playerTransform
-      value: 
-      objectReference: {fileID: 1185140216}
-    - target: {fileID: -2311132033582877753, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: detectSettings
-      value: 
-      objectReference: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
-    - target: {fileID: -2311132033582877753, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: clipboardSystem
-      value: 
-      objectReference: {fileID: 1185140227}
-    - target: {fileID: -2311132033582877753, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: playerTransform
-      value: 
-      objectReference: {fileID: 1185140216}
-    - target: {fileID: 1544650614272011793, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: m_AngularDamping
-      value: 0.05
-      objectReference: {fileID: 0}
-    - target: {fileID: 1544650614272011794, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -41.94
@@ -1418,30 +1371,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Controller
       objectReference: {fileID: 0}
-    - target: {fileID: 4585781665682239449, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: viewAngle
-      value: 120
-      objectReference: {fileID: 0}
-    - target: {fileID: 4585781665682239449, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: overlayFade
-      value: 
-      objectReference: {fileID: 685889309}
-    - target: {fileID: 4585781665682239449, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: clipboardSystem
-      value: 
-      objectReference: {fileID: 1185140227}
-    - target: {fileID: 4585781665682239449, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: copyableMask.m_Bits
-      value: 64
-      objectReference: {fileID: 0}
-    - target: {fileID: 5193704532476807892, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: ramSystem
-      value: 
-      objectReference: {fileID: 1185140236}
-    m_RemovedComponents:
-    - {fileID: 0}
-    m_RemovedGameObjects:
-    - {fileID: 2969068313184073011, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
