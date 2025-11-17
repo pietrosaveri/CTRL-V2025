@@ -16,7 +16,7 @@ public static class DetectUtils
 
         GameObject nearest = null;
         float bestDist = Mathf.Infinity;
-        int countInView = 0;
+        //int countInView = 0;
 
         foreach (var hit in hits)
         {
@@ -27,7 +27,7 @@ public static class DetectUtils
 
             if (angle < settings.viewAngle / 2f)
             {
-                countInView++;
+                //countInView++;
 
                 float dist = Vector2.Distance(origin, hit.transform.position);
                 if (dist < bestDist)
