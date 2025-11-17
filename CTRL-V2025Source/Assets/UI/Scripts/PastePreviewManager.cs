@@ -68,9 +68,9 @@ namespace UI.Scripts
                     _preview.transform.position = previewPosition;
 
                     // Add aura if it doesn't already exist
-                    if (!_preview.TryGetComponent(out AuraEffect aura))
+                    if (!_preview.TryGetComponent(out PreviewEffect aura))
                     {
-                        aura = _preview.AddComponent<AuraEffect>();
+                        aura = _preview.AddComponent<PreviewEffect>();
                         aura.SetColor(previewColor);
                     }
                     
@@ -92,7 +92,7 @@ namespace UI.Scripts
         // Removes the highlight preview
         private void HidePreview()
         {
-            if (_preview.TryGetComponent<AuraEffect>(out AuraEffect aura))
+            if (_preview.TryGetComponent<PreviewEffect>(out PreviewEffect aura))
             {
                 aura.SetVisible(false);
             }
