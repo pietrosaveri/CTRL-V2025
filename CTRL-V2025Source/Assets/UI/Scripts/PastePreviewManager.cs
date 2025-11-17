@@ -40,11 +40,11 @@ namespace UI.Scripts
             if (ctrlHeld)
             {
                 // Retrieve the object from the clipboard
-                GameObject copiedObject = clipboardSystem.copiedObject;
+                GameObject copiedObject = clipboardSystem.CopiedObject;
 
                 if (copiedObject != null)
                 {
-                    var previewPosition = clipboardSystem.pastePosition;
+                    var previewPosition = clipboardSystem.PastePosition;
                     
                     // Copies size and property from the original copied object
                     // Check if the copied object has a SpriteRenderer

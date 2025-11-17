@@ -30,10 +30,10 @@ namespace ActionController.Scripts
 
         private void Awake()
         {
+            // Find components if not assigned
             if (clipboardSystem == null)
                 clipboardSystem = FindFirstObjectByType<ClipboardSystem>();
             
-            // Find highlight manager if not assigned
             if (highlightManager == null)
                 highlightManager = FindFirstObjectByType<CopyHighlightManager>();
         }
@@ -54,8 +54,7 @@ namespace ActionController.Scripts
                 // Update copy target
                 _copyTarget = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
                 // Update paste preview position
-                var startingPosition = transform.position + (Vector3)(_lookDirection * detectSettings.pasteOffset);
-                clipboardSystem.UpdatePastePosition(startingPosition);
+                clipboardSystem.UpdatePastePosition(transform.position, _lookDirection, detectSettings);
 
                 // 2nd key
                 if (copy) TryCopy();
@@ -70,7 +69,7 @@ namespace ActionController.Scripts
                 _lookDirection = inputDir.normalized;
         }
 
-        // A function that handles the Copy Ability (CTRL-C)
+        // Handles Copy Ability (CTRL-C)
         private void TryCopy()
         {
             if (_copyTarget == null)
@@ -89,13 +88,20 @@ namespace ActionController.Scripts
             clipboardSystem.Copy(_copyTarget);
         }
 
-        // A function that handles the Paste Ability (CTRL-V)
+        // Handles Paste Ability (CTRL-V)
         private void TryPaste()
         {
-            clipboardSystem.Paste();
+            if (clipboardSystem.CopiedObject == null)
+            {
+                Debug.Log("Nothing to paste");
+                return;
+            }
+
+            clipboardSystem.Paste(transform.position, _lookDirection, detectSettings);
         }
 
-        // A function that handles the Cut Ability (CTRL-X)
+
+        // Handles Cut Ability (CTRL-X)
         private void TryCut()
         {
             if (_copyTarget == null)
@@ -114,7 +120,7 @@ namespace ActionController.Scripts
             clipboardSystem.Cut(_copyTarget);
         }
 
-        // A function that handles the Undo Ability (CTRL-Z)
+        // Handles Undo Ability (CTRL-Z)
         private void TryUndo()
         {
             clipboardSystem.Undo();

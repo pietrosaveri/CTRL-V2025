@@ -14,7 +14,7 @@ namespace UI.Scripts
         [SerializeField] private ScreenOverlayFade overlayFade;
 
         // A Bool specifying if the overlay is currently visible or not
-        private bool _overlayVisible = false;
+        private bool _overlayVisible;
 
         // Current facing/look direction
         private Vector2 _lookDirection = Vector2.right;
@@ -28,7 +28,7 @@ namespace UI.Scripts
 
         private void Awake()
         {
-            // Se non è assegnato nell’Inspector, lo trova automaticamente
+            // If not initialized, find it
             if (playerTransform == null)
             {
                 PlayerAbilities player = FindFirstObjectByType<PlayerAbilities>();

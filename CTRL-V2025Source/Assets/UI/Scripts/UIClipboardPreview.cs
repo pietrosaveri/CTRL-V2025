@@ -12,7 +12,7 @@ public class UIClipboardPreview : MonoBehaviour
 
     private void Update()
     {
-        var copiedObject = clipboard.copiedObject;
+        var copiedObject = clipboard.CopiedObject;
 
         if (copiedObject != null)
         {
