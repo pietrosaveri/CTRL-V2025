@@ -12,7 +12,7 @@ namespace UI.Scripts
         /// Removes the AuraEffect component from a GameObject if present.
         /// Also ensures the Aura child GameObject is deactivated.
         /// </summary>
-        public static void RemoveAuraFromGameObject(GameObject obj)
+        private static void RemoveAuraFromGameObject(GameObject obj)
         {
             if (obj == null) return;
 
