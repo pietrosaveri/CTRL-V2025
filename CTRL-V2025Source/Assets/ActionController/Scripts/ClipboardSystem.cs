@@ -70,16 +70,18 @@ namespace ActionController.Scripts
 
             CleanupOwnedPrototype();
 
-            var col = target.GetComponent<Collider2D>();
-            if (col == null) return;
+            // Get collider
+            var box = target.GetComponent<BoxCollider2D>();
+            if (box == null) return;
 
             _copiedObject = target;
-            _copiedSize = col.bounds.size * 0.98f;
+            _copiedSize = box.bounds.size * 0.99f; // 1% di margine per evitare falsi positivi
             _ownsPrototype = false;
             Debug.Log($"Copied: {target.name}");
             
             // Add Copy cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Copy);
+            Debug.Log($"Copied: {target.name} with size {_copiedSize}");
         }
         
         // Cut
@@ -87,11 +89,11 @@ namespace ActionController.Scripts
         {
             if (target == null) return;
 
-            var col = target.GetComponent<Collider2D>();
-            if (col == null) return;
+            var box = target.GetComponent<BoxCollider2D>();
+            if (box == null) return;
 
             CleanupOwnedPrototype();
-            _copiedSize = col.bounds.size * 0.98f;
+            _copiedSize = box.bounds.size * 0.99f;
             Debug.Log("Size "+ _copiedSize);
 
             // Prototype to keep in clipboard
@@ -132,69 +134,60 @@ namespace ActionController.Scripts
                 
                 if (_pastePosition == Vector3.zero)
                 {
-                    Debug.Log("Can't find valid paste position — all nearby positions are blocked!");
+                    //Debug.Log("Can't find valid paste position — all nearby positions are blocked!");
                 }
             }
         }
-    
-        // Search for a valid paste position using a raycast from above
+        
+        // Find valid paste position, directly near the player
         private Vector3? FindValidPastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
         {
             if (_copiedObject == null) return null;
-
+            
             Vector2 size = _copiedSize;
-            Vector3 pastePos = origin + (Vector3)(lookDirection.normalized * settings.pasteOffset);
+            Vector2 half = size * 0.5f;
 
-            // Raycast starting pos
-            Vector3 rayStart = pastePos + Vector3.up * 10f;
+            lookDirection = lookDirection.normalized;
+            Vector3 targetPos = origin;
 
-            // Raycast down
-            RaycastHit2D hitDown = Physics2D.Raycast(rayStart, Vector2.down, 50f, ~0);
-            if (hitDown.collider != null && !hitDown.collider.isTrigger)
-                pastePos.y = hitDown.point.y + size.y / 2f;
+            // Get the base of the player from the collider
+            Collider2D playerCollider = GetComponent<Collider2D>();
+            float playerFootY = playerCollider != null ? playerCollider.bounds.min.y + 0.01f : origin.y;
+            
+            if (Mathf.Abs(lookDirection.x) > Mathf.Abs(lookDirection.y))
+            {
+                // LATERAL → right or left
+                bool right = lookDirection.x > 0;
+                targetPos.x = origin.x + (right ? settings.pasteOffset + half.x : -settings.pasteOffset - half.x);
+
+                // Base of the object on the base of the player
+                targetPos.y = playerFootY + half.y;
+            }
             else
             {
-                // if it doesn't find anything under, it tries above
-                RaycastHit2D hitUp = Physics2D.Raycast(pastePos, Vector2.up, 50f, ~0);
-                if (hitUp.collider != null && !hitUp.collider.isTrigger)
-                    pastePos.y = hitUp.point.y - size.y / 2f;
-                else
-                    return null; // no available position
+                // VERTICAL → up o down
+                bool up = lookDirection.y > 0;
+                targetPos.y = origin.y + (up ? settings.pasteOffset + half.y : -settings.pasteOffset - half.y);
+                targetPos.x = origin.x;
             }
 
-            // If there is an object near the start of the raycast, don't place anything (solves overlay problem)
-            float distance = Vector3.Distance(rayStart, pastePos);
-            float minDistance = size.y * 0.5f;
-            if (distance < minDistance)
-                return null;
-
-            Collider2D[] overlaps = Physics2D.OverlapBoxAll(pastePos, size, 0f);
-            bool validPosition = true;
-
-            foreach (Collider2D o in overlaps)
+            // Check collision with other objects
+            Collider2D[] overlaps = Physics2D.OverlapBoxAll(targetPos, size, 0f);
+            foreach (var c in overlaps)
             {
-                if (o.isTrigger) continue;
-                float topY = o.bounds.max.y + size.y / 2f + 0.01f;
-                // Invalidate position
-                if (o.bounds.max.y > rayStart.y)
+                if (!c.isTrigger)
                 {
-                    validPosition = false;
-                    break;
+                    // Overlap
+                    return null;
                 }
-
-                if (topY > pastePos.y)
-                { 
-                    pastePos.y = topY;  
-                }
-                   
             }
-            if (!validPosition)
-            {
-                return null;
-            }
+            //Debug.Log("size: " + size + " half: " + half + " origin.y: " + origin.y + " targetPos.y: " + targetPos.y);
 
-            return pastePos;
+            return targetPos;
         }
+
+
+
         
         // Paste
         public void Paste(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
@@ -253,7 +246,7 @@ namespace ActionController.Scripts
 
             _ownsPrototype = false;
             _copiedObject = null;
-            _copiedSize = Vector2.zero;
+            //_copiedSize = Vector2.zero;
         }
     }
 }
