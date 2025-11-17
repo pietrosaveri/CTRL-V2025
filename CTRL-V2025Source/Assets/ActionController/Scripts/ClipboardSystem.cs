@@ -1,28 +1,55 @@
 using System.Collections.Generic;
 using System.Linq;
-using System;
-using System.Numerics;
 using UnityEngine;
-using UnityEngine.Serialization;
+using ActionController.Settings;
+using UI.Scripts;
 using Quaternion = UnityEngine.Quaternion;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
 namespace ActionController.Scripts
 {
+    //********************************************************************************************************************
+    // UndoData
+    //********************************************************************************************************************
+    [System.Serializable]
+    public class UndoData
+    {
+        public GameObject obj;
+        public Vector3 originalPosition;
+        public Quaternion originalRotation;
+        public Vector3 originalScale;
+        public string actionType; // "Pasted" or "Cut"
+
+        public UndoData(GameObject gameObject, string type)
+        {
+            obj = gameObject;
+            actionType = type;
+            if (gameObject != null)
+            {
+                originalPosition = gameObject.transform.position;
+                originalRotation = gameObject.transform.rotation;
+                originalScale = gameObject.transform.localScale;
+            }
+        }
+    }
+    
+    //*********************************************************************************************************************
+    // ClipboardSystem
+    //*********************************************************************************************************************
     public class ClipboardSystem : MonoBehaviour
     {
         public static ClipboardSystem Instance { get; private set; }
 
-        // Prototype we instantiate from on paste. Can be the original object (copy) or a hidden clone (cut)
-        public GameObject copiedObject;
-        // Cached collider size at copy time for stable placement even if prototype is inactive
+        private GameObject _copiedObject;
+        public GameObject CopiedObject => _copiedObject;
         private Vector2 _copiedSize;
-        // Track whether the prototype was created by us so we can clean it up when overwritten
         private bool _ownsPrototype;
-        // Track all the actions that we are interested in undoing
-        private Stack<GameObject> _undoSequence = new Stack<GameObject>();
-        public Vector3 pastePosition;
+        private Stack<UndoData> _undoSequence = new Stack<UndoData>();
+        
+        //Todo
+        private Vector3 _pastePosition;
+        public Vector3 PastePosition => _pastePosition;
 
         private void Awake()
         {
@@ -34,222 +61,184 @@ namespace ActionController.Scripts
             Instance = this;
         }
 
-        public void UpdatePastePosition(Vector3 startingPosition)
-        {
-            if (copiedObject != null)
-            {
-
-                Collider2D sourceCollider = copiedObject.GetComponent<Collider2D>();
-                if (sourceCollider == null)
-                {
-                    Debug.LogWarning("Copied object has no collider — can't check overlap!");
-                    return;
-                }
-
-                Vector2 size = sourceCollider.bounds.size * 0.98f;
-                // Start by assuming we'll paste at the desired position (temp)
-                Vector3 finalPos = startingPosition;
-
-                // Raycast DOWN from above the paste position to find a surface
-                float raycastStartHeight = 3f; // how far above we start looking
-                RaycastHit2D groundHit = Physics2D.Raycast(
-                    finalPos + Vector3.up * raycastStartHeight,
-                    Vector2.down,
-                    raycastStartHeight + 5f,
-                    ~0 // all layers
-                );
-
-                if (groundHit.collider != null)
-                {
-                    // Place the object so it rests on top of the surface
-                    float objectHeight = size.y;
-                    finalPos.y = groundHit.point.y + objectHeight / 2f + 0.01f;
-                }
-
-                // Final overlap check at this adjusted position
-                Collider2D[] overlaps = Physics2D.OverlapBoxAll(finalPos, size, 0f);
-                foreach (var overlap in overlaps)
-                {
-                    if (overlap.isTrigger) continue;
-                    if (groundHit.collider != null && overlap == groundHit.collider) continue;
-                    pastePosition = Vector3.zero;
-                    Debug.Log($"Can't paste — overlaps with {overlap.name}");
-                    return;
-                }
-
-                pastePosition = finalPos;
-            }
-        }
-
+        // Copy
         public void Copy(GameObject target)
         {
-            if (target == null)
-            {
-                Debug.LogWarning("Copy target is null");
-                return;
-            }
+            if (target == null) return;
 
-            // Clean previous owned prototype, if any
             CleanupOwnedPrototype();
 
             var col = target.GetComponent<Collider2D>();
-            if (col == null)
-            {
-                Debug.LogWarning("Target has no Collider2D — cannot copy for paste placement");
-                return;
-            }
+            if (col == null) return;
 
-            copiedObject = target;
+            _copiedObject = target;
             _copiedSize = col.bounds.size * 0.98f;
             _ownsPrototype = false;
             Debug.Log($"Copied: {target.name}");
         }
-
-        /// <summary>
-        /// Cuts the target: copies it to clipboard and removes it from the scene.
-        /// We capture a hidden prototype so pasting still works after the original is destroyed.
-        /// </summary>
+        
+        // Cut
         public void Cut(GameObject target)
         {
-            if (target == null)
-            {
-                Debug.LogWarning("Cut target is null");
-                return;
-            }
+            if (target == null) return;
 
             var col = target.GetComponent<Collider2D>();
-            if (col == null)
-            {
-                Debug.LogWarning("Target has no Collider2D — cannot cut for paste placement");
-                return;
-            }
+            if (col == null) return;
 
-            // Clean previous owned prototype, if any
             CleanupOwnedPrototype();
-
-            // Store size before we destroy the original
             _copiedSize = col.bounds.size * 0.98f;
+            Debug.Log("Size "+ _copiedSize);
 
-            // Create a hidden prototype we can instantiate from later
+            // Prototype to keep in clipboard
             GameObject proto = Instantiate(target);
             proto.name = target.name + "_Proto";
-            // Keep it inactive so it doesn't affect gameplay; we will still be able to Instantiate from it
             proto.SetActive(false);
-            //TODO Aggiustare
-            
-            // Ensure aura is not visible/stored as active on the prototype
-            var protoAura = proto.GetComponent<AuraEffect>();
-            if (protoAura != null) protoAura.SetVisible(false);
-            // Also defensively disable any child named "Aura" copied from the source
-            foreach (var r in proto.GetComponentsInChildren<Transform>(true))
-            {
-                if (r.name == "Aura") r.gameObject.SetActive(false);
-            }
+            AuraCleanupUtility.HideAuraInHierarchy(proto);
 
-            copiedObject = proto;
+            _copiedObject = proto;
             _ownsPrototype = true;
 
-            // Add a copy of the object to the Undo Stack,
+            // Add to undo stack
             GameObject cutObject = Instantiate(target);
             cutObject.name = target.name + "_Undone";
             cutObject.SetActive(false);
-            cutObject.tag = "Cut";
-            _undoSequence.Push(cutObject);
+            _undoSequence.Push(new UndoData(cutObject, "Cut"));
 
-            
-            // Remove the original from the scene
             Destroy(target);
             Debug.Log($"Cut and copied: {proto.name}");
         }
-
-        public void Paste()
+        
+        public void UpdatePastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
         {
-            if (copiedObject == null)
+            if (_copiedObject != null)
             {
-                Debug.LogWarning("Nothing copied to paste!");
-                return;
-            }
-
-            if (pastePosition == Vector3.zero)
-            {
-                Debug.LogWarning("Too far to paste!!");
-                return;
-            }
-
-            // Instantiate
-            GameObject clone = Instantiate(copiedObject, pastePosition, Quaternion.identity);
-            
-            // Add a copy of the object to the Undo Stack, specifying that now it can be undone since it will be a copy
-            clone.GetComponent<ClipboardCapabilities>().canUndo = true;
-            clone.tag = "Pasted";
-            _undoSequence.Push(clone);
-            //AddToUndoStack(clone, "Pasted");
-            
-            // Ensure the pasted instance is active, even if the prototype we cut from is inactive
-            if (!clone.activeSelf) clone.SetActive(true);
-            clone.name = copiedObject.name.Replace("_Proto", string.Empty) + "_Copy";
-
-            // Ensure aura is not visible on pasted instance
-            var aura = clone.GetComponent<AuraEffect>();
-            if (aura != null) aura.SetVisible(false);
-            foreach (var r in clone.GetComponentsInChildren<Transform>(true))
-            {
-                if (r.name == "Aura") r.gameObject.SetActive(false);
-            }
-            Debug.Log($"Pasted {clone.name} at {pastePosition}");
-        }
-
-
-        public void Undo()
-        {
-            if (!_undoSequence.Any())
-            {
-                Debug.LogWarning("No undo sequence to undo!");
-                return;
-            }
-            
-            //Pops fromm the stack the oldest object
-            GameObject undoneGO = _undoSequence.Pop();
-            Debug.LogWarning($"Undoing {undoneGO.name}: {undoneGO.tag}");
-            
-            //If the object was pasted it destroys it
-            if (undoneGO.CompareTag("Pasted")) Destroy(undoneGO);
-            //If the object was cut it checks if it was the original
-            else if (undoneGO.CompareTag("Cut"))
-            {
-                undoneGO.SetActive(true);
-                if (undoneGO.GetComponent<ClipboardCapabilities>().canUndo)
+                /*// Use cached size instead of accessing potentially inactive collider
+                if (_copiedSize == Vector2.zero)
                 {
-                    undoneGO.tag = "Pasted";
-                    _undoSequence.Push(undoneGO);
+                    Debug.LogWarning("Copied object has no cached size — can't check overlap!");
+                    return;
+                }*/
+                
+                Vector3? validPos = FindValidPastePosition(origin, lookDirection, settings);
+                _pastePosition = validPos ?? Vector3.zero; // if null -> zero
+                
+                if (_pastePosition == Vector3.zero)
+                {
+                    Debug.Log("Can't find valid paste position — all nearby positions are blocked!");
                 }
-                // TODO
-            } //else if (undoneGO.CompareTag("Fallen")) undoneGO.SetActive(true);
-            
+            }
+        }
+    
+        // Search for a valid paste position using a raycast from above
+        private Vector3? FindValidPastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
+        {
+            if (_copiedObject == null) return null;
 
+            Vector2 size = _copiedSize;
+            Vector3 pastePos = origin + (Vector3)(lookDirection.normalized * settings.pasteOffset);
+
+            // Raycast starting pos
+            Vector3 rayStart = pastePos + Vector3.up * 10f;
+
+            // Raycast down
+            RaycastHit2D hitDown = Physics2D.Raycast(rayStart, Vector2.down, 50f, ~0);
+            if (hitDown.collider != null && !hitDown.collider.isTrigger)
+                pastePos.y = hitDown.point.y + size.y / 2f;
+            else
+            {
+                // if it doesn't find anything under, it tries above
+                RaycastHit2D hitUp = Physics2D.Raycast(pastePos, Vector2.up, 50f, ~0);
+                if (hitUp.collider != null && !hitUp.collider.isTrigger)
+                    pastePos.y = hitUp.point.y - size.y / 2f;
+                else
+                    return null; // no available position
+            }
+
+            // If there is an object near the start of the raycast, don't place anything (solves overlay problem)
+            float distance = Vector3.Distance(rayStart, pastePos);
+            float minDistance = size.y * 0.5f;
+            if (distance < minDistance)
+                return null;
+
+            Collider2D[] overlaps = Physics2D.OverlapBoxAll(pastePos, size, 0f);
+            bool validPosition = true;
+
+            foreach (Collider2D o in overlaps)
+            {
+                if (o.isTrigger) continue;
+                float topY = o.bounds.max.y + size.y / 2f + 0.01f;
+                // Invalidate position
+                if (o.bounds.max.y > rayStart.y)
+                {
+                    validPosition = false;
+                    break;
+                }
+
+                if (topY > pastePos.y)
+                { 
+                    pastePos.y = topY;  
+                }
+                   
+            }
+            if (!validPosition)
+            {
+                return null;
+            }
+
+            return pastePos;
         }
         
-
-
-        private void OnDrawGizmosSelected()
+        // Paste
+        public void Paste(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
         {
-            if (copiedObject != null)
+            // Find valid position, null -> return
+            Vector3? pastePos = FindValidPastePosition(origin, lookDirection, settings);
+            if (!pastePos.HasValue) return;
+
+            GameObject clone = Instantiate(_copiedObject, pastePos.Value, Quaternion.identity);
+            var capabilities = clone.GetComponent<ClipboardCapabilities>();
+            if (capabilities != null) capabilities.canUndo = true;
+
+            clone.name = _copiedObject.name.Replace("_Proto", "") + "_Copy";
+            clone.SetActive(true);
+            AuraCleanupUtility.RemoveAuraFromHierarchy(clone);
+
+            // Add to undo stack
+            _undoSequence.Push(new UndoData(clone, "Pasted"));
+            Debug.Log($"Pasted {clone.name} at {pastePos.Value}");
+        }
+
+        // Undo
+        public void Undo()
+        {
+            if (!_undoSequence.Any()) return;
+            
+            UndoData undoData = _undoSequence.Pop();
+            if (undoData == null || undoData.obj == null) return;
+
+            // Last action = Paste
+            if (undoData.actionType == "Pasted")
             {
-                Gizmos.color = new Color(0f, 1f, 1f, 0.25f);
-                Collider2D col = copiedObject.GetComponent<Collider2D>();
-                if (col != null)
-                    Gizmos.DrawCube(copiedObject.transform.position, col.bounds.size);
+                Destroy(undoData.obj);
+            }
+            // Last action = Cut
+            else if (undoData.actionType == "Cut")
+            {
+                undoData.obj.transform.position = undoData.originalPosition;
+                undoData.obj.transform.rotation = undoData.originalRotation;
+                undoData.obj.transform.localScale = undoData.originalScale;
+                undoData.obj.SetActive(true);
+                AuraCleanupUtility.RemoveAuraFromHierarchy(undoData.obj);
             }
         }
 
         private void CleanupOwnedPrototype()
         {
-            if (_ownsPrototype && copiedObject != null)
-            {
-                Destroy(copiedObject);
-            }
+            if (_ownsPrototype && _copiedObject != null)
+                Destroy(_copiedObject);
+
             _ownsPrototype = false;
-            copiedObject = null;
+            _copiedObject = null;
             _copiedSize = Vector2.zero;
         }
     }
