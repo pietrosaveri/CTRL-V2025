@@ -40,6 +40,8 @@ namespace ActionController.Scripts
     public class ClipboardSystem : MonoBehaviour
     {
         public static ClipboardSystem Instance { get; private set; }
+        
+        [SerializeField] private RamSystem ramSystem;
 
         private GameObject _copiedObject;
         public GameObject CopiedObject => _copiedObject;
@@ -75,6 +77,9 @@ namespace ActionController.Scripts
             _copiedSize = col.bounds.size * 0.98f;
             _ownsPrototype = false;
             Debug.Log($"Copied: {target.name}");
+            
+            // Add Copy cost to RAM
+            ramSystem.IncrementRam(RamSystem.Ability.Copy);
         }
         
         // Cut
@@ -106,6 +111,9 @@ namespace ActionController.Scripts
 
             Destroy(target);
             Debug.Log($"Cut and copied: {proto.name}");
+            
+            // Add Cut cost to RAM
+            ramSystem.IncrementRam(RamSystem.Ability.Cut);
         }
         
         public void UpdatePastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
@@ -206,6 +214,9 @@ namespace ActionController.Scripts
             // Add to undo stack
             _undoSequence.Push(new UndoData(clone, "Pasted"));
             Debug.Log($"Pasted {clone.name} at {pastePos.Value}");
+            
+            // Add Paste cost to RAM
+            ramSystem.IncrementRam(RamSystem.Ability.Paste);
         }
 
         // Undo
@@ -230,6 +241,9 @@ namespace ActionController.Scripts
                 undoData.obj.SetActive(true);
                 AuraCleanupUtility.RemoveAuraFromHierarchy(undoData.obj);
             }
+            
+            // Add Undo cost to RAM
+            ramSystem.IncrementRam(RamSystem.Ability.Undo);
         }
 
         private void CleanupOwnedPrototype()
