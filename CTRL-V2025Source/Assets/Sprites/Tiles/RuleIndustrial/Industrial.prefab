@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3274772740420782854}
   - component: {fileID: 1125215086634088915}
   m_Layer: 0
-  m_Name: Rule Tile
+  m_Name: Industrial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
