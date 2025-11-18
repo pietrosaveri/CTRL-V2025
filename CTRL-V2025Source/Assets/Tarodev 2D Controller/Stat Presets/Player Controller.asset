@@ -24,7 +24,7 @@ MonoBehaviour:
   AirDeceleration: 100
   GroundingForce: -1.5
   GrounderDistance: 0.05
-  JumpPower: 15
+  JumpPower: 20
   MaxFallSpeed: 40
   FallAcceleration: 50
   JumpEndEarlyGravityModifier: 3
