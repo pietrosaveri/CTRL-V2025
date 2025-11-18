@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -16,31 +17,32 @@ namespace ActionController.Scripts
     public class UndoData
     {
         public GameObject obj;
-        public Vector3 originalPosition;
-        public Quaternion originalRotation;
-        public Vector3 originalScale;
-        public string actionType; // "Pasted" or "Cut"
 
-        public UndoData(GameObject gameObject, string type)
+        public enum ActionType
         {
-            obj = gameObject;
+            Cut,
+            Paste,
+            Restored
+        } // "Pasted" or "Cut",
+          // "Restored" is utilized for generic enviroment objects
+
+        public ActionType actionType;
+
+        //To undo the cut
+        public UndoData(GameObject cutGo, ActionType type)
+        {
+            obj = cutGo;
             actionType = type;
-            if (gameObject != null)
-            {
-                originalPosition = gameObject.transform.position;
-                originalRotation = gameObject.transform.rotation;
-                originalScale = gameObject.transform.localScale;
-            }
         }
     }
-    
+
     //*********************************************************************************************************************
     // ClipboardSystem
     //*********************************************************************************************************************
     public class ClipboardSystem : MonoBehaviour
     {
         public static ClipboardSystem Instance { get; private set; }
-        
+
         [SerializeField] private RamSystem ramSystem;
 
         private GameObject _copiedObject;
@@ -48,7 +50,7 @@ namespace ActionController.Scripts
         private Vector2 _copiedSize;
         private bool _ownsPrototype;
         private Stack<UndoData> _undoSequence = new Stack<UndoData>();
-        
+
         //Todo
         private Vector3 _pastePosition;
         public Vector3 PastePosition => _pastePosition;
@@ -60,6 +62,7 @@ namespace ActionController.Scripts
                 Destroy(gameObject);
                 return;
             }
+
             Instance = this;
         }
 
@@ -78,12 +81,12 @@ namespace ActionController.Scripts
             _copiedSize = box.bounds.size * 0.99f; // 1% di margine per evitare falsi positivi
             _ownsPrototype = false;
             Debug.Log($"Copied: {target.name}");
-            
+
             // Add Copy cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Copy);
             Debug.Log($"Copied: {target.name} with size {_copiedSize}");
         }
-        
+
         // Cut
         public void Cut(GameObject target)
         {
@@ -94,7 +97,7 @@ namespace ActionController.Scripts
 
             CleanupOwnedPrototype();
             _copiedSize = box.bounds.size * 0.99f;
-            Debug.Log("Size "+ _copiedSize);
+            Debug.Log("Size " + _copiedSize);
 
             // Prototype to keep in clipboard
             GameObject proto = Instantiate(target);
@@ -106,18 +109,14 @@ namespace ActionController.Scripts
             _ownsPrototype = true;
 
             // Add to undo stack
-            GameObject cutObject = Instantiate(target);
-            cutObject.name = target.name + "_Undone";
-            cutObject.SetActive(false);
-            _undoSequence.Push(new UndoData(cutObject, "Cut"));
-
-            Destroy(target);
+            _undoSequence.Push(new UndoData(target, UndoData.ActionType.Cut));
+            target.SetActive(false);
             Debug.Log($"Cut and copied: {proto.name}");
-            
+
             // Add Cut cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Cut);
         }
-        
+
         public void UpdatePastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
         {
             if (_copiedObject != null)
@@ -128,22 +127,22 @@ namespace ActionController.Scripts
                     Debug.LogWarning("Copied object has no cached size — can't check overlap!");
                     return;
                 }*/
-                
+
                 Vector3? validPos = FindValidPastePosition(origin, lookDirection, settings);
                 _pastePosition = validPos ?? Vector3.zero; // if null -> zero
-                
+
                 if (_pastePosition == Vector3.zero)
                 {
                     //Debug.Log("Can't find valid paste position — all nearby positions are blocked!");
                 }
             }
         }
-        
+
         // Find valid paste position, directly near the player
         private Vector3? FindValidPastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
         {
             if (_copiedObject == null) return null;
-            
+
             Vector2 size = _copiedSize;
             Vector2 half = size * 0.5f;
 
@@ -153,7 +152,7 @@ namespace ActionController.Scripts
             // Get the base of the player from the collider
             Collider2D playerCollider = GetComponent<Collider2D>();
             float playerFootY = playerCollider != null ? playerCollider.bounds.min.y + 0.01f : origin.y;
-            
+
             if (Mathf.Abs(lookDirection.x) > Mathf.Abs(lookDirection.y))
             {
                 // LATERAL → right or left
@@ -188,7 +187,7 @@ namespace ActionController.Scripts
 
 
 
-        
+
         // Paste
         public void Paste(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
         {
@@ -197,17 +196,16 @@ namespace ActionController.Scripts
             if (!pastePos.HasValue) return;
 
             GameObject clone = Instantiate(_copiedObject, pastePos.Value, Quaternion.identity);
-            var capabilities = clone.GetComponent<ClipboardCapabilities>();
-            if (capabilities != null) capabilities.canUndo = true;
+            //clone.GetComponent<ClipboardCapabilities>().canUndo = true;
 
             clone.name = _copiedObject.name.Replace("_Proto", "") + "_Copy";
             clone.SetActive(true);
             AuraCleanupUtility.RemoveAuraFromHierarchy(clone);
 
             // Add to undo stack
-            _undoSequence.Push(new UndoData(clone, "Pasted"));
+            _undoSequence.Push(new UndoData(clone, UndoData.ActionType.Paste));
             Debug.Log($"Pasted {clone.name} at {pastePos.Value}");
-            
+
             // Add Paste cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Paste);
         }
@@ -216,25 +214,32 @@ namespace ActionController.Scripts
         public void Undo()
         {
             if (!_undoSequence.Any()) return;
-            
+
             UndoData undoData = _undoSequence.Pop();
-            if (undoData == null || undoData.obj == null) return;
+            while (!undoData.obj)
+            {
+                _undoSequence.Pop();
+                if (!_undoSequence.Any()) return;
+            }
 
             // Last action = Paste
-            if (undoData.actionType == "Pasted")
+            if (undoData.actionType == UndoData.ActionType.Paste)
             {
                 Destroy(undoData.obj);
             }
             // Last action = Cut
-            else if (undoData.actionType == "Cut")
+            else if (undoData.actionType == UndoData.ActionType.Cut)
             {
-                undoData.obj.transform.position = undoData.originalPosition;
-                undoData.obj.transform.rotation = undoData.originalRotation;
-                undoData.obj.transform.localScale = undoData.originalScale;
                 undoData.obj.SetActive(true);
                 AuraCleanupUtility.RemoveAuraFromHierarchy(undoData.obj);
             }
+            else if (undoData.actionType == UndoData.ActionType.Restored)
+            {
+                undoData.obj.SetActive(!undoData.obj.activeInHierarchy);
+                undoData.obj.GetComponent<BoxCollider2D>().isTrigger = true;
+            }
             
+
             // Add Undo cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Undo);
         }
@@ -247,6 +252,11 @@ namespace ActionController.Scripts
             _ownsPrototype = false;
             _copiedObject = null;
             //_copiedSize = Vector2.zero;
+        }
+
+        public void AddToUndoStack(GameObject undoneGo)
+        {
+            _undoSequence.Push(new UndoData(undoneGo, UndoData.ActionType.Restored));
         }
     }
 }
