@@ -65,7 +65,7 @@ namespace UI.Scripts
                     _preview.transform.localScale = copiedObject.transform.localScale;
                     
                     // Places it in the paste preview position
-                    _preview.transform.position = previewPosition;
+                    _preview.transform.position = previewPosition ?? Vector3.zero;
 
                     // Add aura if it doesn't already exist
                     if (!_preview.TryGetComponent(out PreviewEffect aura))
@@ -74,7 +74,10 @@ namespace UI.Scripts
                         aura.SetColor(previewColor);
                     }
                     
-                    aura.SetVisible(true);
+                    if (previewPosition == null)
+                        aura.SetVisible(false);
+                    else
+                        aura.SetVisible(true);
                 }
                 else
                 {

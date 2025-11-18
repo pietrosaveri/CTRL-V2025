@@ -50,8 +50,8 @@ namespace ActionController.Scripts
         private Stack<UndoData> _undoSequence = new Stack<UndoData>();
         
         //Todo
-        private Vector3 _pastePosition;
-        public Vector3 PastePosition => _pastePosition;
+        private Vector3? _pastePosition;
+        public Vector3? PastePosition => _pastePosition;
 
         private void Awake()
         {
@@ -130,9 +130,9 @@ namespace ActionController.Scripts
                 }*/
                 
                 Vector3? validPos = FindValidPastePosition(origin, lookDirection, settings);
-                _pastePosition = validPos ?? Vector3.zero; // if null -> zero
+                _pastePosition = validPos;
                 
-                if (_pastePosition == Vector3.zero)
+                if (_pastePosition == null)
                 {
                     //Debug.Log("Can't find valid paste position — all nearby positions are blocked!");
                 }
