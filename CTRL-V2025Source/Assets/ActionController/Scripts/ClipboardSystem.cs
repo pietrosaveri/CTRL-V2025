@@ -202,6 +202,13 @@ namespace ActionController.Scripts
             // Find valid position, null -> return
             Vector3? pastePos = FindValidPastePosition(origin, lookDirection, settings);
             if (!pastePos.HasValue) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.canPerform(RamSystem.Ability.Paste))
+            {
+                print("Not enough RAM available to Paste!");
+                return;
+            }
 
             GameObject clone = Instantiate(_copiedObject, pastePos.Value, Quaternion.identity);
             var capabilities = clone.GetComponent<ClipboardCapabilities>();
