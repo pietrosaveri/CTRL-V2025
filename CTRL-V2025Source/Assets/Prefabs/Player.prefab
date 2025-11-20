@@ -19,9 +19,10 @@ GameObject:
   - component: {fileID: -2311132033582877753}
   - component: {fileID: 7581463029409313518}
   - component: {fileID: 1691757977623835300}
+  - component: {fileID: 2520563799983465957}
   m_Layer: 0
-  m_Name: Player Controller
-  m_TagString: Untagged
+  m_Name: Player
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -55,6 +56,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _stats: {fileID: 11400000, guid: 05e6a06c5af93134ab98ff12e2c27265, type: 2}
+  ramSystem: {fileID: 7581463029409313518}
 --- !u!114 &4585781665682239449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,7 +71,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clipboardSystem: {fileID: 5193704532476807892}
   detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
-  highlightManager: {fileID: 0}
+  highlightManager: {fileID: -2757065733624797016}
   ctrlKey: 306
   cmdKey: 310
   copyKey: 99
@@ -201,6 +203,7 @@ MonoBehaviour:
   detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
   playerTransform: {fileID: 1544650614272011795}
   overlayFade: {fileID: 0}
+  ramSystem: {fileID: 7581463029409313518}
 --- !u!114 &5193704532476807892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229,6 +232,7 @@ MonoBehaviour:
   detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
   playerTransform: {fileID: 1544650614272011795}
   clipboardSystem: {fileID: 5193704532476807892}
+  ramSystem: {fileID: 7581463029409313518}
   previewColor: {r: 0.14901958, g: 0.721482, b: 0.8, a: 0.72156864}
 --- !u!114 &7581463029409313518
 MonoBehaviour:
@@ -255,6 +259,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16068156bb85d5818841a16c90b1bcfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2520563799983465957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66ee0e84744031b418c107f436e5834c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  onPlayerDeath:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0
