@@ -177,10 +177,10 @@ namespace ActionController.Scripts
         {
             isClimbing = true;
 
-            // Disable hinge joint temporarily (IMPORTANT!)
+            // Disable hinge joint temporarily
             playerHj.enabled = false;
 
-            playerRb.isKinematic = true;
+            playerRb.bodyType = RigidbodyType2D.Kinematic;
 
             Vector3 startPos = transform.position;
             Vector3 endPos = newSeg.transform.position;
@@ -205,7 +205,7 @@ namespace ActionController.Scripts
             playerHj.connectedBody = newSeg.GetComponent<Rigidbody2D>();
 
             // Reactivate hinge + physics
-            playerRb.isKinematic = false;
+            playerRb.bodyType = RigidbodyType2D.Dynamic;
             playerHj.enabled = true;
 
             isClimbing = false;
