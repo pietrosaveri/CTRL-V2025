@@ -321,7 +321,7 @@ MonoBehaviour:
   fireRate: 2
   firePoint: {fileID: 1351896879727252251}
   projectileSpeed: 7
-  detectionRadius: 20
+  detectionRadius: 15
 --- !u!1 &5672084031554910037
 GameObject:
   m_ObjectHideFlags: 0

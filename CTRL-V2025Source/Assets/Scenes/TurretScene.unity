@@ -131,6 +131,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: ListEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 3096936170006595034, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+      propertyPath: fireRate
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3096936170006595034, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+      propertyPath: detectionRadius
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 7737672956558750427, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -29.574087
