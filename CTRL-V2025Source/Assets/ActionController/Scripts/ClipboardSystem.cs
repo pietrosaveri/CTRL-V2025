@@ -236,6 +236,13 @@ namespace ActionController.Scripts
         // Undo
         public void Undo()
         {
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.canPerform(RamSystem.Ability.Undo))
+            {
+                print("Not enough RAM available to Undo!");
+                return;
+            }
+            
             if (!_undoSequence.Any()) return;
             
             UndoData undoData = _undoSequence.Pop();
