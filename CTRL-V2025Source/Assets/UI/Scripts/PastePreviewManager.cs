@@ -12,6 +12,8 @@ namespace UI.Scripts
         [SerializeField] private DetectSettings detectSettings;
         [SerializeField] private Transform playerTransform;
         [SerializeField] private ClipboardSystem clipboardSystem;
+        
+        [SerializeField] private RamSystem ramSystem;
 
         [SerializeField] private Color previewColor;
 
@@ -37,7 +39,7 @@ namespace UI.Scripts
         {
             bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.LeftCommand);
 
-            if (ctrlHeld)
+            if (ctrlHeld && ramSystem.canPerform(RamSystem.Ability.Paste))
             {
                 // Retrieve the object from the clipboard
                 GameObject copiedObject = clipboardSystem.CopiedObject;

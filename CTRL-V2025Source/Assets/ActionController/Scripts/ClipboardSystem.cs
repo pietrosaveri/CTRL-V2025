@@ -67,6 +67,13 @@ namespace ActionController.Scripts
         public void Copy(GameObject target)
         {
             if (target == null) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.canPerform(RamSystem.Ability.Copy))
+            {
+                print("Not enough RAM available to Copy!");
+                return;
+            }
 
             CleanupOwnedPrototype();
 
@@ -88,6 +95,13 @@ namespace ActionController.Scripts
         public void Cut(GameObject target)
         {
             if (target == null) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.canPerform(RamSystem.Ability.Cut))
+            {
+                print("Not enough RAM available to Cut!");
+                return;
+            }
 
             var box = target.GetComponent<BoxCollider2D>();
             if (box == null) return;
@@ -195,6 +209,13 @@ namespace ActionController.Scripts
             // Find valid position, null -> return
             Vector3? pastePos = FindValidPastePosition(origin, lookDirection, settings);
             if (!pastePos.HasValue) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.canPerform(RamSystem.Ability.Paste))
+            {
+                print("Not enough RAM available to Paste!");
+                return;
+            }
 
             GameObject clone = Instantiate(_copiedObject, pastePos.Value, Quaternion.identity);
             var capabilities = clone.GetComponent<ClipboardCapabilities>();
@@ -215,6 +236,13 @@ namespace ActionController.Scripts
         // Undo
         public void Undo()
         {
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.canPerform(RamSystem.Ability.Undo))
+            {
+                print("Not enough RAM available to Undo!");
+                return;
+            }
+            
             if (!_undoSequence.Any()) return;
             
             UndoData undoData = _undoSequence.Pop();

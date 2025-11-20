@@ -1277,9 +1277,21 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -2757065733624797016, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: ramSystem
+      value: 
+      objectReference: {fileID: 1185140236}
+    - target: {fileID: -2757065733624797016, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: overlayFade
       value: 
       objectReference: {fileID: 2105861848}
+    - target: {fileID: -2311132033582877753, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: ramSystem
+      value: 
+      objectReference: {fileID: 1185140236}
+    - target: {fileID: 1544650614272011792, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: ramSystem
+      value: 
+      objectReference: {fileID: 1185140236}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -41.94

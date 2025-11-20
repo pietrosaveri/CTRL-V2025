@@ -1,4 +1,5 @@
 using System;
+using ActionController.Scripts;
 using UnityEngine;
 
 namespace TarodevController
@@ -19,6 +20,9 @@ namespace TarodevController
         private FrameInput _frameInput;
         private Vector2 _frameVelocity;
         private bool _cachedQueryStartInColliders;
+        
+        // *** CUSTOM STUFF ***
+        [SerializeField] private RamSystem ramSystem;
 
         #region Interface
 
@@ -29,6 +33,12 @@ namespace TarodevController
         #endregion
 
         private float _time;
+
+        private void Start()
+        {
+            if (!ramSystem)
+                ramSystem  = FindFirstObjectByType<RamSystem>();
+        }
 
         private void Awake()
         {
@@ -70,8 +80,12 @@ namespace TarodevController
         {
             CheckCollisions();
 
-            HandleJump();
-            HandleDirection();
+            if (!ramSystem.IsCritical)
+            {
+                HandleJump();
+                HandleDirection();
+            }
+
             HandleGravity();
             
             ApplyMovement();
