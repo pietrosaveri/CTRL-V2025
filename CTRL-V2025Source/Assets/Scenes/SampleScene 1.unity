@@ -957,6 +957,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1185140216}
     - target: {fileID: -2311132033582877753, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: ramSystem
+      value: 
+      objectReference: {fileID: 1185140236}
+    - target: {fileID: -2311132033582877753, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: detectSettings
       value: 
       objectReference: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
