@@ -1707,6 +1707,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -2757065733624797016, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: ramSystem
+      value: 
+      objectReference: {fileID: 977706448}
+    - target: {fileID: -2311132033582877753, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: ramSystem
+      value: 
+      objectReference: {fileID: 977706448}
+    - target: {fileID: 1544650614272011792, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: ramSystem
+      value: 
+      objectReference: {fileID: 977706448}
     - target: {fileID: 1544650614272011793, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_AngularDamping
       value: 0.05
@@ -1769,6 +1781,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1185140210}
   m_SourcePrefab: {fileID: 100100000, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+--- !u!114 &977706448 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7581463029409313518, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+  m_PrefabInstance: {fileID: 977706447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185140205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a70521cbcd5fc57db1686991769480d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1000576953
 GameObject:
   m_ObjectHideFlags: 0
