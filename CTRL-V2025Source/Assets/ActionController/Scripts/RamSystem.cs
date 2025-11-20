@@ -38,6 +38,29 @@ namespace ActionController.Scripts
         }
 
         /// <summary>
+        /// Returns a bool value specifying whether the RAM has enough
+        /// available space to allow the Ability passed as parameter
+        /// </summary>
+        /// <param name="ability"></param>
+        /// <returns></returns>
+        public bool canPerform(Ability ability)
+        {
+            var availableRam = 100 - RamCapacity;
+
+            var result = false;
+            
+            switch (ability)
+            {
+                case Ability.Copy: result = availableRam > settings.copyCost; break;
+                case Ability.Paste: result = availableRam > settings.pasteCost; break;
+                case Ability.Cut: result = availableRam > settings.cutCost; break;
+                case Ability.Undo: result = availableRam > settings.undoCost; break;
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Increases the RAM by the amount associated to the Ability passed as parameter
         /// </summary>
         /// <param name="type">The Ability that caused the increment</param>

@@ -67,6 +67,13 @@ namespace ActionController.Scripts
         public void Copy(GameObject target)
         {
             if (target == null) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.canPerform(RamSystem.Ability.Copy))
+            {
+                print("Not enough RAM available to Copy!");
+                return;
+            }
 
             CleanupOwnedPrototype();
 
