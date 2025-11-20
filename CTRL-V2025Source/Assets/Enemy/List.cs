@@ -22,6 +22,7 @@ namespace Enemy
         {
             if (_player == null) return;
 
+            // When to shoot
             float distance = Vector2.Distance(transform.position, _player.position);
             if (distance <= detectionRadius && Time.time >= _nextFireTime)
             {
@@ -30,11 +31,24 @@ namespace Enemy
             }
         }
 
+        // Shoot
         private void Shoot()
         {
             Vector2 direction = (_player.position - firePoint.position).normalized;
             GameObject proj = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
             proj.GetComponent<Projectile>().Initialize(direction, projectileSpeed);
         }
+
+        #region Gizmo
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = new Color(1f, 0f, 0f, 0.25f);
+
+            Gizmos.DrawSphere(transform.position, detectionRadius);
+
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, detectionRadius);
+        }
+        #endregion
     }
 }

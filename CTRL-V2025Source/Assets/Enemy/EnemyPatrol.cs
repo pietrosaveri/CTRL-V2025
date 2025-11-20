@@ -17,6 +17,7 @@ namespace Enemy
             _target = pointB.position;
         }
 
+        // Enemy goes from point A to point B and vice versa
         private void Update()
         {
             transform.position = Vector3.MoveTowards(transform.position, _target, _controller.Speed * Time.deltaTime);
@@ -28,6 +29,7 @@ namespace Enemy
             }
         }
 
+        // Change direction
         private void Flip()
         {
             Vector3 scale = transform.localScale;

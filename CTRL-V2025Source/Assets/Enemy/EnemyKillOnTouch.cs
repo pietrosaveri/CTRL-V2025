@@ -12,11 +12,11 @@ namespace Enemy
             _controller = GetComponent<EnemyController>();
         }
 
+        // If hit with player -> call controller that notifies player touched
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Player"))
             {
-                Debug.Log("Player colpito");
                 _controller.NotifyPlayerTouched();
             }
         }

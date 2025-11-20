@@ -15,7 +15,7 @@ namespace Enemy
         private Rigidbody2D _rb;
         private EnemyController _controller;
         private float _nextJumpTime = 0f;
-        private int _direction = 1; // 1 = verso B, -1 = verso A
+        private int _direction = 1; // 1 = to B, -1 = to A
 
         private void Awake()
         {
@@ -29,7 +29,7 @@ namespace Enemy
 
         private void Update()
         {
-            // Controllo direzione solo sull'asse X
+            // Check direction on x axis. If enemy goes over a point, it changes direction
             if ((_direction == 1 && transform.position.x >= pointB.position.x) ||
                 (_direction == -1 && transform.position.x <= pointA.position.x))
             {
@@ -37,7 +37,7 @@ namespace Enemy
                 Flip();
             }
 
-            // Salto diagonale periodico
+            // Periodic diagonal jump
             if (Time.time >= _nextJumpTime)
             {
                 Vector2 jumpVector = new Vector2(_direction * horizontalForce, jumpForce);
@@ -47,6 +47,7 @@ namespace Enemy
             }
         }
 
+        // Change direction
         private void Flip()
         {
             Vector3 scale = transform.localScale;

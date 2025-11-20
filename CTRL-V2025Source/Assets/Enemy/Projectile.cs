@@ -27,18 +27,19 @@ namespace Enemy
         {
             if (collision.gameObject.CompareTag("Player"))
             {
-                // Qui puoi chiamare il trigger di morte
+                // Trigger player dies
                 collision.gameObject.GetComponent<PlayerDeathHandler>()?.TriggerDeath();
                 Destroy(gameObject);
             }
 
+            // Destroy objects in destroyLayer
             if ((destroyLayer & (1 << collision.gameObject.layer)) != 0)
             {
-                Destroy(collision.gameObject); // distrugge blocchi Copyable
+                Destroy(collision.gameObject); 
                 Destroy(gameObject);
             }
 
-            // Altri layer → distruggi proiettile
+            // Other layers -> destroy objects
             Destroy(gameObject);
         }
     }
