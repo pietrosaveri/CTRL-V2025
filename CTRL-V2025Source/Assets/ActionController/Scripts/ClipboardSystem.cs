@@ -95,6 +95,13 @@ namespace ActionController.Scripts
         public void Cut(GameObject target)
         {
             if (target == null) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.canPerform(RamSystem.Ability.Cut))
+            {
+                print("Not enough RAM available to Cut!");
+                return;
+            }
 
             var box = target.GetComponent<BoxCollider2D>();
             if (box == null) return;
