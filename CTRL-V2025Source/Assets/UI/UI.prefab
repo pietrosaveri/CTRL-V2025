@@ -309,6 +309,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5985623329012881350}
+  - component: {fileID: 3886462080563262230}
   m_Layer: 5
   m_Name: AbiilityIndicators
   m_TagString: Untagged
@@ -340,6 +341,18 @@ RectTransform:
   m_AnchoredPosition: {x: -75.1, y: 30}
   m_SizeDelta: {x: 150, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3886462080563262230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1894829245749667040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8feb0254e9989e375867fccc44349a23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2553845391718503433
 GameObject:
   m_ObjectHideFlags: 0
@@ -390,6 +403,7 @@ MonoBehaviour:
   ability: 1
   enabledImage: {fileID: 4472987238146835002}
   disabledImage: {fileID: 9203966608483680589}
+  fillSpeed: 6
 --- !u!1 &3644060515062077636
 GameObject:
   m_ObjectHideFlags: 0
@@ -694,6 +708,7 @@ MonoBehaviour:
   ability: 3
   enabledImage: {fileID: 7122663611601179955}
   disabledImage: {fileID: 3635930812438199331}
+  fillSpeed: 6
 --- !u!1 &4536733830847832813
 GameObject:
   m_ObjectHideFlags: 0
@@ -894,6 +909,7 @@ MonoBehaviour:
   ability: 0
   enabledImage: {fileID: 2106323305338623853}
   disabledImage: {fileID: 809197873016175568}
+  fillSpeed: 6
 --- !u!1 &4945615262339569314
 GameObject:
   m_ObjectHideFlags: 0
@@ -1313,6 +1329,7 @@ MonoBehaviour:
   ability: 2
   enabledImage: {fileID: 3372071011499943600}
   disabledImage: {fileID: 1682875778069118696}
+  fillSpeed: 6
 --- !u!1 &9072042760529210054
 GameObject:
   m_ObjectHideFlags: 0

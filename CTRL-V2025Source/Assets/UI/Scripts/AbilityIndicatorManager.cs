@@ -8,28 +8,38 @@ namespace UI.Scripts
     {
         [SerializeField] private PlayerAbilities playerAbilities;
         [SerializeField] private RamSystem.Ability ability;
-    
+
         [SerializeField] private Image enabledImage;
         [SerializeField] private Image disabledImage;
+
+        [SerializeField] private float fillSpeed = 6f;
 
         private void Start()
         {
             if (!playerAbilities)
                 playerAbilities = FindFirstObjectByType<PlayerAbilities>();
         }
-        
+
         private void Update()
         {
-            if (playerAbilities.CanPerform(ability))
-            {
-                enabledImage.fillAmount = 1;
-                disabledImage.fillAmount = 0;
-            }
-            else
-            {
-                enabledImage.fillAmount = 0;
-                disabledImage.fillAmount = 1;
-            }
+            bool canPerform = playerAbilities.CanPerform(ability);
+
+            // Target values
+            float enabledTarget = canPerform ? 1f : 0f;
+            float disabledTarget = canPerform ? 0f : 1f;
+
+            // Smooth animation
+            enabledImage.fillAmount = Mathf.Lerp(
+                enabledImage.fillAmount,
+                enabledTarget,
+                Time.deltaTime * fillSpeed
+            );
+
+            disabledImage.fillAmount = Mathf.Lerp(
+                disabledImage.fillAmount,
+                disabledTarget,
+                Time.deltaTime * fillSpeed
+            );
         }
     }
 }
