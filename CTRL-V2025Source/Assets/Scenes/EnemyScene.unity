@@ -1462,6 +1462,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2897648217095823462, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_ScreenMatchMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2897648217095823462, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 800
+      objectReference: {fileID: 0}
     - target: {fileID: 3144550353564373894, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_SizeDelta.y
       value: 18
@@ -1482,6 +1490,14 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 2056221287}
+    - target: {fileID: 5558995084215058091, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_RenderMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5558995084215058091, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_PixelPerfect
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5750008697308467913, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_Pivot.x
       value: 0
