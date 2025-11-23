@@ -43,7 +43,7 @@ namespace ActionController.Scripts
         /// </summary>
         /// <param name="ability"></param>
         /// <returns></returns>
-        public bool canPerform(Ability ability)
+        public bool CanPerform(Ability ability)
         {
             var availableRam = 100 - RamCapacity;
 

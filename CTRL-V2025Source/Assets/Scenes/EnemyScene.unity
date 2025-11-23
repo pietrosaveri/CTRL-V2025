@@ -1320,6 +1320,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa18b96e4f332c544bcc9e739bf64f7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1185140246 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4585781665682239449, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+  m_PrefabInstance: {fileID: 977706447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8c905388971b10419f1c5401e2c954d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1653987057
 GameObject:
   m_ObjectHideFlags: 0
@@ -1462,6 +1473,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2445827698326091558, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: playerAbilities
+      value: 
+      objectReference: {fileID: 1185140246}
+    - target: {fileID: 2830816169460832946, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: playerAbilities
+      value: 
+      objectReference: {fileID: 1185140246}
     - target: {fileID: 2897648217095823462, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_ScreenMatchMode
       value: 0
@@ -1470,10 +1489,10 @@ PrefabInstance:
       propertyPath: m_ReferenceResolution.x
       value: 800
       objectReference: {fileID: 0}
-    - target: {fileID: 3144550353564373894, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 18
-      objectReference: {fileID: 0}
+    - target: {fileID: 3091228683999929264, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: playerAbilities
+      value: 
+      objectReference: {fileID: 1185140246}
     - target: {fileID: 3325059185179188627, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: ramSystem
       value: 
@@ -1486,6 +1505,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -41
       objectReference: {fileID: 0}
+    - target: {fileID: 4166487166864403112, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: playerAbilities
+      value: 
+      objectReference: {fileID: 1185140246}
     - target: {fileID: 5558995084215058091, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_Camera
       value: 
@@ -1496,7 +1519,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5558995084215058091, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_PixelPerfect
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5750008697308467913, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_Pivot.x
@@ -1578,9 +1601,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6595701370467695887, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 18
+    - target: {fileID: 5985623329012881350, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -75.100006
       objectReference: {fileID: 0}
     - target: {fileID: 7351983377678887673, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: clipboard
