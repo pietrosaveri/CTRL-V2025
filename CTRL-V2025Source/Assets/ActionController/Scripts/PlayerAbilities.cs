@@ -172,6 +172,11 @@ namespace ActionController.Scripts
         }
         //**************************************************************************************************************
         #endregion
+
+        public bool CanPerform(RamSystem.Ability ability)
+        {
+            return clipboardSystem.CanPerform(ability);
+        }
     }
 
 }

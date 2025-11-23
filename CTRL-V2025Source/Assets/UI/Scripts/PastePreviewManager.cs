@@ -39,7 +39,7 @@ namespace UI.Scripts
         {
             bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.LeftCommand);
 
-            if (ctrlHeld && ramSystem.canPerform(RamSystem.Ability.Paste))
+            if (ctrlHeld && ramSystem.CanPerform(RamSystem.Ability.Paste))
             {
                 // Retrieve the object from the clipboard
                 GameObject copiedObject = clipboardSystem.CopiedObject;
