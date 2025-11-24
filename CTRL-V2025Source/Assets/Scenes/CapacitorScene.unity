@@ -154,7 +154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3906832bf07bb4f1bbd1916ccfada22f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canCopy: 1
+  canCopy: 0
   canCut: 1
   canUndo: 1
 --- !u!114 &149348100
@@ -199,7 +199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3906832bf07bb4f1bbd1916ccfada22f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canCopy: 1
+  canCopy: 0
   canCut: 1
   canUndo: 1
 --- !u!58 &149348102
