@@ -1,6 +1,7 @@
 using UnityEngine;
 using ActionController.Scripts;
 using Events;
+using TMPro;
 
 namespace Capacitor
 {
@@ -28,6 +29,12 @@ namespace Capacitor
         [SerializeField] private AudioClip tickSound;
         [SerializeField] private AudioClip explosionSound;
         
+        [Header("Timer Display")]
+        [SerializeField] private Color timerActiveColor = Color.red;
+        [SerializeField] private Color timerInactiveColor = Color.gray;
+        [SerializeField] private float timerOffsetY = 0.8f;
+        [SerializeField] private float timerFontSize = 3f;
+        
         // State tracking (serialized to preserve state when copied/cut)
         [SerializeField, HideInInspector] private float _currentCountdown;
         [SerializeField, HideInInspector] private bool _isActive;
@@ -50,6 +57,9 @@ namespace Capacitor
             _triggerCollider.isTrigger = true;
             _triggerCollider.radius = activationRadius;
             
+            // Create timer display if it doesn't exist
+            CreateTimerDisplay();
+            
             // Initialize state ONLY if not already set (when first created, not when pasted)
             if (_currentCountdown == 0f)
             {
@@ -66,6 +76,35 @@ namespace Capacitor
             {
                 sparksEffect.Stop();
             }
+        }
+        
+        /// <summary>
+        /// Creates the timer display as a child object
+        /// </summary>
+        private void CreateTimerDisplay()
+        {
+            // Check if timer already exists
+            Transform existingTimer = transform.Find("Timer");
+            if (existingTimer != null) return;
+            
+            // Create timer GameObject
+            GameObject timerObj = new GameObject("Timer");
+            timerObj.transform.SetParent(transform);
+            timerObj.transform.localPosition = Vector3.zero;
+            timerObj.transform.localRotation = Quaternion.identity;
+            timerObj.transform.localScale = Vector3.one;
+            
+            // Add TextMeshPro component
+            TextMeshPro tmp = timerObj.AddComponent<TextMeshPro>();
+            tmp.fontSize = timerFontSize;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.color = timerActiveColor;
+            tmp.sortingOrder = 10; // Make sure it renders on top
+            
+            // Add CapacitorTimer script and configure it
+            CapacitorTimer timer = timerObj.AddComponent<CapacitorTimer>();
+            timer.SetColors(timerActiveColor, timerInactiveColor);
+            timer.SetOffset(timerOffsetY);
         }
 
         private void Update()
