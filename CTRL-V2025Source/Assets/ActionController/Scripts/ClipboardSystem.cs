@@ -69,7 +69,7 @@ namespace ActionController.Scripts
             if (target == null) return;
             
             // Check if the Player has enough RAM to do it
-            if (!ramSystem.canPerform(RamSystem.Ability.Copy))
+            if (!ramSystem.CanPerform(RamSystem.Ability.Copy))
             {
                 print("Not enough RAM available to Copy!");
                 return;
@@ -97,7 +97,7 @@ namespace ActionController.Scripts
             if (target == null) return;
             
             // Check if the Player has enough RAM to do it
-            if (!ramSystem.canPerform(RamSystem.Ability.Cut))
+            if (!ramSystem.CanPerform(RamSystem.Ability.Cut))
             {
                 print("Not enough RAM available to Cut!");
                 return;
@@ -211,7 +211,7 @@ namespace ActionController.Scripts
             if (!pastePos.HasValue) return;
             
             // Check if the Player has enough RAM to do it
-            if (!ramSystem.canPerform(RamSystem.Ability.Paste))
+            if (!ramSystem.CanPerform(RamSystem.Ability.Paste))
             {
                 print("Not enough RAM available to Paste!");
                 return;
@@ -237,7 +237,7 @@ namespace ActionController.Scripts
         public void Undo()
         {
             // Check if the Player has enough RAM to do it
-            if (!ramSystem.canPerform(RamSystem.Ability.Undo))
+            if (!ramSystem.CanPerform(RamSystem.Ability.Undo))
             {
                 print("Not enough RAM available to Undo!");
                 return;
@@ -275,6 +275,11 @@ namespace ActionController.Scripts
             _ownsPrototype = false;
             _copiedObject = null;
             //_copiedSize = Vector2.zero;
+        }
+
+        public bool CanPerform(RamSystem.Ability ability)
+        {
+            return ramSystem.CanPerform(ability);
         }
     }
 }
