@@ -50,8 +50,8 @@ namespace ActionController.Scripts
         private Stack<UndoData> _undoSequence = new Stack<UndoData>();
         
         //Todo
-        private Vector3 _pastePosition;
-        public Vector3 PastePosition => _pastePosition;
+        private Vector3? _pastePosition;
+        public Vector3? PastePosition => _pastePosition;
 
         private void Awake()
         {
@@ -67,6 +67,13 @@ namespace ActionController.Scripts
         public void Copy(GameObject target)
         {
             if (target == null) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.CanPerform(RamSystem.Ability.Copy))
+            {
+                print("Not enough RAM available to Copy!");
+                return;
+            }
 
             CleanupOwnedPrototype();
 
@@ -88,6 +95,13 @@ namespace ActionController.Scripts
         public void Cut(GameObject target)
         {
             if (target == null) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.CanPerform(RamSystem.Ability.Cut))
+            {
+                print("Not enough RAM available to Cut!");
+                return;
+            }
 
             var box = target.GetComponent<BoxCollider2D>();
             if (box == null) return;
@@ -130,9 +144,9 @@ namespace ActionController.Scripts
                 }*/
                 
                 Vector3? validPos = FindValidPastePosition(origin, lookDirection, settings);
-                _pastePosition = validPos ?? Vector3.zero; // if null -> zero
+                _pastePosition = validPos;
                 
-                if (_pastePosition == Vector3.zero)
+                if (_pastePosition == null)
                 {
                     //Debug.Log("Can't find valid paste position — all nearby positions are blocked!");
                 }
@@ -195,6 +209,13 @@ namespace ActionController.Scripts
             // Find valid position, null -> return
             Vector3? pastePos = FindValidPastePosition(origin, lookDirection, settings);
             if (!pastePos.HasValue) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.CanPerform(RamSystem.Ability.Paste))
+            {
+                print("Not enough RAM available to Paste!");
+                return;
+            }
 
             GameObject clone = Instantiate(_copiedObject, pastePos.Value, Quaternion.identity);
             var capabilities = clone.GetComponent<ClipboardCapabilities>();
@@ -215,6 +236,13 @@ namespace ActionController.Scripts
         // Undo
         public void Undo()
         {
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.CanPerform(RamSystem.Ability.Undo))
+            {
+                print("Not enough RAM available to Undo!");
+                return;
+            }
+            
             if (!_undoSequence.Any()) return;
             
             UndoData undoData = _undoSequence.Pop();
@@ -247,6 +275,11 @@ namespace ActionController.Scripts
             _ownsPrototype = false;
             _copiedObject = null;
             //_copiedSize = Vector2.zero;
+        }
+
+        public bool CanPerform(RamSystem.Ability ability)
+        {
+            return ramSystem.CanPerform(ability);
         }
     }
 }

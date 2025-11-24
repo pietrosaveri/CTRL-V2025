@@ -8,6 +8,7 @@ namespace ActionController.Settings
         [Header("Copy Detection")]
         public float viewDistance = 5f;
         public float viewAngle = 45f;
+        // Mask used in DetectUtils (overlapCircle)
         public LayerMask copyableMask;
 
         [Header("Paste Settings")]
