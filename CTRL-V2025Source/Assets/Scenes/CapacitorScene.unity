@@ -2311,7 +2311,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: Capacitor
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 7868161790195567018, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: canCopy
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 9016575897733992673, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
