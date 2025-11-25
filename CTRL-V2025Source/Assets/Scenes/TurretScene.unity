@@ -127,17 +127,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 526794437577389287, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 526794437577389287, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 526794437577389287, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 783298691651426485, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
       propertyPath: m_Name
       value: ListEnemy
       objectReference: {fileID: 0}
-    - target: {fileID: 3096936170006595034, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
-      propertyPath: fireRate
-      value: 2
+    - target: {fileID: 1351896879727252251, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.894
       objectReference: {fileID: 0}
-    - target: {fileID: 3096936170006595034, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
-      propertyPath: detectionRadius
-      value: 15
+    - target: {fileID: 1351896879727252251, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.369
+      objectReference: {fileID: 0}
+    - target: {fileID: 2839256080504280851, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+      propertyPath: m_Size.x
+      value: 1.0038662
+      objectReference: {fileID: 0}
+    - target: {fileID: 2839256080504280851, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+      propertyPath: m_Size.y
+      value: 0.81952596
+      objectReference: {fileID: 0}
+    - target: {fileID: 2839256080504280851, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+      propertyPath: m_Offset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2839256080504280851, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+      propertyPath: m_Offset.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7737672956558750427, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
       propertyPath: m_LocalPosition.x
