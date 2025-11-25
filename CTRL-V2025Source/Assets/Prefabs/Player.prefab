@@ -205,6 +205,7 @@ MonoBehaviour:
   playerTransform: {fileID: 1544650614272011795}
   overlayFade: {fileID: 0}
   ramSystem: {fileID: 7581463029409313518}
+  playerAbilities: {fileID: 4585781665682239449}
 --- !u!114 &5193704532476807892
 MonoBehaviour:
   m_ObjectHideFlags: 0

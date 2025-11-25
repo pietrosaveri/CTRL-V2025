@@ -14,6 +14,7 @@ namespace UI.Scripts
         [SerializeField] private ScreenOverlayFade overlayFade;
         
         [SerializeField] private RamSystem ramSystem;
+        [SerializeField] private PlayerAbilities playerAbilities;
 
         // A Bool specifying if the overlay is currently visible or not
         private bool _overlayVisible;
@@ -31,19 +32,20 @@ namespace UI.Scripts
         private void Awake()
         {
             // If not initialized, find it
-            if (playerTransform == null)
-            {
-                PlayerAbilities player = FindFirstObjectByType<PlayerAbilities>();
-                if (player != null)
-                    playerTransform = player.transform;
-            }
+            if (!playerAbilities)
+                playerAbilities = FindFirstObjectByType<PlayerAbilities>();
+            
+            if (!playerTransform)
+                playerTransform = playerAbilities.transform;
         }
         
         private void Update()
         {
             bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.LeftCommand);
+            
+            print(playerAbilities.enabled);
 
-            if (ctrlHeld && ramSystem.CanPerform(RamSystem.Ability.Copy))
+            if (playerAbilities && playerAbilities.enabled && ctrlHeld && ramSystem.CanPerform(RamSystem.Ability.Copy))
             {
                 GameObject newTarget = DetectUtils.FindCopyableInView(playerTransform.position, _lookDirection, detectSettings);
 
