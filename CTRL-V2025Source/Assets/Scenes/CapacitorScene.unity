@@ -130,7 +130,8 @@ GameObject:
   - component: {fileID: 229629926}
   - component: {fileID: 229629925}
   - component: {fileID: 229629928}
-  - component: {fileID: 229629927}
+  - component: {fileID: 229629930}
+  - component: {fileID: 229629929}
   m_Layer: 0
   m_Name: Spikes
   m_TagString: Untagged
@@ -161,7 +162,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -208,18 +209,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &229629927
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 229629924}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc1161a78123e40478a802eda187835f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &229629928
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -266,6 +255,35 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &229629929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229629924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8eafcf5683cac14e88e751013ccb98a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &229629930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229629924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6a7f9c46abb824f97b884cdcb5376f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyName: 
+  speed: 2
+  onPlayerTouched:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &306781641
 GameObject:
   m_ObjectHideFlags: 0
@@ -2785,11 +2803,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 13912079567360853, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -24.34
+      value: -24.4
       objectReference: {fileID: 0}
     - target: {fileID: 13912079567360853, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.47
+      value: -3.49
       objectReference: {fileID: 0}
     - target: {fileID: 13912079567360853, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3004,9 +3022,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7606773773293859127, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
     - target: {fileID: 7738793560647911074, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
       propertyPath: m_Name
       value: firewall
+      objectReference: {fileID: 0}
+    - target: {fileID: 7738793560647911074, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
