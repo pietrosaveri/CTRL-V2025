@@ -10,6 +10,8 @@ namespace Enemy
         [SerializeField] private float projectileSpeed = 5f;
         [SerializeField] private float detectionRadius = 8f;
 
+        [SerializeField] private float distanceDebug = 0f;
+
         private float _nextFireTime = 0f;
         private Transform _player;
 
@@ -24,8 +26,10 @@ namespace Enemy
 
             // When to shoot
             float distance = Vector2.Distance(transform.position, _player.position);
+            distanceDebug = distance;
             if (distance <= detectionRadius && Time.time >= _nextFireTime)
             {
+                Debug.Log("Detected");
                 Shoot();
                 _nextFireTime = Time.time + fireRate;
             }
@@ -34,6 +38,7 @@ namespace Enemy
         // Shoot
         private void Shoot()
         {
+            Debug.Log("Shoot!");
             Vector2 direction = (_player.position - firePoint.position).normalized;
             GameObject proj = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
             proj.GetComponent<Projectile>().Initialize(direction, projectileSpeed);
