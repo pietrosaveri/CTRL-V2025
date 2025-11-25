@@ -22,7 +22,7 @@ namespace UI.Scripts
 
         private void Update()
         {
-            bool canPerform = playerAbilities.CanPerform(ability);
+            bool canPerform = playerAbilities.enabled && playerAbilities.CanPerform(ability);
 
             // Target values
             float enabledTarget = canPerform ? 1f : 0f;
