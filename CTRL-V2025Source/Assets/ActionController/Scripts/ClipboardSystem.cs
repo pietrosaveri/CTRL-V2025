@@ -39,7 +39,7 @@ namespace ActionController.Scripts
     //*********************************************************************************************************************
     public class ClipboardSystem : MonoBehaviour
     {
-        public static ClipboardSystem Instance { get; private set; }
+        private static ClipboardSystem Instance { get; set; }
         
         [SerializeField] private RamSystem ramSystem;
 
@@ -81,35 +81,9 @@ namespace ActionController.Scripts
             var box = target.GetComponent<BoxCollider2D>();
             if (box == null) return;
 
-            // Check if this is a Capacitor - needs special handling to create independent copies
-            var capacitor = target.GetComponent<Capacitor.Capacitor>();
-            if (capacitor != null)
-            {
-                // Create a prototype snapshot for Capacitor (like Cut does)
-                // This ensures each paste gets an independent countdown
-                GameObject proto = Instantiate(target);
-                proto.name = target.name + "_CopyProto";
-                proto.SetActive(false);
-                AuraCleanupUtility.HideAuraInHierarchy(proto);
-                
-                // Reset the prototype to fresh state
-                var protoCapacitor = proto.GetComponent<Capacitor.Capacitor>();
-                if (protoCapacitor != null)
-                {
-                    protoCapacitor.ResetToFreshState();
-                }
-                
-                _copiedObject = proto;
-                _ownsPrototype = true;
-            }
-            else
-            {
-                // For non-Capacitor objects, use direct reference as before
-                _copiedObject = target;
-                _ownsPrototype = false;
-            }
-            
-            _copiedSize = box.bounds.size * 0.99f; // 1% di margine per evitare falsi positivi
+            _copiedObject = target;
+            _ownsPrototype = false;
+            _copiedSize = box.bounds.size * 0.99f; // 1% di to avoid false positives
             
             Debug.Log($"Copied: {target.name}");
             
@@ -146,13 +120,6 @@ namespace ActionController.Scripts
             _copiedObject = proto;
             _ownsPrototype = true;
             
-            // Notify Capacitor in prototype if it's being cut
-            var capacitor = proto.GetComponent<Capacitor.Capacitor>();
-            if (capacitor != null)
-            {
-                capacitor.OnCopiedToClipboard();
-            }
-
             // Add to undo stack
             GameObject cutObject = Instantiate(target);
             cutObject.name = target.name + "_Undone";
@@ -258,21 +225,7 @@ namespace ActionController.Scripts
             clone.name = _copiedObject.name.Replace("_Proto", "").Replace("_CopyProto", "") + "_Copy";
             clone.SetActive(true);
             AuraCleanupUtility.RemoveAuraFromHierarchy(clone);
-            
-            // Notify Capacitor if it's being pasted
-            var capacitor = clone.GetComponent<Capacitor.Capacitor>();
-            if (capacitor != null)
-            {
-                // Only call OnPastedFromClipboard if this was a Cut (frozen state)
-                // For Copy, the capacitor is already in fresh state, just needs to be active
-                if (capacitor.IsActive() || capacitor.GetRemainingTime() < capacitor.GetCountdownTime())
-                {
-                    // This was a Cut - resume from frozen state
-                    capacitor.OnPastedFromClipboard();
-                }
-                // else: This was a Copy - already fresh, will activate when player approaches
-            }
-
+     
             // Add to undo stack
             _undoSequence.Push(new UndoData(clone, "Pasted"));
             Debug.Log($"Pasted {clone.name} at {pastePos.Value}");
