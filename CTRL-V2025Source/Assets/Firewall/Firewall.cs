@@ -4,7 +4,6 @@ using ActionController.Scripts;
 
 namespace Firewall
 {
-    [RequireComponent(typeof(ClipboardCapabilities))]
     public class Firewall : MonoBehaviour
     {
         [Header("Movement Settings")]
