@@ -81,9 +81,16 @@ namespace ActionController.Scripts
             var box = target.GetComponent<BoxCollider2D>();
             if (box == null) return;
 
-            _copiedObject = target;
-            _ownsPrototype = false;
             _copiedSize = box.bounds.size * 0.99f; // 1% di to avoid false positives
+
+            // Create a detached prototype for the clipboard (same logic as Cut)
+            GameObject proto = Instantiate(target);
+            proto.name = target.name + "_CopyProto";
+            proto.SetActive(false);
+            AuraCleanupUtility.HideAuraInHierarchy(proto);
+
+            _copiedObject = proto;
+            _ownsPrototype = true;
             
             Debug.Log($"Copied: {target.name}");
             
