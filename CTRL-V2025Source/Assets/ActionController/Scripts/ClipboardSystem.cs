@@ -227,7 +227,12 @@ namespace ActionController.Scripts
 
             GameObject clone = Instantiate(_copiedObject, pastePos.Value, Quaternion.identity);
             var capabilities = clone.GetComponent<ClipboardCapabilities>();
-            if (capabilities != null) capabilities.canUndo = true;
+            if (capabilities != null)
+            {
+                capabilities.canUndo = true;
+                capabilities.canCopy = false;
+                capabilities.canCut = false;
+            }
 
             clone.name = _copiedObject.name.Replace("_Proto", "").Replace("_CopyProto", "") + "_Copy";
             clone.SetActive(true);
