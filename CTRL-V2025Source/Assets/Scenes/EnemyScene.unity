@@ -191,6 +191,7 @@ GameObject:
   - component: {fileID: 306781642}
   - component: {fileID: 306781644}
   - component: {fileID: 306781643}
+  - component: {fileID: 306781645}
   m_Layer: 6
   m_Name: Box
   m_TagString: Untagged
@@ -314,6 +315,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &306781645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 306781641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3906832bf07bb4f1bbd1916ccfada22f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canCopy: 1
+  canCut: 1
+  canUndo: 0
 --- !u!1 &483893883
 GameObject:
   m_ObjectHideFlags: 0
@@ -693,6 +709,7 @@ GameObject:
   - component: {fileID: 867319602}
   - component: {fileID: 867319604}
   - component: {fileID: 867319603}
+  - component: {fileID: 867319605}
   m_Layer: 6
   m_Name: Box
   m_TagString: Untagged
@@ -816,6 +833,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &867319605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867319601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3906832bf07bb4f1bbd1916ccfada22f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canCopy: 1
+  canCut: 1
+  canUndo: 0
 --- !u!114 &939394547 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 891277899016959127, guid: b924a2c13f6108b408395a26c699d7b2, type: 3}
@@ -1115,6 +1147,7 @@ GameObject:
   - component: {fileID: 1653987058}
   - component: {fileID: 1653987060}
   - component: {fileID: 1653987059}
+  - component: {fileID: 1653987061}
   m_Layer: 0
   m_Name: Box
   m_TagString: Untagged
@@ -1238,6 +1271,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1653987061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1653987057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3906832bf07bb4f1bbd1916ccfada22f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canCopy: 1
+  canCut: 1
+  canUndo: 0
 --- !u!1001 &1659806557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1481,6 +1529,7 @@ GameObject:
   - component: {fileID: 2012689768}
   - component: {fileID: 2012689770}
   - component: {fileID: 2012689769}
+  - component: {fileID: 2012689771}
   m_Layer: 6
   m_Name: Box
   m_TagString: Untagged
@@ -1604,6 +1653,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2012689771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2012689767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3906832bf07bb4f1bbd1916ccfada22f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canCopy: 1
+  canCut: 1
+  canUndo: 0
 --- !u!1 &2016817496
 GameObject:
   m_ObjectHideFlags: 0
