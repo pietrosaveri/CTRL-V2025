@@ -42,8 +42,6 @@ namespace UI.Scripts
         private void Update()
         {
             bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.LeftCommand);
-            
-            print(playerAbilities.enabled);
 
             if (playerAbilities && playerAbilities.enabled && ctrlHeld && ramSystem.CanPerform(RamSystem.Ability.Copy))
             {

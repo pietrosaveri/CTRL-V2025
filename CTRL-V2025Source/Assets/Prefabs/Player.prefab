@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 1691757977623835300}
   - component: {fileID: 2520563799983465957}
   - component: {fileID: 4255207835463836841}
+  - component: {fileID: 2686902288365220215}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -316,6 +317,22 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   playerAbilities: {fileID: 4585781665682239449}
+--- !u!114 &2686902288365220215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42cd75fc29d09f3b69aa9e9e6dddf16a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerAbilities: {fileID: 4585781665682239449}
+  clickCount: 50
+  resetTime: 0.5
+  spamButton: 102
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0
