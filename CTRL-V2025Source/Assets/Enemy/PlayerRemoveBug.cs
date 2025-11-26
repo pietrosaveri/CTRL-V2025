@@ -12,6 +12,8 @@ namespace Enemy
         [SerializeField] private float resetTime = 0.5f;
         
         [SerializeField] private KeyCode spamButton = KeyCode.F;
+        
+        [SerializeField] private bool isResetInstant =  false;
 
         private int counter = 0;
         private float timeCounter = 0f;
@@ -57,8 +59,19 @@ namespace Enemy
                     // If the wait between clicks is too much, reset the counter -> Player loses its spam progress
                     if (timeCounter >= resetTime)
                     {
-                        Reset();
-                        print("Counter reset");
+                        if (isResetInstant)
+                        {
+                            Reset();
+                            print("Counter reset");
+                        }
+                        else
+                        {
+                            if (counter > 0)
+                            {
+                                counter--;
+                                print("Counter decreased");
+                            }
+                        }
                     }
                 }
             }
