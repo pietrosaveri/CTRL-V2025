@@ -14,6 +14,9 @@ namespace UI.Scripts
         [SerializeField] private RamSystem ramSystem;
 
         [SerializeField] private Color highlightColor = new Color(1f, 0.92f, 0.23f, 0.6f);
+
+        [SerializeField] private bool showAll = false;
+        [SerializeField] private int showLast = 3;
         
         // Targets
         private Stack<UndoData> undoStack = new Stack<UndoData>();
@@ -44,8 +47,21 @@ namespace UI.Scripts
         
         private void SyncDummiesWithUndoList(IEnumerable<UndoData> undoSequence)
         {
+            // Take only the last `showLast` elements if showAll is false
+            IEnumerable<UndoData> relevantUndoSequence;
+            if (showAll)
+            {
+                relevantUndoSequence = undoSequence;
+            }
+            else
+            {
+                var list = new List<UndoData>(undoSequence);
+                int count = Mathf.Min(showLast, list.Count);
+                relevantUndoSequence = list.GetRange(0, count); // take first `count` elements
+            }
+
             HashSet<GameObject> currentUndoObjects = new();
-            foreach (var undo in undoSequence)
+            foreach (var undo in relevantUndoSequence)
                 currentUndoObjects.Add(undo.obj);
 
             // Clean up null entries in dictionary
@@ -61,7 +77,7 @@ namespace UI.Scripts
                     dummies[realObj] = CreateDummy(realObj);
                 else
                     dummy.transform.position = realObj.transform.position;
-                
+        
                 HighlightTarget(dummy, true);
             }
 
