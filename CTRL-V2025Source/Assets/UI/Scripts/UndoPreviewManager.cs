@@ -1,0 +1,136 @@
+using System.Collections.Generic;
+using ActionController.Scripts;
+using ActionController.Settings;
+using UnityEngine;
+
+namespace UI.Scripts
+{
+    /// <summary>
+    /// This script is dedicated to highlighting undo-able objects when CTRL is held
+    /// </summary>
+    public class UndoPreviewManager : MonoBehaviour
+    {
+        [SerializeField] private ClipboardSystem clipboardSystem;
+        [SerializeField] private RamSystem ramSystem;
+
+        [SerializeField] private Color highlightColor = new Color(1f, 0.92f, 0.23f, 0.6f);
+        
+        // Targets
+        private Stack<UndoData> undoStack = new Stack<UndoData>();
+        //private Stack<GameObject> dummies = new Stack<GameObject>();
+        
+        private readonly Dictionary<GameObject, GameObject> dummies = new();
+        
+        private bool previewsActive = false;
+
+        private void Update()
+        {
+            bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.LeftCommand);
+            bool canUndo = ramSystem.CanPerform(RamSystem.Ability.Undo);
+
+            var undoSequence = clipboardSystem.UndoSequence;
+            
+            if (ctrlHeld && canUndo)
+            {
+                previewsActive = true;
+                SyncDummiesWithUndoList(undoSequence);
+            }
+            else if (previewsActive)
+            {
+                previewsActive = false;
+                DeleteDummies();
+            }
+        }
+        
+        private void SyncDummiesWithUndoList(IEnumerable<UndoData> undoSequence)
+        {
+            HashSet<GameObject> currentUndoObjects = new();
+            foreach (var undo in undoSequence)
+                currentUndoObjects.Add(undo.obj);
+
+            // Clean up null entries in dictionary
+            var keys = new List<GameObject>(dummies.Keys);
+            foreach (var key in keys)
+                if (dummies[key] == null)
+                    dummies.Remove(key);
+
+            // Add or update dummies
+            foreach (var realObj in currentUndoObjects)
+            {
+                if (!dummies.TryGetValue(realObj, out var dummy) || dummy == null)
+                    dummies[realObj] = CreateDummy(realObj);
+                else
+                    dummy.transform.position = realObj.transform.position;
+                
+                HighlightTarget(dummy, true);
+            }
+
+            // Remove stale dummies
+            List<GameObject> toRemove = new();
+            foreach (var key in dummies.Keys)
+                if (!currentUndoObjects.Contains(key))
+                    toRemove.Add(key);
+
+            foreach (var key in toRemove)
+            {
+                Destroy(dummies[key]);
+                dummies.Remove(key);
+            }
+        }
+        
+        private GameObject CreateDummy(GameObject realObj)
+        {
+            var dummyObj = Instantiate(realObj);
+            dummyObj.name = realObj.name + "_Preview";
+
+            // Sprite invisible
+            if (dummyObj.TryGetComponent<SpriteRenderer>(out var sr))
+            {
+                sr.color = new Color(0f, 0f, 0f, 0f);
+                sr.sortingOrder = sr.sortingOrder - 1;
+            }
+
+            // Collider
+            if (dummyObj.TryGetComponent<Collider2D>(out var col))
+                col.isTrigger = true;
+
+            dummyObj.layer = LayerMask.NameToLayer("Undoable");
+            dummyObj.transform.position = realObj.transform.position;
+            dummyObj.transform.localScale = realObj.transform.localScale;
+
+            // Aura
+            HighlightTarget(dummyObj, true);
+            dummyObj.SetActive(true);
+            return dummyObj;
+        }
+        
+        private void DeleteDummies()
+        {
+            foreach (var item in dummies)
+            {
+                Destroy(item.Value);
+            }
+        }
+
+        private void HighlightTarget(GameObject target, bool enable)
+        {
+            if (target != null)
+            {
+                if (enable)
+                {
+                    // Add aura if it doesn't already exist
+                    if (!target.TryGetComponent(out AuraEffect aura))
+                        aura = target.AddComponent<AuraEffect>();
+                    aura.SetColor(highlightColor);
+                    aura.SetVisible(true);
+                }
+                else
+                {
+                    // Remove aura when deselecting
+                    if (target.TryGetComponent(out AuraEffect aura))
+                        Destroy(aura);
+                }
+            }
+        }
+    }
+}
