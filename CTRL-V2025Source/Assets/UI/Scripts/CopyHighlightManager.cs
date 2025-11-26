@@ -12,6 +12,8 @@ namespace UI.Scripts
         [SerializeField] private DetectSettings detectSettings;
         [SerializeField] private Transform playerTransform;
         [SerializeField] private ScreenOverlayFade overlayFade;
+        
+        [SerializeField] private RamSystem ramSystem;
 
         // A Bool specifying if the overlay is currently visible or not
         private bool _overlayVisible;
@@ -41,7 +43,7 @@ namespace UI.Scripts
         {
             bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.LeftCommand);
 
-            if (ctrlHeld)
+            if (ctrlHeld && ramSystem.CanPerform(RamSystem.Ability.Copy))
             {
                 GameObject newTarget = DetectUtils.FindCopyableInView(playerTransform.position, _lookDirection, detectSettings);
 

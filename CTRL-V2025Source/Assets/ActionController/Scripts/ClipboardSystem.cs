@@ -41,8 +41,8 @@ namespace ActionController.Scripts
     //*********************************************************************************************************************
     public class ClipboardSystem : MonoBehaviour
     {
-        public static ClipboardSystem Instance { get; private set; }
-
+        private static ClipboardSystem Instance { get; set; }
+        
         [SerializeField] private RamSystem ramSystem;
 
         private GameObject _copiedObject;
@@ -53,8 +53,8 @@ namespace ActionController.Scripts
         public Stack<UndoData> UndoSequence => _undoSequence;
 
         //Todo
-        private Vector3 _pastePosition;
-        public Vector3 PastePosition => _pastePosition;
+        private Vector3? _pastePosition;
+        public Vector3? PastePosition => _pastePosition;
 
         private void Awake()
         {
@@ -71,6 +71,13 @@ namespace ActionController.Scripts
         public void Copy(GameObject target)
         {
             if (target == null) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.CanPerform(RamSystem.Ability.Copy))
+            {
+                print("Not enough RAM available to Copy!");
+                return;
+            }
 
             CleanupOwnedPrototype();
 
@@ -78,9 +85,17 @@ namespace ActionController.Scripts
             var box = target.GetComponent<BoxCollider2D>();
             if (box == null) return;
 
-            _copiedObject = target;
-            _copiedSize = box.bounds.size * 0.99f; // 1% di margine per evitare falsi positivi
-            _ownsPrototype = false;
+            _copiedSize = box.bounds.size * 0.99f; // 1% di to avoid false positives
+
+            // Create a detached prototype for the clipboard (same logic as Cut)
+            GameObject proto = Instantiate(target);
+            proto.name = target.name + "_CopyProto";
+            proto.SetActive(false);
+            AuraCleanupUtility.HideAuraInHierarchy(proto);
+
+            _copiedObject = proto;
+            _ownsPrototype = true;
+            
             Debug.Log($"Copied: {target.name}");
 
             // Add Copy cost to RAM
@@ -92,6 +107,13 @@ namespace ActionController.Scripts
         public void Cut(GameObject target)
         {
             if (target == null) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.CanPerform(RamSystem.Ability.Cut))
+            {
+                print("Not enough RAM available to Cut!");
+                return;
+            }
 
             var box = target.GetComponent<BoxCollider2D>();
             if (box == null) return;
@@ -108,7 +130,7 @@ namespace ActionController.Scripts
 
             _copiedObject = proto;
             _ownsPrototype = true;
-
+            
             // Add to undo stack
             _undoSequence.Push(new UndoData(target, UndoData.ActionType.Cut));
             target.SetActive(false);
@@ -130,9 +152,9 @@ namespace ActionController.Scripts
                 }*/
 
                 Vector3? validPos = FindValidPastePosition(origin, lookDirection, settings);
-                _pastePosition = validPos ?? Vector3.zero; // if null -> zero
-
-                if (_pastePosition == Vector3.zero)
+                _pastePosition = validPos;
+                
+                if (_pastePosition == null)
                 {
                     //Debug.Log("Can't find valid paste position — all nearby positions are blocked!");
                 }
@@ -195,14 +217,21 @@ namespace ActionController.Scripts
             // Find valid position, null -> return
             Vector3? pastePos = FindValidPastePosition(origin, lookDirection, settings);
             if (!pastePos.HasValue) return;
+            
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.CanPerform(RamSystem.Ability.Paste))
+            {
+                print("Not enough RAM available to Paste!");
+                return;
+            }
 
             GameObject clone = Instantiate(_copiedObject, pastePos.Value, Quaternion.identity);
             //clone.GetComponent<ClipboardCapabilities>().canUndo = true;
 
-            clone.name = _copiedObject.name.Replace("_Proto", "") + "_Copy";
+            clone.name = _copiedObject.name.Replace("_Proto", "").Replace("_CopyProto", "") + "_Copy";
             clone.SetActive(true);
             AuraCleanupUtility.RemoveAuraFromHierarchy(clone);
-
+     
             // Add to undo stack
             _undoSequence.Push(new UndoData(clone, UndoData.ActionType.Paste));
             Debug.Log($"Pasted {clone.name} at {pastePos.Value}");
@@ -214,6 +243,13 @@ namespace ActionController.Scripts
         // Undo
         public void Undo()
         {
+            // Check if the Player has enough RAM to do it
+            if (!ramSystem.CanPerform(RamSystem.Ability.Undo))
+            {
+                print("Not enough RAM available to Undo!");
+                return;
+            }
+            
             if (!_undoSequence.Any()) return;
 
             UndoData undoData = _undoSequence.Pop();
@@ -253,6 +289,11 @@ namespace ActionController.Scripts
             _ownsPrototype = false;
             _copiedObject = null;
             //_copiedSize = Vector2.zero;
+        }
+
+        public bool CanPerform(RamSystem.Ability ability)
+        {
+            return ramSystem.CanPerform(ability);
         }
 
         public void AddToUndoStack(GameObject undoneGo)
