@@ -819,6 +819,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 84ef58b8d91fe534bbd36ddc3b04b79e, type: 3}
+--- !u!20 &1025779108 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 3778211458540690968, guid: 84ef58b8d91fe534bbd36ddc3b04b79e, type: 3}
+  m_PrefabInstance: {fileID: 1025779107}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1139168697
 GameObject:
   m_ObjectHideFlags: 0
@@ -2022,7 +2027,7 @@ PrefabInstance:
     - target: {fileID: 5558995084215058091, guid: b924a2c13f6108b408395a26c699d7b2, type: 3}
       propertyPath: m_Camera
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1025779108}
     - target: {fileID: 5558995084215058091, guid: b924a2c13f6108b408395a26c699d7b2, type: 3}
       propertyPath: m_RenderMode
       value: 1
