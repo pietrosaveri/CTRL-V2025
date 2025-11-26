@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using ActionController.Scripts;
 using ActionController.Settings;
 using UnityEngine;
@@ -44,21 +45,14 @@ namespace UI.Scripts
                 DeleteDummies();
             }
         }
-        
+
         private void SyncDummiesWithUndoList(IEnumerable<UndoData> undoSequence)
         {
-            // Take only the last `showLast` elements if showAll is false
-            IEnumerable<UndoData> relevantUndoSequence;
-            if (showAll)
-            {
-                relevantUndoSequence = undoSequence;
-            }
-            else
-            {
-                var list = new List<UndoData>(undoSequence);
-                int count = Mathf.Min(showLast, list.Count);
-                relevantUndoSequence = list.GetRange(0, count); // take first `count` elements
-            }
+            // Slice according to showAll / showLast
+            List<UndoData> list = new List<UndoData>(undoSequence);
+            IEnumerable<UndoData> relevantUndoSequence = showAll 
+                ? list 
+                : list.GetRange(0, Mathf.Min(showLast, list.Count));
 
             HashSet<GameObject> currentUndoObjects = new();
             foreach (var undo in relevantUndoSequence)
@@ -74,11 +68,39 @@ namespace UI.Scripts
             foreach (var realObj in currentUndoObjects)
             {
                 if (!dummies.TryGetValue(realObj, out var dummy) || dummy == null)
-                    dummies[realObj] = CreateDummy(realObj);
+                {
+                    dummy = CreateDummy(realObj);
+                    dummies[realObj] = dummy;
+                }
                 else
+                {
                     dummy.transform.position = realObj.transform.position;
-        
-                HighlightTarget(dummy, true);
+                }
+            }
+
+            // Update aura opacity based on stack order (newest element is brightest)
+            int total = relevantUndoSequence.Count();
+            int index = 0;
+            foreach (var undo in relevantUndoSequence.Reverse()) // <-- reverse iteration
+            {
+                var realObj = undo.obj;
+
+                float t = (float)(index + 1) / total;
+                float opacity = Mathf.Pow(t, 3) * highlightColor.a;
+                opacity = Mathf.Max(opacity, 0.1f);
+
+                if (dummies.TryGetValue(realObj, out var dummy) && dummy != null)
+                {
+                    if (!dummy.TryGetComponent(out AuraEffect aura))
+                        aura = dummy.AddComponent<AuraEffect>();
+
+                    Color c = highlightColor;
+                    c.a = opacity;
+                    aura.SetColor(c);
+                    aura.SetVisible(true);
+                }
+
+                index++;
             }
 
             // Remove stale dummies
