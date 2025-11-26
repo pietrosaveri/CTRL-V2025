@@ -49,11 +49,13 @@ namespace UI.Scripts
 
                 if (newTarget != _currentTarget)
                 {
-                    if (_currentTarget != null) HighlightTarget(_currentTarget, false);
+                    if (_currentTarget) 
+                        HighlightTarget(_currentTarget, false);
 
                     _currentTarget = newTarget;
 
-                    if (_currentTarget != null) HighlightTarget(_currentTarget, true);
+                    if (_currentTarget) 
+                        HighlightTarget(_currentTarget, true);
                 }
 
                 // Show the overlay (if not already shown)
@@ -72,7 +74,7 @@ namespace UI.Scripts
                     _overlayVisible = false;
                 }
 
-                if (_currentTarget != null)
+                if (_currentTarget)
                 {
                     HighlightTarget(_currentTarget, false);
                     _currentTarget = null;
@@ -87,7 +89,7 @@ namespace UI.Scripts
 
         private void HighlightTarget(GameObject target, bool enable)
         {
-            if (target != null)
+            if (target)
             {
                 if (enable)
                 {
