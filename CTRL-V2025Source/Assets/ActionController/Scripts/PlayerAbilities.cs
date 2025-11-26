@@ -1,3 +1,4 @@
+using System;
 using ActionController.Scripts;
 using ActionController.Settings;
 using UnityEngine;
@@ -27,6 +28,13 @@ namespace ActionController.Scripts
         private Vector2 _lookDirection = Vector2.right;
         // Targets
         private GameObject _copyTarget;
+
+        public bool CanUseAbilities { get; private set; }
+
+        private void Start()
+        {
+            CanUseAbilities = true;
+        }
 
         private void Awake()
         {
@@ -72,6 +80,12 @@ namespace ActionController.Scripts
         // Handles Copy Ability (CTRL-C)
         private void TryCopy()
         {
+            if (!CanUseAbilities)
+            {
+                Debug.Log("Can't use abilities right now...");
+                return;
+            }
+            
             if (_copyTarget == null)
             {
                 Debug.Log("No copyable object in view");
@@ -91,6 +105,12 @@ namespace ActionController.Scripts
         // Handles Paste Ability (CTRL-V)
         private void TryPaste()
         {
+            if (!CanUseAbilities)
+            {
+                Debug.Log("Can't use abilities right now...");
+                return;
+            }
+            
             if (clipboardSystem.CopiedObject == null)
             {
                 Debug.Log("Nothing to paste");
@@ -104,6 +124,12 @@ namespace ActionController.Scripts
         // Handles Cut Ability (CTRL-X)
         private void TryCut()
         {
+            if (!CanUseAbilities)
+            {
+                Debug.Log("Can't use abilities right now...");
+                return;
+            }
+            
             if (_copyTarget == null)
             {
                 Debug.Log("No cuttable object in view");
@@ -123,6 +149,12 @@ namespace ActionController.Scripts
         // Handles Undo Ability (CTRL-Z)
         private void TryUndo()
         {
+            if (!CanUseAbilities)
+            {
+                Debug.Log("Can't use abilities right now...");
+                return;
+            }
+            
             clipboardSystem.Undo();
         }
 
@@ -172,6 +204,11 @@ namespace ActionController.Scripts
         }
         //**************************************************************************************************************
         #endregion
+
+        public bool CanPerform(RamSystem.Ability ability)
+        {
+            return CanUseAbilities && clipboardSystem.CanPerform(ability);
+        }
     }
 
 }

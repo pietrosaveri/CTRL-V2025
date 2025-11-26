@@ -1,4 +1,5 @@
 using System;
+using ActionController.Scripts;
 using UnityEngine;
 
 namespace TarodevController
@@ -15,10 +16,13 @@ namespace TarodevController
     {
         [SerializeField] private ScriptableStats _stats;
         private Rigidbody2D _rb;
-        private BoxCollider2D _col;
+        private CapsuleCollider2D _col;
         private FrameInput _frameInput;
         private Vector2 _frameVelocity;
         private bool _cachedQueryStartInColliders;
+        
+        // *** CUSTOM STUFF ***
+        [SerializeField] private RamSystem ramSystem;
 
         #region Interface
 
@@ -30,10 +34,16 @@ namespace TarodevController
 
         private float _time;
 
+        private void Start()
+        {
+            if (!ramSystem)
+                ramSystem  = FindFirstObjectByType<RamSystem>();
+        }
+
         private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
-            _col = GetComponent<BoxCollider2D>();
+            _col = GetComponent<CapsuleCollider2D>();
 
             _cachedQueryStartInColliders = Physics2D.queriesStartInColliders;
         }
@@ -70,8 +80,12 @@ namespace TarodevController
         {
             CheckCollisions();
 
-            HandleJump();
-            HandleDirection();
+            if (!ramSystem.IsCritical)
+            {
+                HandleJump();
+                HandleDirection();
+            }
+
             HandleGravity();
             
             ApplyMovement();
@@ -87,8 +101,8 @@ namespace TarodevController
             Physics2D.queriesStartInColliders = false;
 
             // Ground and Ceiling
-            bool groundHit = Physics2D.BoxCast(_col.bounds.center, _col.size, 0, Vector2.down, _stats.GrounderDistance, ~_stats.PlayerLayer);
-            bool ceilingHit = Physics2D.BoxCast(_col.bounds.center, _col.size, 0, Vector2.up, _stats.GrounderDistance, ~_stats.PlayerLayer);
+            bool groundHit = Physics2D.CapsuleCast(_col.bounds.center, _col.size, _col.direction, 0, Vector2.down, _stats.GrounderDistance, ~_stats.PlayerLayer);
+            bool ceilingHit = Physics2D.CapsuleCast(_col.bounds.center, _col.size, _col.direction, 0,Vector2.up, _stats.GrounderDistance, ~_stats.PlayerLayer);
 
             // Hit a Ceiling
             if (ceilingHit) _frameVelocity.y = Mathf.Min(0, _frameVelocity.y);
