@@ -16,6 +16,14 @@ namespace Enemy
         private int counter = 0;
         private float timeCounter = 0f;
 
+        /// <summary>
+        /// Returns a float value between 0 and 1 indicating the progress of the spam (current counter / total clicks) 
+        /// </summary>
+        public float GetProgress()
+        {
+            return (float)counter / (float)clickCount;
+        }
+
         // Update is called once per frame
         void Update()
         {
