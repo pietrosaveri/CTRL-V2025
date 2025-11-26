@@ -312,7 +312,7 @@ GameObject:
   - component: {fileID: 3886462080563262230}
   - component: {fileID: 4671247818611948399}
   m_Layer: 5
-  m_Name: AbiilityIndicators
+  m_Name: AbilityIndicators
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -376,7 +376,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5488021239374354118}
   - component: {fileID: 2830816169460832946}
-  - component: {fileID: 250934525539631229}
   m_Layer: 5
   m_Name: PasteIndicator
   m_TagString: Untagged
@@ -415,26 +414,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerAbilities: {fileID: 0}
   ability: 1
-  enabledImage: {fileID: 4472987238146835002}
-  disabledImage: {fileID: 9203966608483680589}
-  fillSpeed: 6
---- !u!114 &250934525539631229
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2553845391718503433}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9aa2ad601eff2a5a806ecce15e2e58b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerAbilities: {fileID: 0}
+  removeBug: {fileID: 0}
   availableColor: {r: 255, g: 255, b: 255, a: 255}
   unavailableColor: {r: 255, g: 0, b: 0, a: 255}
   enabledImage: {fileID: 4472987238146835002}
   disabledImage: {fileID: 9203966608483680589}
+  fillSpeed: 6
 --- !u!1 &3644060515062077636
 GameObject:
   m_ObjectHideFlags: 0
@@ -699,7 +684,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1433795816488222040}
   - component: {fileID: 3091228683999929264}
-  - component: {fileID: 5056384330192819946}
   m_Layer: 5
   m_Name: UndoIndicator
   m_TagString: Untagged
@@ -738,26 +722,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerAbilities: {fileID: 0}
   ability: 3
-  enabledImage: {fileID: 7122663611601179955}
-  disabledImage: {fileID: 3635930812438199331}
-  fillSpeed: 6
---- !u!114 &5056384330192819946
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4515089258981797735}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9aa2ad601eff2a5a806ecce15e2e58b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerAbilities: {fileID: 0}
+  removeBug: {fileID: 0}
   availableColor: {r: 255, g: 255, b: 255, a: 255}
   unavailableColor: {r: 255, g: 0, b: 0, a: 255}
   enabledImage: {fileID: 7122663611601179955}
   disabledImage: {fileID: 3635930812438199331}
+  fillSpeed: 6
 --- !u!1 &4536733830847832813
 GameObject:
   m_ObjectHideFlags: 0
@@ -918,7 +888,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3715673119189692593}
   - component: {fileID: 2445827698326091558}
-  - component: {fileID: 7265924242160810689}
   m_Layer: 5
   m_Name: CopyIndicator
   m_TagString: Untagged
@@ -957,26 +926,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerAbilities: {fileID: 0}
   ability: 0
-  enabledImage: {fileID: 2106323305338623853}
-  disabledImage: {fileID: 809197873016175568}
-  fillSpeed: 6
---- !u!114 &7265924242160810689
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4746506672128345029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9aa2ad601eff2a5a806ecce15e2e58b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerAbilities: {fileID: 0}
+  removeBug: {fileID: 0}
   availableColor: {r: 255, g: 255, b: 255, a: 255}
   unavailableColor: {r: 255, g: 0, b: 0, a: 255}
   enabledImage: {fileID: 2106323305338623853}
   disabledImage: {fileID: 809197873016175568}
+  fillSpeed: 6
 --- !u!1 &4945615262339569314
 GameObject:
   m_ObjectHideFlags: 0
@@ -1356,7 +1311,6 @@ GameObject:
   m_Component:
   - component: {fileID: 581450260662129262}
   - component: {fileID: 4166487166864403112}
-  - component: {fileID: 3266194517691891045}
   m_Layer: 5
   m_Name: CutIndicator
   m_TagString: Untagged
@@ -1395,26 +1349,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerAbilities: {fileID: 0}
   ability: 2
-  enabledImage: {fileID: 3372071011499943600}
-  disabledImage: {fileID: 1682875778069118696}
-  fillSpeed: 6
---- !u!114 &3266194517691891045
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8437418892725298169}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9aa2ad601eff2a5a806ecce15e2e58b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerAbilities: {fileID: 0}
+  removeBug: {fileID: 0}
   availableColor: {r: 255, g: 255, b: 255, a: 255}
   unavailableColor: {r: 255, g: 0, b: 0, a: 255}
   enabledImage: {fileID: 3372071011499943600}
   disabledImage: {fileID: 1682875778069118696}
+  fillSpeed: 6
 --- !u!1 &9072042760529210054
 GameObject:
   m_ObjectHideFlags: 0
