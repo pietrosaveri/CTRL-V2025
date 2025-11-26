@@ -24,7 +24,7 @@ namespace ActionController.Scripts
             Paste,
             Restored
         } // "Pasted" or "Cut",
-          // "Restored" is utilized for generic enviroment objects
+          // "Restored" is utilized for generic environment objects
 
         public ActionType actionType;
 
@@ -50,6 +50,7 @@ namespace ActionController.Scripts
         private Vector2 _copiedSize;
         private bool _ownsPrototype;
         private Stack<UndoData> _undoSequence = new Stack<UndoData>();
+        public Stack<UndoData> UndoSequence => _undoSequence;
 
         //Todo
         private Vector3 _pastePosition;
