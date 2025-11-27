@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: -2757065733624797016}
   - component: {fileID: 5193704532476807892}
   - component: {fileID: -2311132033582877753}
+  - component: {fileID: 6483827592881656913}
   - component: {fileID: 7581463029409313518}
   - component: {fileID: 1691757977623835300}
   - component: {fileID: 2520563799983465957}
@@ -237,6 +238,24 @@ MonoBehaviour:
   clipboardSystem: {fileID: 5193704532476807892}
   ramSystem: {fileID: 7581463029409313518}
   previewColor: {r: 0.14901958, g: 0.721482, b: 0.8, a: 0.72156864}
+  blockedColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &6483827592881656913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fc1fa0d9c507cbce8f514a26c116424, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipboardSystem: {fileID: 5193704532476807892}
+  ramSystem: {fileID: 7581463029409313518}
+  highlightColor: {r: 1, g: 0.92, b: 0.23, a: 0.6}
+  showAll: 0
+  showLast: 3
 --- !u!114 &7581463029409313518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -333,6 +352,7 @@ MonoBehaviour:
   clickCount: 50
   resetTime: 0.5
   spamButton: 102
+  isResetInstant: 0
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0
