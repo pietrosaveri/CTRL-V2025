@@ -38,6 +38,12 @@ namespace Enemy
                 Destroy(collision.gameObject); 
                 Destroy(gameObject);
             }
+            
+            // Pass through turret
+            if (collision.gameObject.CompareTag("Turret"))
+            {
+                return;
+            }
 
             // Other layers -> destroy objects
             Destroy(gameObject);
