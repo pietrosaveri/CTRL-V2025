@@ -734,6 +734,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 2520563799983465957, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2520563799983465957, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: onPlayerDeath.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -871,7 +875,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 977706447}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66ee0e84744031b418c107f436e5834c, type: 3}
   m_Name: 
@@ -906,6 +910,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 250934525539631229, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: playerAbilities
+      value: 
+      objectReference: {fileID: 1185140246}
+    - target: {fileID: 1894829245749667040, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_Name
+      value: AbilityIndicators
+      objectReference: {fileID: 0}
     - target: {fileID: 2445827698326091558, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: playerAbilities
       value: 
@@ -926,6 +938,10 @@ PrefabInstance:
       propertyPath: playerAbilities
       value: 
       objectReference: {fileID: 1185140246}
+    - target: {fileID: 3266194517691891045, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: playerAbilities
+      value: 
+      objectReference: {fileID: 1185140246}
     - target: {fileID: 3325059185179188627, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: ramSystem
       value: 
@@ -939,6 +955,10 @@ PrefabInstance:
       value: -41
       objectReference: {fileID: 0}
     - target: {fileID: 4166487166864403112, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: playerAbilities
+      value: 
+      objectReference: {fileID: 1185140246}
+    - target: {fileID: 5056384330192819946, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: playerAbilities
       value: 
       objectReference: {fileID: 1185140246}
@@ -1036,8 +1056,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5985623329012881350, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -75.100006
+      value: -75.10004
       objectReference: {fileID: 0}
+    - target: {fileID: 7265924242160810689, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: playerAbilities
+      value: 
+      objectReference: {fileID: 1185140246}
     - target: {fileID: 7351983377678887673, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: clipboard
       value: 
@@ -1046,7 +1070,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3886462080563262230, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+    - {fileID: 250934525539631229, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+    - {fileID: 3266194517691891045, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+    - {fileID: 5056384330192819946, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+    - {fileID: 7265924242160810689, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1130,8 +1159,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1973595431
-PrefabInstance:
+--- !u!114 &1976659455 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4255207835463836841, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+  m_PrefabInstance: {fileID: 977706447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e23041e4293f0c62c88d60cf0c005b2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &2012689767
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2012689768}
+  - component: {fileID: 2012689770}
+  - component: {fileID: 2012689769}
+  m_Layer: 6
+  m_Name: Box
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2012689768
+Transform:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
@@ -1606,7 +1664,15 @@ PrefabInstance:
     - target: {fileID: 4294886327430524683, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1185140237}
+      objectReference: {fileID: 1976659455}
+    - target: {fileID: 4294886327430524683, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerBlockAbilities
+      objectReference: {fileID: 0}
+    - target: {fileID: 4294886327430524683, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerBlockAbilitiesHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 7252953935993271985, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_Name
       value: Enemy_Bug

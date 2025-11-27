@@ -14,13 +14,14 @@ GameObject:
   - component: {fileID: 1544650614272011793}
   - component: {fileID: -3262755934866876359}
   - component: {fileID: 5201826600839852734}
+  - component: {fileID: -2757065733624797016}
   - component: {fileID: 5193704532476807892}
+  - component: {fileID: -2311132033582877753}
   - component: {fileID: 7581463029409313518}
   - component: {fileID: 1691757977623835300}
   - component: {fileID: 2520563799983465957}
-  - component: {fileID: -2757065733624797016}
-  - component: {fileID: -2311132033582877753}
-  - component: {fileID: 6579532099586618952}
+  - component: {fileID: 4255207835463836841}
+  - component: {fileID: 2686902288365220215}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -189,6 +190,23 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.69}
   m_Size: {x: 1, y: 1.4}
   m_Direction: 0
+--- !u!114 &-2757065733624797016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa18b96e4f332c544bcc9e739bf64f7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
+  playerTransform: {fileID: 1544650614272011795}
+  overlayFade: {fileID: 0}
+  ramSystem: {fileID: 7581463029409313518}
+  playerAbilities: {fileID: 4585781665682239449}
 --- !u!114 &5193704532476807892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202,6 +220,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ramSystem: {fileID: 7581463029409313518}
+--- !u!114 &-2311132033582877753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e82013976ed00c54a9ae8a9976078e9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
+  playerTransform: {fileID: 1544650614272011795}
+  clipboardSystem: {fileID: 5193704532476807892}
+  ramSystem: {fileID: 7581463029409313518}
+  previewColor: {r: 0.14901958, g: 0.721482, b: 0.8, a: 0.72156864}
 --- !u!114 &7581463029409313518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241,8 +276,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   onPlayerDeath:
     m_PersistentCalls:
-      m_Calls: []
---- !u!114 &-2757065733624797016
+      m_Calls:
+      - m_Target: {fileID: 2520563799983465957}
+        m_TargetAssemblyTypeName: Events.PlayerDeathHandler, Assembly-CSharp
+        m_MethodName: RestartLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &4255207835463836841
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -251,14 +298,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 1544650614272011804}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa18b96e4f332c544bcc9e739bf64f7a, type: 3}
+  m_Script: {fileID: 11500000, guid: e23041e4293f0c62c88d60cf0c005b2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
-  playerTransform: {fileID: 1544650614272011795}
-  overlayFade: {fileID: 0}
-  ramSystem: {fileID: 7581463029409313518}
---- !u!114 &-2311132033582877753
+  onPlayerBlockAbilities:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4255207835463836841}
+        m_TargetAssemblyTypeName: Events.PlayerBlockAbilitiesHandler, Assembly-CSharp
+        m_MethodName: BlockAbilities
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  playerAbilities: {fileID: 4585781665682239449}
+--- !u!114 &2686902288365220215
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -267,28 +326,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1544650614272011804}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e82013976ed00c54a9ae8a9976078e9e, type: 3}
+  m_Script: {fileID: 11500000, guid: 42cd75fc29d09f3b69aa9e9e6dddf16a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
-  playerTransform: {fileID: 1544650614272011795}
-  clipboardSystem: {fileID: 5193704532476807892}
-  ramSystem: {fileID: 7581463029409313518}
-  previewColor: {r: 0.14901958, g: 0.721482, b: 0.8, a: 0.72156864}
---- !u!114 &6579532099586618952
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544650614272011804}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fc1fa0d9c507cbce8f514a26c116424, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  clipboardSystem: {fileID: 5193704532476807892}
-  ramSystem: {fileID: 7581463029409313518}
+  playerAbilities: {fileID: 4585781665682239449}
+  clickCount: 50
+  resetTime: 0.5
+  spamButton: 102
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0
