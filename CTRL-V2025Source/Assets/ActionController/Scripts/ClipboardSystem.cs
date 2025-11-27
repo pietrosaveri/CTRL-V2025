@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -35,6 +34,23 @@ namespace ActionController.Scripts
             actionType = type;
         }
     }
+    
+    
+    //*********************************************************************************************************************
+    // PasteCheckResult
+    //*********************************************************************************************************************
+    public struct PasteCheckResult
+    {
+        public Vector3 Position;
+        public bool Blocked;
+
+        public PasteCheckResult(Vector3 pos, bool isBlocked)
+        {
+            Position = pos;
+            Blocked = isBlocked;
+        }
+    }
+
 
     //*********************************************************************************************************************
     // ClipboardSystem
@@ -45,16 +61,16 @@ namespace ActionController.Scripts
         
         [SerializeField] private RamSystem ramSystem;
 
-        private GameObject _copiedObject;
+        private GameObject _copiedObject;         // Copied object
         public GameObject CopiedObject => _copiedObject;
-        private Vector2 _copiedSize;
+        private Vector2 _copiedSize; // Copied object size
         private bool _ownsPrototype;
         private Stack<UndoData> _undoSequence = new Stack<UndoData>();
         public Stack<UndoData> UndoSequence => _undoSequence;
 
         //Todo
-        private Vector3? _pastePosition;
-        public Vector3? PastePosition => _pastePosition;
+        private PasteCheckResult? _pasteCheckResult;
+        public PasteCheckResult? PasteCheckResult => _pasteCheckResult;
 
         private void Awake()
         {
@@ -144,25 +160,18 @@ namespace ActionController.Scripts
         {
             if (_copiedObject != null)
             {
-                /*// Use cached size instead of accessing potentially inactive collider
-                if (_copiedSize == Vector2.zero)
-                {
-                    Debug.LogWarning("Copied object has no cached size — can't check overlap!");
-                    return;
-                }*/
-
-                Vector3? validPos = FindValidPastePosition(origin, lookDirection, settings);
-                _pastePosition = validPos;
-                
-                if (_pastePosition == null)
-                {
-                    //Debug.Log("Can't find valid paste position — all nearby positions are blocked!");
-                }
+                _pasteCheckResult = GetValidPastePosition(origin, lookDirection, settings);
             }
         }
 
-        // Find valid paste position, directly near the player
-        private Vector3? FindValidPastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
+        /// <summary>
+        /// Get the position in which the copied object would be pasted based on the position of the player and the position he is looking
+        /// </summary>
+        /// <param name="origin">Transform of the player (center of the base)</param>
+        /// <param name="lookDirection">Direction in which the player is looking</param>
+        /// <param name="settings">Settings used for the offsets</param>
+        /// <returns></returns>
+        private PasteCheckResult? GetValidPastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
         {
             if (_copiedObject == null) return null;
 
@@ -171,6 +180,9 @@ namespace ActionController.Scripts
 
             lookDirection = lookDirection.normalized;
             Vector3 targetPos = origin;
+            
+            bool blocked = false; // assume initially that paste is allowed
+
 
             // Get the base of the player from the collider
             Collider2D playerCollider = GetComponent<Collider2D>();
@@ -180,7 +192,7 @@ namespace ActionController.Scripts
             {
                 // LATERAL → right or left
                 bool right = lookDirection.x > 0;
-                targetPos.x = origin.x + (right ? settings.pasteOffset + half.x : -settings.pasteOffset - half.x);
+                targetPos.x = origin.x + (right ? settings.horizontalPasteOffset + half.x : -settings.horizontalPasteOffset - half.x);
 
                 // Base of the object on the base of the player
                 targetPos.y = playerFootY + half.y;
@@ -189,7 +201,7 @@ namespace ActionController.Scripts
             {
                 // VERTICAL → up o down
                 bool up = lookDirection.y > 0;
-                targetPos.y = origin.y + (up ? settings.pasteOffset + half.y : -settings.pasteOffset - half.y);
+                targetPos.y = origin.y + (up ? settings.upwardPasteOffset + half.y : -settings.downwardPasteOffset - half.y);
                 targetPos.x = origin.x;
             }
 
@@ -197,15 +209,15 @@ namespace ActionController.Scripts
             Collider2D[] overlaps = Physics2D.OverlapBoxAll(targetPos, size, 0f);
             foreach (var c in overlaps)
             {
-                if (!c.isTrigger)
+                if (!c.isTrigger || c.GetComponent<NoPasteZone>() != null)
                 {
-                    // Overlap
-                    return null;
+                    blocked = true; // cannot paste here
+                    break;
                 }
             }
             //Debug.Log("size: " + size + " half: " + half + " origin.y: " + origin.y + " targetPos.y: " + targetPos.y);
 
-            return targetPos;
+            return new PasteCheckResult(targetPos, blocked);
         }
 
 
@@ -214,9 +226,9 @@ namespace ActionController.Scripts
         // Paste
         public void Paste(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
         {
-            // Find valid position, null -> return
-            Vector3? pastePos = FindValidPastePosition(origin, lookDirection, settings);
-            if (!pastePos.HasValue) return;
+            var pasteResult = _pasteCheckResult;
+            if (!pasteResult.HasValue || pasteResult.Value.Blocked) return;
+            
             
             // Check if the Player has enough RAM to do it
             if (!ramSystem.CanPerform(RamSystem.Ability.Paste))
@@ -225,8 +237,14 @@ namespace ActionController.Scripts
                 return;
             }
 
-            GameObject clone = Instantiate(_copiedObject, pastePos.Value, Quaternion.identity);
-            //clone.GetComponent<ClipboardCapabilities>().canUndo = true;
+            GameObject clone = Instantiate(_copiedObject, pasteResult.Value.Position, Quaternion.identity);
+            var capabilities = clone.GetComponent<ClipboardCapabilities>();
+            if (capabilities != null)
+            {
+                capabilities.canUndo = true;
+                capabilities.canCopy = false;
+                capabilities.canCut = false;
+            }
 
             clone.name = _copiedObject.name.Replace("_Proto", "").Replace("_CopyProto", "") + "_Copy";
             clone.SetActive(true);
@@ -234,7 +252,7 @@ namespace ActionController.Scripts
      
             // Add to undo stack
             _undoSequence.Push(new UndoData(clone, UndoData.ActionType.Paste));
-            Debug.Log($"Pasted {clone.name} at {pastePos.Value}");
+            Debug.Log($"Pasted {clone.name} at {pasteResult.Value.Position}");
 
             // Add Paste cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Paste);
@@ -276,7 +294,6 @@ namespace ActionController.Scripts
                 undoData.obj.GetComponent<BoxCollider2D>().isTrigger = true;
             }
             
-
             // Add Undo cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Undo);
         }
