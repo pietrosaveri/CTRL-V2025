@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 6208090901610390715}
   - component: {fileID: 8782328043169421771}
   - component: {fileID: 8706552714681427853}
-  - component: {fileID: 6996925621130625518}
   - component: {fileID: 1187459329054183098}
   - component: {fileID: 6071473488268890863}
+  - component: {fileID: 4185920239767227404}
   m_Layer: 0
   m_Name: Cinemachine Main Camera
   m_TagString: MainCamera
@@ -72,7 +72,7 @@ Camera:
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 0
+  orthographic size: 5.625
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -140,24 +140,6 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
---- !u!114 &6996925621130625518
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4282719565544466320}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31fdedeca50422c49992368226283c1a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 0}
-  smoothSpeed: 0.125
-  baseYOffset: 0.4
-  topThreshold: 3
-  bottomThreshold: 1
-  additionalOffset: {x: 0, y: 0.2, z: -10}
 --- !u!114 &1187459329054183098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,3 +196,18 @@ MonoBehaviour:
   m_CropFrameX: 0
   m_CropFrameY: 0
   m_StretchFill: 0
+--- !u!114 &4185920239767227404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4282719565544466320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93a40b67c2cd85f4b87f14a46ae2cf53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  layers:
+  - layerTransform: {fileID: 0}
+    parallaxFactor: 0.5
