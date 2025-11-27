@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Enemy
 {
     [RequireComponent(typeof(EnemyController))]
-    public class EnemyKillOnTouch : MonoBehaviour
+    public class EnemyTouchPlayer : MonoBehaviour
     {
         private EnemyController _controller;
 
