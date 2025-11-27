@@ -14,6 +14,7 @@ namespace UI.Scripts
         [SerializeField] private ScreenOverlayFade overlayFade;
         
         [SerializeField] private RamSystem ramSystem;
+        [SerializeField] private PlayerAbilities playerAbilities;
 
         // A Bool specifying if the overlay is currently visible or not
         private bool _overlayVisible;
@@ -31,29 +32,30 @@ namespace UI.Scripts
         private void Awake()
         {
             // If not initialized, find it
-            if (playerTransform == null)
-            {
-                PlayerAbilities player = FindFirstObjectByType<PlayerAbilities>();
-                if (player != null)
-                    playerTransform = player.transform;
-            }
+            if (!playerAbilities)
+                playerAbilities = FindFirstObjectByType<PlayerAbilities>();
+            
+            if (!playerTransform)
+                playerTransform = playerAbilities.transform;
         }
         
         private void Update()
         {
             bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.LeftCommand);
 
-            if (ctrlHeld && ramSystem.CanPerform(RamSystem.Ability.Copy))
+            if (playerAbilities && playerAbilities.enabled && ctrlHeld && ramSystem.CanPerform(RamSystem.Ability.Copy))
             {
                 GameObject newTarget = DetectUtils.FindCopyableInView(playerTransform.position, _lookDirection, detectSettings);
 
                 if (newTarget != _currentTarget)
                 {
-                    if (_currentTarget != null) HighlightTarget(_currentTarget, false);
+                    if (_currentTarget) 
+                        HighlightTarget(_currentTarget, false);
 
                     _currentTarget = newTarget;
 
-                    if (_currentTarget != null) HighlightTarget(_currentTarget, true);
+                    if (_currentTarget) 
+                        HighlightTarget(_currentTarget, true);
                 }
 
                 // Show the overlay (if not already shown)
@@ -72,7 +74,7 @@ namespace UI.Scripts
                     _overlayVisible = false;
                 }
 
-                if (_currentTarget != null)
+                if (_currentTarget)
                 {
                     HighlightTarget(_currentTarget, false);
                     _currentTarget = null;
@@ -87,7 +89,7 @@ namespace UI.Scripts
 
         private void HighlightTarget(GameObject target, bool enable)
         {
-            if (target != null)
+            if (target)
             {
                 if (enable)
                 {
