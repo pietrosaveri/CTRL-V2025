@@ -28,7 +28,7 @@ public class ParallaxCinemachine : MonoBehaviour
     void OnCameraUpdated(CinemachineBrain brain)
     {
         // brain.OutputCamera is the active camera after the virtual camera has updated
-        Camera cam = brain.OutputCamera;
+        UnityEngine.Camera cam = brain.OutputCamera;
 
         if (!initialized)
         {
