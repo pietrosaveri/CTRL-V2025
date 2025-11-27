@@ -309,9 +309,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5985623329012881350}
-  - component: {fileID: 3886462080563262230}
+  - component: {fileID: 4671247818611948399}
   m_Layer: 5
-  m_Name: AbiilityIndicators
+  m_Name: AbilityIndicators
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -341,18 +341,18 @@ RectTransform:
   m_AnchoredPosition: {x: -75.1, y: 30}
   m_SizeDelta: {x: 150, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &3886462080563262230
-MonoBehaviour:
+--- !u!225 &4671247818611948399
+CanvasGroup:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1894829245749667040}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8feb0254e9989e375867fccc44349a23, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2553845391718503433
 GameObject:
   m_ObjectHideFlags: 0
