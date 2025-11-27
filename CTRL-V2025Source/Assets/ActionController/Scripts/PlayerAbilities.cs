@@ -81,9 +81,17 @@ namespace ActionController.Scripts
             }
 
             var caps = GetCapabilities(_copyTarget);
-            if (caps != null && !caps.canCopy)
+            if (caps != null)
             {
-                Debug.Log("Target cannot be copied");
+                if (!caps.canCopy)
+                {
+                    Debug.Log("Target cannot be copied");
+                    return;
+                }
+            } 
+            else
+            {
+                Debug.Log("Capabilities not assigned to object");
                 return;
             }
 
