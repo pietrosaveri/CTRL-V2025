@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 7895826943942206347}
   - component: {fileID: 9053160680575978481}
   - component: {fileID: 3262577591967662416}
+  - component: {fileID: 3090205416886180339}
   m_Layer: 0
   m_Name: Bug
   m_TagString: Untagged
@@ -344,6 +345,18 @@ MonoBehaviour:
   jumpForce: 5
   horizontalForce: 2
   jumpCooldown: 1.5
+--- !u!114 &3090205416886180339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948886322628570086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8eafcf5683cac14e88e751013ccb98a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3944408570560816096
 GameObject:
   m_ObjectHideFlags: 0
