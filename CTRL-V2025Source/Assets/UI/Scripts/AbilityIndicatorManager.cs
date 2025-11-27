@@ -1,4 +1,5 @@
 using ActionController.Scripts;
+using Enemy;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +9,10 @@ namespace UI.Scripts
     {
         [SerializeField] private PlayerAbilities playerAbilities;
         [SerializeField] private RamSystem.Ability ability;
+        [SerializeField] private PlayerRemoveBug removeBug;
+
+        [SerializeField] private Color availableColor = new Color(255, 255, 255, 255);
+        [SerializeField] private Color unavailableColor = new Color(255, 0, 0, 255);
 
         [SerializeField] private Image enabledImage;
         [SerializeField] private Image disabledImage;
@@ -18,28 +23,59 @@ namespace UI.Scripts
         {
             if (!playerAbilities)
                 playerAbilities = FindFirstObjectByType<PlayerAbilities>();
+            
+            if (!removeBug)
+                removeBug = FindFirstObjectByType<PlayerRemoveBug>();
         }
 
         private void Update()
         {
-            bool canPerform = playerAbilities.CanPerform(ability);
+            if (playerAbilities.enabled)
+            {
+                // Abilities usable
+                enabledImage.color = availableColor;
+                disabledImage.color = availableColor;
+                
+                bool canPerform = playerAbilities.CanPerform(ability);
 
-            // Target values
-            float enabledTarget = canPerform ? 1f : 0f;
-            float disabledTarget = canPerform ? 0f : 1f;
+                // Target values
+                float enabledTarget = canPerform ? 1f : 0f;
+                float disabledTarget = canPerform ? 0f : 1f;
 
-            // Smooth animation
-            enabledImage.fillAmount = Mathf.Lerp(
-                enabledImage.fillAmount,
-                enabledTarget,
-                Time.deltaTime * fillSpeed
-            );
+                // Smooth animation
+                enabledImage.fillAmount = Mathf.Lerp(
+                    enabledImage.fillAmount,
+                    enabledTarget,
+                    Time.deltaTime * fillSpeed
+                );
 
-            disabledImage.fillAmount = Mathf.Lerp(
-                disabledImage.fillAmount,
-                disabledTarget,
-                Time.deltaTime * fillSpeed
-            );
+                disabledImage.fillAmount = Mathf.Lerp(
+                    disabledImage.fillAmount,
+                    disabledTarget,
+                    Time.deltaTime * fillSpeed
+                );
+            }
+            else
+            {
+                // Abilities blocked (e.g. a Bug)
+                enabledImage.color = unavailableColor;
+                disabledImage.color = unavailableColor;
+
+                var spamProgress = removeBug.GetProgress();
+                
+                // Smooth animation
+                enabledImage.fillAmount = Mathf.Lerp(
+                    enabledImage.fillAmount,
+                    1 - spamProgress,
+                    Time.deltaTime * fillSpeed
+                );
+
+                disabledImage.fillAmount = Mathf.Lerp(
+                    disabledImage.fillAmount,
+                    spamProgress,
+                    Time.deltaTime * fillSpeed
+                );
+            }
         }
     }
 }
