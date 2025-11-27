@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace ActionController.Settings
 {
@@ -6,10 +7,11 @@ namespace ActionController.Settings
     public class DetectSettings : ScriptableObject
     {
         [Header("Copy Detection")]
-        public float viewDistance = 5f;
-        public float viewAngle = 45f;
+        [SerializeField] public float viewDistance = 5f;
+        [SerializeField] public float viewAngle = 90f;
 
-        [Header("Paste Settings")]
-        public float pasteOffset = 2f;
+        [SerializeField] public float horizontalPasteOffset = 1f;
+        [SerializeField] public float upwardPasteOffset = 2f;
+        [SerializeField] public float downwardPasteOffset = 1f;
     }
 }

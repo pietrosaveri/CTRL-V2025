@@ -160,12 +160,18 @@ namespace ActionController.Scripts
         {
             if (_copiedObject != null)
             {
-                _pasteCheckResult = FindValidPastePosition(origin, lookDirection, settings);
+                _pasteCheckResult = GetValidPastePosition(origin, lookDirection, settings);
             }
         }
 
-        // Find valid paste position, directly near the player
-        private PasteCheckResult? FindValidPastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
+        /// <summary>
+        /// Get the position in which the copied object would be pasted based on the position of the player and the position he is looking
+        /// </summary>
+        /// <param name="origin">Transform of the player (center of the base)</param>
+        /// <param name="lookDirection">Direction in which the player is looking</param>
+        /// <param name="settings">Settings used for the offsets</param>
+        /// <returns></returns>
+        private PasteCheckResult? GetValidPastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
         {
             if (_copiedObject == null) return null;
 
@@ -186,7 +192,7 @@ namespace ActionController.Scripts
             {
                 // LATERAL → right or left
                 bool right = lookDirection.x > 0;
-                targetPos.x = origin.x + (right ? settings.pasteOffset + half.x : -settings.pasteOffset - half.x);
+                targetPos.x = origin.x + (right ? settings.horizontalPasteOffset + half.x : -settings.horizontalPasteOffset - half.x);
 
                 // Base of the object on the base of the player
                 targetPos.y = playerFootY + half.y;
@@ -195,7 +201,7 @@ namespace ActionController.Scripts
             {
                 // VERTICAL → up o down
                 bool up = lookDirection.y > 0;
-                targetPos.y = origin.y + (up ? settings.pasteOffset + half.y : -settings.pasteOffset - half.y);
+                targetPos.y = origin.y + (up ? settings.upwardPasteOffset + half.y : -settings.downwardPasteOffset - half.y);
                 targetPos.x = origin.x;
             }
 
