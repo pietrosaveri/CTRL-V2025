@@ -1518,10 +1518,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerRb: {fileID: 0}
-  swingForce: 25
+  swingForce: 75
   attachedTo: {fileID: 0}
-  jumpBoostFromRope: 250
+  jumpBoostFromRope: 40
   climbDuration: 0.15
+  timeToEnableJump: 0.2
 --- !u!4 &1293574252 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3645062255487836995, guid: 984ab51dfce6f754eaf32a8793a6b792, type: 3}
