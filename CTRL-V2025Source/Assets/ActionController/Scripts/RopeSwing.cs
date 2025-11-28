@@ -106,54 +106,33 @@ namespace ActionController.Scripts
 
         private void Slide(int direction)
         {
-            
             if (isClimbing || !attached || playerHj.connectedBody == null) return;
 
-            RopeSegment ropeConnectedTo = playerHj.connectedBody.GetComponent<RopeSegment>();
-            GameObject newSegment = null;
+            RopeSegment currentSeg = playerHj.connectedBody.GetComponent<RopeSegment>();
+            if (!currentSeg) return;
 
+            GameObject newSeg = null;
+
+            // --------- CLIMB UP ----------
             if (direction > 0)
             {
-                if (ropeConnectedTo.ropeConnectedAbove)
-                    newSegment = ropeConnectedTo.ropeConnectedAbove;
-            }
-            else
-            {
-                if (ropeConnectedTo.ropeConnectedBelow)
-                    newSegment = ropeConnectedTo.ropeConnectedBelow;
+                // Stop if above is null OR above has no RopeSegment (means it's the hook)
+                if (currentSeg.ropeConnectedAbove == null) return;
+                if (!currentSeg.ropeConnectedAbove.GetComponent<RopeSegment>()) return;
+
+                newSeg = currentSeg.ropeConnectedAbove;
             }
 
-            if (newSegment)
-                StartCoroutine(LerpSlideToSegment(ropeConnectedTo, newSegment));
-            
-            /*RopeSegment ropeConnectedTo = playerHj.connectedBody.gameObject.GetComponent<RopeSegment>();
-            GameObject newSegment = null;
-            if (direction > 0)
-            {
-                if (ropeConnectedTo.ropeConnectedAbove)
-                {
-                    if (ropeConnectedTo.ropeConnectedAbove.gameObject.GetComponent<RopeSegment>())
-                    {
-                        newSegment = ropeConnectedTo.ropeConnectedAbove;
-                    }
-                }
-            }
+            // --------- CLIMB DOWN ----------
             else
             {
-                if (ropeConnectedTo.ropeConnectedBelow)
-                {
-                    newSegment = ropeConnectedTo.ropeConnectedBelow;
-                }
+                if (currentSeg.ropeConnectedBelow == null) return;
+                newSeg = currentSeg.ropeConnectedBelow;
             }
 
-            if (newSegment)
-            {
-                transform.position = newSegment.transform.position;
-                ropeConnectedTo.isPlayerAttached = false;
-                newSegment.GetComponent<RopeSegment>().isPlayerAttached = true;
-                playerHj.connectedBody = newSegment.GetComponent<Rigidbody2D>();
-            }*/
+            StartCoroutine(LerpSlideToSegment(currentSeg, newSeg));
         }
+
 
         private void OnTriggerEnter2D(Collider2D rope)
         {
