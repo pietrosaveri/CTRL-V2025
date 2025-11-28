@@ -115,12 +115,13 @@ Possible Items (more to be defined):
     - A long-distance enemy.
     - Shoots projectiles shaped like `0` and `1`.
     - Projectiles kill the player instantly on contact.
+
 - *Trojan:*
-    - An enemy that mimics copyable objects.
-    - If a player copies one of them, one of the following happens (to be decided):
-        1. The player dies / receives harm of some kind (RAM becomes full?)
-        2. The T*rojan* gets copied, but if the player *pastes* it it shows its true look and attacks the player, potentially killing him.
-    - While a *Trojan* will look like other copyable platforms or objects, it will look slightly different, allowing players to recognize it if they pay attention.
+    - A hostile entity that disguises itself as a copyable object.
+    - If a player copies a Trojan, the following occurs:
+        1. The Trojan is copied normally, but when the player pastes it, the Trojan reveals its true form.
+        2. Once pasted, a countdown begins. When the timer reaches zero, the Trojan explodes. Any player within its blast radius is instantly killed.
+    - Although a Trojan imitates other copyable platforms or objects, it always has subtle visual differences. Attentive players can spot these clues and avoid the trap.
 - *Virus :*
     - An enemy that kills the player on contact.
 - DeadPixel:
