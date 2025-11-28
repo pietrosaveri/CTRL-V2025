@@ -22,6 +22,7 @@ namespace ActionController.Scripts
         private Vector2 cachedVelocity;
         private float attachedAtTime;
         [SerializeField] private float timeToEnableJump = 0.2f;
+        private int _playerDirection = 0;
 
 
     void Awake()
@@ -57,12 +58,14 @@ namespace ActionController.Scripts
 
             if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
             {
-                Slide(1);
+                _playerDirection = 1;
+                Slide(_playerDirection);
             }
 
             if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
             {
-                Slide(-1);
+                _playerDirection = -1;
+                Slide(_playerDirection);
             }
 
             if (Input.GetKey(KeyCode.Space) && attached)
@@ -70,7 +73,7 @@ namespace ActionController.Scripts
                 if (Time.time - attachedAtTime >= timeToEnableJump)
                 {
                     Detach();
-                    cachedVelocity += new Vector2(jumpBoostFromRope, jumpBoostFromRope);
+                    cachedVelocity += new Vector2(jumpBoostFromRope * _playerDirection, jumpBoostFromRope);
                 }
             }
         }
