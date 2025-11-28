@@ -9,18 +9,22 @@ namespace ActionController.Scripts
     {
         [SerializeField] private Rigidbody2D playerRb;
         private HingeJoint2D playerHj;
-        
+
         [SerializeField] private float swingForce = 10f;
         private bool attached = false;
         [SerializeField] private Transform attachedTo;
         private GameObject disregard;
-        [SerializeField] private float jumpBoostFromRope = 250f;
-        
+        [SerializeField] private float jumpBoostFromRope = 40f;
+
         [SerializeField] private float climbDuration = 0.15f;
         private bool isClimbing = false;
 
+        private Vector2 cachedVelocity;
+        private float attachedAtTime;
+        [SerializeField] private float timeToEnableJump = 0.2f;
 
-        void Awake()
+
+    void Awake()
         {
             playerRb = gameObject.GetComponent<Rigidbody2D>();
             playerHj = gameObject.GetComponent<HingeJoint2D>();
@@ -63,8 +67,11 @@ namespace ActionController.Scripts
 
             if (Input.GetKey(KeyCode.Space) && attached)
             {
-                Detach();
-                playerRb.AddForce(new Vector2(jumpBoostFromRope, jumpBoostFromRope));
+                if (Time.time - attachedAtTime >= timeToEnableJump)
+                {
+                    Detach();
+                    cachedVelocity += new Vector2(jumpBoostFromRope, jumpBoostFromRope);
+                }
             }
         }
 
@@ -75,6 +82,9 @@ namespace ActionController.Scripts
             playerHj.enabled = true;
             attached = true;
             attachedTo = ropeRb.gameObject.transform.parent;
+
+            cachedVelocity = playerRb.linearVelocity;
+            attachedAtTime = Time.time;
         }
 
         private void Detach()
@@ -86,6 +96,8 @@ namespace ActionController.Scripts
                 if (seg)
                     seg.isPlayerAttached = false;
             }
+            
+            cachedVelocity = playerRb.linearVelocity;
 
             // Disable joint
             playerHj.enabled = false;
@@ -99,10 +111,19 @@ namespace ActionController.Scripts
 
         private IEnumerator AttachedNull() 
         {
-            yield return new WaitForSeconds(0.2f);
+            yield return new WaitForSeconds(0.02f); // short delay is safer than 0.2
+
             attachedTo = null;
-            gameObject.GetComponent<PlayerController>().enabled = true;
+
+            var controller = gameObject.GetComponent<PlayerController>();
+            controller.enabled = true;
+
+            // -------------------------------------------------------------------------
+            // 2. Give Tarodev controller our saved rope velocity
+            // -------------------------------------------------------------------------
+            controller._frameVelocity = cachedVelocity;
         }
+
 
         private void Slide(int direction)
         {
