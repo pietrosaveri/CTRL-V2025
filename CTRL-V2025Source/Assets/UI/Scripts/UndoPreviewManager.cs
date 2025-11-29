@@ -13,6 +13,7 @@ namespace UI.Scripts
     {
         [SerializeField] private ClipboardSystem clipboardSystem;
         [SerializeField] private RamSystem ramSystem;
+        [SerializeField] private PlayerAbilities playerAbilities;
 
         [SerializeField] private Color highlightColor = new Color(1f, 0.92f, 0.23f, 0.6f);
 
@@ -78,29 +79,33 @@ namespace UI.Scripts
                 }
             }
 
-            // Update aura opacity based on stack order (newest element is brightest)
-            int total = relevantUndoSequence.Count();
-            int index = 0;
-            foreach (var undo in relevantUndoSequence.Reverse()) // <-- reverse iteration
+            if (playerAbilities.CanUndo)
             {
-                var realObj = undo.obj;
 
-                float t = (float)(index + 1) / total;
-                float opacity = Mathf.Pow(t, 3) * highlightColor.a;
-                opacity = Mathf.Max(opacity, 0.1f);
-
-                if (dummies.TryGetValue(realObj, out var dummy) && dummy != null)
+                // Update aura opacity based on stack order (newest element is brightest)
+                int total = relevantUndoSequence.Count();
+                int index = 0;
+                foreach (var undo in relevantUndoSequence.Reverse()) // <-- reverse iteration
                 {
-                    if (!dummy.TryGetComponent(out AuraEffect aura))
-                        aura = dummy.AddComponent<AuraEffect>();
+                    var realObj = undo.obj;
 
-                    Color c = highlightColor;
-                    c.a = opacity;
-                    aura.SetColor(c);
-                    aura.SetVisible(true);
+                    float t = (float)(index + 1) / total;
+                    float opacity = Mathf.Pow(t, 3) * highlightColor.a;
+                    opacity = Mathf.Max(opacity, 0.1f);
+
+                    if (dummies.TryGetValue(realObj, out var dummy) && dummy != null)
+                    {
+                        if (!dummy.TryGetComponent(out AuraEffect aura))
+                            aura = dummy.AddComponent<AuraEffect>();
+
+                        Color c = highlightColor;
+                        c.a = opacity;
+                        aura.SetColor(c);
+                        aura.SetVisible(playerAbilities.CanUndo);
+                    }
+
+                    index++;
                 }
-
-                index++;
             }
 
             // Remove stale dummies
@@ -160,7 +165,7 @@ namespace UI.Scripts
                     if (!target.TryGetComponent(out AuraEffect aura))
                         aura = target.AddComponent<AuraEffect>();
                     aura.SetColor(highlightColor);
-                    aura.SetVisible(true);
+                    aura.SetVisible(playerAbilities.CanUndo);
                 }
                 else
                 {

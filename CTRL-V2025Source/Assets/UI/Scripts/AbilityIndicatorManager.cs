@@ -33,6 +33,13 @@ namespace UI.Scripts
 
         private void Update()
         {
+            // Shows or hides the element based on whether the current ability is enabled for this level
+            if (CanUseAbility())
+                Show();
+            else
+                Hide();
+
+            
             if (playerAbilities.enabled)
             {
                 // Abilities usable
@@ -108,5 +115,34 @@ namespace UI.Scripts
                 );
             }
         }
+
+        private bool CanUseAbility()
+        {
+            switch (ability)
+            {
+                case RamSystem.Ability.Copy: return playerAbilities.CanCopy;
+                case RamSystem.Ability.Paste: return playerAbilities.CanPaste;
+                case RamSystem.Ability.Cut: return playerAbilities.CanCut;
+                case RamSystem.Ability.Undo: return playerAbilities.CanUndo;
+                default: return false;
+            }
+        }
+        
+        void Hide()
+        {
+            foreach (Transform child in transform)
+            {
+                child.gameObject.SetActive(false);
+            }
+        }
+
+        void Show()
+        {
+            foreach (Transform child in transform)
+            {
+                child.gameObject.SetActive(true);
+            }
+        }
+
     }
 }

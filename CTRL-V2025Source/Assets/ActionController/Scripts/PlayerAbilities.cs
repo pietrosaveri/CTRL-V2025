@@ -15,6 +15,17 @@ namespace ActionController.Scripts
         [SerializeField] private ClipboardSystem clipboardSystem;
         [SerializeField] private DetectSettings detectSettings;
         [SerializeField] private CopyHighlightManager highlightManager;
+        
+        // Usable Abilities
+        [SerializeField] private bool canCopy = true;
+        [SerializeField] private bool canPaste = true;
+        [SerializeField] private bool canCut = true;
+        [SerializeField] private bool canUndo = true;
+
+        public bool CanCopy => canCopy;
+        public bool CanPaste => canPaste;
+        public bool CanCut => canCut;
+        public bool CanUndo => canUndo;
 
         // Actions
         [SerializeField] private KeyCode ctrlKey = KeyCode.LeftControl;
@@ -59,10 +70,10 @@ namespace ActionController.Scripts
                 clipboardSystem.UpdatePastePosition(transform.position, _lookDirection, detectSettings);
 
                 // 2nd key
-                if (copy) TryCopy();
-                if (paste) TryPaste();
-                if (cut) TryCut();
-                if (undo) TryUndo();
+                if (canCopy && copy) TryCopy();
+                if (canPaste && paste) TryPaste();
+                if (canCut && cut) TryCut();
+                if (canUndo && undo) TryUndo();
             }
 
             // Look direction
