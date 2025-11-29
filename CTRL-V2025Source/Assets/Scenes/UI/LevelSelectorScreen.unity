@@ -495,7 +495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 1751771547}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &971729116
@@ -552,6 +552,11 @@ RectTransform:
 --- !u!224 &1453919268 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3061022516791842671, guid: cbda4a52e792af3dca33301a8f1958a8, type: 3}
+  m_PrefabInstance: {fileID: 6096869777478584004}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1751771547 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7150107878792587482, guid: cbda4a52e792af3dca33301a8f1958a8, type: 3}
   m_PrefabInstance: {fileID: 6096869777478584004}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1831707286
@@ -666,6 +671,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3193506885952923195, guid: cbda4a52e792af3dca33301a8f1958a8, type: 3}
+      propertyPath: sceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: 72a37b66ef7957db6b740a1297857163, type: 3}
     - target: {fileID: 4901587325453093941, guid: cbda4a52e792af3dca33301a8f1958a8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -952,6 +961,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3193506885952923195, guid: cbda4a52e792af3dca33301a8f1958a8, type: 3}
+      propertyPath: sceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: de51b0007875e430e9f2cee88ea56665, type: 3}
     - target: {fileID: 4901587325453093941, guid: cbda4a52e792af3dca33301a8f1958a8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1134,6 +1147,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3193506885952923195, guid: cbda4a52e792af3dca33301a8f1958a8, type: 3}
+      propertyPath: sceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: 0e56a6292f005db618bdbd5b4d213839, type: 3}
     - target: {fileID: 4901587325453093941, guid: cbda4a52e792af3dca33301a8f1958a8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
