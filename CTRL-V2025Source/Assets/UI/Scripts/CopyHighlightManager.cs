@@ -43,7 +43,13 @@ namespace UI.Scripts
         {
             bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.LeftCommand);
 
-            if (playerAbilities && playerAbilities.enabled && ctrlHeld && ramSystem.CanPerform(RamSystem.Ability.Copy))
+            if (
+                playerAbilities && 
+                playerAbilities.enabled &&
+                (playerAbilities.CanCopy || playerAbilities.CanCut) && 
+                ctrlHeld && 
+                ramSystem.CanPerform(RamSystem.Ability.Copy )
+            )
             {
                 GameObject newTarget = DetectUtils.FindCopyableInView(playerTransform.position, _lookDirection, detectSettings);
 

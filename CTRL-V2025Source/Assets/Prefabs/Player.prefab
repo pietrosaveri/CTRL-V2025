@@ -75,6 +75,10 @@ MonoBehaviour:
   clipboardSystem: {fileID: 5193704532476807892}
   detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
   highlightManager: {fileID: -2757065733624797016}
+  canCopy: 1
+  canPaste: 1
+  canCut: 1
+  canUndo: 1
   ctrlKey: 306
   cmdKey: 310
   copyKey: 99
@@ -235,6 +239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
   playerTransform: {fileID: 1544650614272011795}
+  playerAbilities: {fileID: 4585781665682239449}
   clipboardSystem: {fileID: 5193704532476807892}
   ramSystem: {fileID: 7581463029409313518}
   previewColor: {r: 0.14901958, g: 0.721482, b: 0.8, a: 0.72156864}
@@ -253,6 +258,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clipboardSystem: {fileID: 5193704532476807892}
   ramSystem: {fileID: 7581463029409313518}
+  playerAbilities: {fileID: 4585781665682239449}
   highlightColor: {r: 1, g: 0.92, b: 0.23, a: 0.6}
   showAll: 0
   showLast: 3

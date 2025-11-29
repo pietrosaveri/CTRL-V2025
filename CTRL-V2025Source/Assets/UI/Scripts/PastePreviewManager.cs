@@ -11,6 +11,7 @@ namespace UI.Scripts
     {
         [SerializeField] private DetectSettings detectSettings;
         [SerializeField] private Transform playerTransform;
+        [SerializeField] private PlayerAbilities playerAbilities;
         [SerializeField] private ClipboardSystem clipboardSystem;
         
         [SerializeField] private RamSystem ramSystem;
@@ -26,11 +27,13 @@ namespace UI.Scripts
             // If not assigned, it finds the player automatically inside the Scene
             if (playerTransform == null)
             {
-                PlayerAbilities player = FindFirstObjectByType<PlayerAbilities>();
-                if (player != null)
-                    playerTransform = player.transform;
+                if (!playerAbilities)
+                    playerAbilities = FindFirstObjectByType<PlayerAbilities>();
                 
-                if (clipboardSystem == null)
+                if (playerAbilities)
+                    playerTransform = playerAbilities.transform;
+                
+                if (!clipboardSystem)
                     clipboardSystem = FindFirstObjectByType<ClipboardSystem>();
             }
             
@@ -41,7 +44,11 @@ namespace UI.Scripts
         {
             bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.LeftCommand);
 
-            if (ctrlHeld && ramSystem.CanPerform(RamSystem.Ability.Paste))
+            if (
+                ctrlHeld &&
+                playerAbilities.CanPaste &&
+                ramSystem.CanPerform(RamSystem.Ability.Paste)
+                )
             {
                 // Retrieve the object from the clipboard
                 GameObject copiedObject = clipboardSystem.CopiedObject;
