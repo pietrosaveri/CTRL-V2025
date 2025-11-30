@@ -1,4 +1,5 @@
 using ActionController.Scripts;
+using Events;
 using UnityEngine;
 
 namespace Enemy
@@ -14,6 +15,8 @@ namespace Enemy
         [SerializeField] private KeyCode spamButton = KeyCode.F;
         
         [SerializeField] private bool isResetInstant =  false;
+        
+        [SerializeField] private BugAttachedHandler bugHandler; // To remove the attached bug
 
         private int counter = 0;
         private float timeCounter = 0f;
@@ -48,6 +51,9 @@ namespace Enemy
                         Reset();
                         // Re-enable Abilities
                         playerAbilities.enabled = true;
+                        // Detach bug
+                        if (bugHandler != null)
+                            bugHandler.DetachBug();
                     }
                 }
                 else
