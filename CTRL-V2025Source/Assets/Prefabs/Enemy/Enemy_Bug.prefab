@@ -192,7 +192,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a6a7f9c46abb824f97b884cdcb5376f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyName: Bug1
+  enemyName: Bug
   speed: 2
   onPlayerTouched:
     m_PersistentCalls:
@@ -326,7 +326,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.5, y: 1.5}
+  m_Size: {x: 1.1, y: 1.1}
   m_EdgeRadius: 0
 --- !u!114 &3262577591967662416
 MonoBehaviour:
