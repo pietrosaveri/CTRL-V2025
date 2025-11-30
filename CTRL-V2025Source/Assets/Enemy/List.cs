@@ -13,19 +13,28 @@ namespace Enemy
         [SerializeField] private float distanceDebug = 0f;
 
         private float _nextFireTime = 0f;
-        private Transform _player;
+        private Transform _playerPosition;
+        private Collider2D _playerCollider;
+
 
         private void Start()
         {
-            _player = GameObject.FindGameObjectWithTag("Player")?.transform;
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+
+            if (playerObj != null)
+            {
+                _playerPosition = playerObj.transform;
+                _playerCollider = playerObj.GetComponent<Collider2D>();
+            }
         }
+
 
         private void Update()
         {
-            if (_player == null) return;
+            if (_playerPosition == null) return;
 
             // When to shoot
-            float distance = Vector2.Distance(transform.position, _player.position);
+            float distance = Vector2.Distance(transform.position, _playerPosition.position);
             distanceDebug = distance;
             if (distance <= detectionRadius && Time.time >= _nextFireTime)
             {
@@ -39,7 +48,13 @@ namespace Enemy
         private void Shoot()
         {
             Debug.Log("Shoot!");
-            Vector2 direction = (_player.position - firePoint.position).normalized;
+            // From base to center of the player
+            Vector3 targetPos = _playerPosition.position;
+            if (_playerCollider != null)
+            {
+                targetPos += new Vector3(0, _playerCollider.bounds.size.y / 2f, 0);
+            }
+            Vector2 direction = (targetPos - firePoint.position).normalized;
             GameObject proj = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
             proj.GetComponent<Projectile>().Initialize(direction, projectileSpeed);
         }
