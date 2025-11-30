@@ -14,6 +14,8 @@ namespace Enemy
         [SerializeField] private KeyCode spamButton = KeyCode.F;
         
         [SerializeField] private bool isResetInstant =  false;
+        
+        [SerializeField] private GameObject parasiteSprite;
 
         private int counter = 0;
         private float timeCounter = 0f;
@@ -48,6 +50,8 @@ namespace Enemy
                         Reset();
                         // Re-enable Abilities
                         playerAbilities.enabled = true;
+                        // Toggle bug sprite
+                        parasiteSprite.SetActive(false);
                     }
                 }
                 else
