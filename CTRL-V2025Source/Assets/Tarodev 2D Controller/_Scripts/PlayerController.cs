@@ -21,9 +21,11 @@ namespace TarodevController
         private Vector2 _frameVelocity;
         private bool _cachedQueryStartInColliders;
         
-        // *** CUSTOM STUFF ***
+        // *** CUSTOM STUFF ****************************************************************************************************
         [SerializeField] private RamSystem ramSystem;
-
+        private LayerMask _raycastMask; // Avoid collisions with these layers
+        // *********************************************************************************************************************
+        
         #region Interface
 
         public Vector2 FrameInput => _frameInput.Move;
@@ -46,6 +48,13 @@ namespace TarodevController
             _col = GetComponent<CapsuleCollider2D>();
 
             _cachedQueryStartInColliders = Physics2D.queriesStartInColliders;
+            
+            // *** CUSTOM STUFF ****************************************************************************************************
+            int playerLayer = _stats.PlayerLayer;
+            int noPasteLayer = LayerMask.NameToLayer("NoPasteZone");
+            // Exclude collisions (single frame check problem) between player and noPasteLayer
+            _raycastMask = ~(1 << playerLayer | 1 << noPasteLayer);
+            // *********************************************************************************************************************
         }
 
         private void Update()
@@ -101,9 +110,17 @@ namespace TarodevController
             Physics2D.queriesStartInColliders = false;
 
             // Ground and Ceiling
-            bool groundHit = Physics2D.CapsuleCast(_col.bounds.center, _col.size, _col.direction, 0, Vector2.down, _stats.GrounderDistance, ~_stats.PlayerLayer);
-            bool ceilingHit = Physics2D.CapsuleCast(_col.bounds.center, _col.size, _col.direction, 0,Vector2.up, _stats.GrounderDistance, ~_stats.PlayerLayer);
+            //bool groundHit = Physics2D.CapsuleCast(_col.bounds.center, _col.size, _col.direction, 0, Vector2.down, _stats.GrounderDistance, ~_stats.PlayerLayer);
+            //bool ceilingHit = Physics2D.CapsuleCast(_col.bounds.center, _col.size, _col.direction, 0,Vector2.up, _stats.GrounderDistance, ~_stats.PlayerLayer);
+            
+            // *** CUSTOM STUFF ****************************************************************************************************
+            bool groundHit = Physics2D.CapsuleCast(_col.bounds.center, _col.size, _col.direction, 0,
+                Vector2.down, _stats.GrounderDistance, _raycastMask);
 
+            bool ceilingHit = Physics2D.CapsuleCast(_col.bounds.center, _col.size, _col.direction, 0,
+                Vector2.up, _stats.GrounderDistance, _raycastMask);
+            // *********************************************************************************************************************
+            
             // Hit a Ceiling
             if (ceilingHit) _frameVelocity.y = Mathf.Min(0, _frameVelocity.y);
 
