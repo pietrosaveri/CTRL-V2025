@@ -54,13 +54,6 @@ namespace TarodevController
             int noPasteLayer = LayerMask.NameToLayer("NoPasteZone");
             // Exclude collisions (single frame check problem) between player and noPasteLayer
             _raycastMask = ~(1 << playerLayer | 1 << noPasteLayer);
-            for (int i = 0; i < 32; i++)
-            {
-                if ((_raycastMask.value & (1 << i)) != 0)
-                {
-                    Debug.Log($"LayerMask contiene: layer {i} = {LayerMask.LayerToName(i)}");
-                }
-            }
             // *********************************************************************************************************************
         }
 
