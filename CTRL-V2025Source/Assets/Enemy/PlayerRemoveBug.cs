@@ -1,4 +1,5 @@
 using ActionController.Scripts;
+using Events;
 using UnityEngine;
 
 namespace Enemy
@@ -15,7 +16,7 @@ namespace Enemy
         
         [SerializeField] private bool isResetInstant =  false;
         
-        [SerializeField] private GameObject parasiteSprite;
+        [SerializeField] private BugAttachedHandler bugHandler; // To remove the attached bug
 
         private int counter = 0;
         private float timeCounter = 0f;
@@ -50,8 +51,9 @@ namespace Enemy
                         Reset();
                         // Re-enable Abilities
                         playerAbilities.enabled = true;
-                        // Toggle bug sprite
-                        parasiteSprite.SetActive(false);
+                        // Detach bug
+                        if (bugHandler != null)
+                            bugHandler.DetachBug();
                     }
                 }
                 else

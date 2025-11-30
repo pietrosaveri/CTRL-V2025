@@ -11,9 +11,6 @@ namespace Events
         [SerializeField] private UnityEvent onPlayerBlockAbilities;
         
         [SerializeField] private PlayerAbilities playerAbilities;
-        
-        [SerializeField] private GameObject parasiteSprite;
-        
 
         // Called by enemies
         public void TriggerBlockAbilities()
@@ -24,7 +21,6 @@ namespace Events
         
         public void BlockAbilities()
         {
-            parasiteSprite.SetActive(true);
             Debug.Log("Abilities blocked");
             playerAbilities.enabled = false;
         }
