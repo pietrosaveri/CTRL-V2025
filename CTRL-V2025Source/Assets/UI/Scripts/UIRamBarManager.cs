@@ -40,7 +40,8 @@ namespace UI.Scripts
                 : settings.decrementSpeed;
 
             // Smoothly interpolate current fill towards target
-            ramBar.fillAmount = Mathf.Lerp(ramBar.fillAmount, _targetCapacity, Time.deltaTime * speed);
+            ramBar.fillAmount = _targetCapacity; 
+
         
             // Calculate appropriate GUI color
             var color = GetBarColor();
