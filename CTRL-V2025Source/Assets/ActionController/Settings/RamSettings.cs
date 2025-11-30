@@ -12,19 +12,19 @@ namespace ActionController.Settings
         [Header("Action RAM Costs")]
         [Tooltip("RAM added when using the Copy action (0–100).")]
         [Range(0f, 100f)]
-        public float copyCost = 10f;
+        public int copyCost = 10;
 
         [Tooltip("RAM added when using the Paste action (0–100).")]
         [Range(0f, 100f)]
-        public float pasteCost = 20f;
+        public int pasteCost = 20;
 
         [Tooltip("RAM added when using the Cut action (0–100).")]
         [Range(0f, 100f)]
-        public float cutCost = 30f;
+        public int cutCost = 30;
 
         [Tooltip("RAM added when using the Undo action (0–100).")]
         [Range(0f, 100f)]
-        public float undoCost = 40f;
+        public int undoCost = 40;
 
 
         [Header("Automatic Decrease")]
