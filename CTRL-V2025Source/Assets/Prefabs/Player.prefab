@@ -54,6 +54,7 @@ GameObject:
   - component: {fileID: 2520563799983465957}
   - component: {fileID: 4255207835463836841}
   - component: {fileID: 2686902288365220215}
+  - component: {fileID: 964520713713648682}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -328,7 +329,6 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   playerAbilities: {fileID: 4585781665682239449}
-  parasiteSprite: {fileID: 5788423805095751769}
 --- !u!114 &2686902288365220215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346,6 +346,19 @@ MonoBehaviour:
   resetTime: 0.5
   spamButton: 102
   isResetInstant: 0
+  bugHandler: {fileID: 964520713713648682}
+--- !u!114 &964520713713648682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffdc36c1fa8446342bfc7f88a496f8ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   parasiteSprite: {fileID: 5788423805095751769}
 --- !u!1 &2969068311587289281
 GameObject:
