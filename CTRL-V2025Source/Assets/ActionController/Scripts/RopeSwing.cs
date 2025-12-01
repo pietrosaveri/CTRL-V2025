@@ -44,6 +44,7 @@ namespace ActionController.Scripts
             {
                 if (attached)
                 {
+                    _playerDirection = -1;
                     playerRb.AddRelativeForce(Vector3.left * swingForce);
                 }
             }
@@ -52,19 +53,18 @@ namespace ActionController.Scripts
             {
                 if (attached)
                 {
+                    _playerDirection = 1;
                     playerRb.AddRelativeForce(Vector3.right * swingForce);
                 }
             }
 
             if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
             {
-                _playerDirection = 1;
                 Slide(_playerDirection);
             }
 
             if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
             {
-                _playerDirection = -1;
                 Slide(_playerDirection);
             }
 
