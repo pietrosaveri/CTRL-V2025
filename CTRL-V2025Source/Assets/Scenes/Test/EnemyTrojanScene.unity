@@ -1488,6 +1488,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+      propertyPath: explosionDelay
+      value: 3.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+      propertyPath: explosionRadius
+      value: 8.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+      propertyPath: playerLayer.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 9075513307197966011, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
       propertyPath: m_Name
       value: Trojan

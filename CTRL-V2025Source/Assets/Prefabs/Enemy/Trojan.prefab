@@ -167,7 +167,7 @@ MonoBehaviour:
   explosionRadius: 5.28
   playerLayer:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 8
   trueFormSprite: {fileID: 0}
   trueFormColor: {r: 0.040236473, g: 1, b: 0, a: 1}
   explosionPrefab: {fileID: 0}
