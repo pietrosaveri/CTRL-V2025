@@ -3879,20 +3879,40 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.6087815
+      value: -1.9790696
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.22000003
+      value: 2.8694615
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 5.625
+      value: 8.4375
+      objectReference: {fileID: 0}
+    - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: Lens.OrthographicSize
+      value: 7.01
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 659075595}
+    - target: {fileID: 6903854648315463957, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: m_Size.x
+      value: 26.982521
+      objectReference: {fileID: 0}
+    - target: {fileID: 6903854648315463957, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: m_Size.y
+      value: 18.041048
+      objectReference: {fileID: 0}
+    - target: {fileID: 6903854648315463957, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: m_Offset.x
+      value: -2.3635998
+      objectReference: {fileID: 0}
+    - target: {fileID: 6903854648315463957, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: m_Offset.y
+      value: 4.1055517
+      objectReference: {fileID: 0}
     - target: {fileID: 8552762640913156574, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.11
