@@ -7,25 +7,54 @@ namespace ActionController.Scripts
     {
         [SerializeField] private RamSettings settings;
 
-        // The RAM bar
-        public float RamCapacity { get; private set; }
+        [Header("Block RAM Settings")]
+        [SerializeField] private int totalBlocks = 10;
+        [SerializeField] private float blockLifetime = 5f;
 
-        // A boolean value that signals whether the RAM is in the CRITICAL STATE
+        private bool[] blocks;       // true = filled, false = empty
+        private float[] timers;      // per-block decay
+
         public bool IsCritical { get; private set; }
 
-        void Start()
+        // UI-readable percentage
+        public float RamCapacity => (UsedBlocks / (float)totalBlocks) * 100f;
+
+        public int UsedBlocks { get; private set; }
+
+        private void Start()
         {
-            // Initializes the RAM to the specified initial value
-            RamCapacity = settings.initialRam;
+            blocks = new bool[totalBlocks];
+            timers = new float[totalBlocks];
+
+            // Convert initialRam (0–100) into filled blocks
+            int startBlocks = Mathf.RoundToInt(settings.initialRam / (100f / totalBlocks));
+            startBlocks = Mathf.Clamp(startBlocks, 0, totalBlocks);
+
+            for (int i = 0; i < startBlocks; i++)
+            {
+                blocks[i] = true;
+                timers[i] = blockLifetime;
+            }
+
+            UsedBlocks = startBlocks;
         }
 
-        void Update()
+        private void Update()
         {
-            // Decrements the RAM at each frame
-            RamCapacity -= settings.decreasePerSecond * Time.deltaTime;
-            RamCapacity = Mathf.Clamp(RamCapacity, 0f, 100f);
+            // Decay only full blocks with timers
+            for (int i = 0; i < totalBlocks; i++)
+            {
+                if (!blocks[i]) continue;
 
-            // Checks if it's in the CRITICAL STATE
+                timers[i] -= Time.deltaTime;
+                if (timers[i] <= 0f)
+                {
+                    blocks[i] = false;
+                    UsedBlocks--;
+                }
+            }
+
+            // Critical threshold uses percentage
             IsCritical = RamCapacity >= settings.criticalThreshold;
         }
 
@@ -37,22 +66,38 @@ namespace ActionController.Scripts
             Undo
         }
 
-        /// <summary>
-        /// Increases the RAM by the amount associated to the Ability passed as parameter
-        /// </summary>
-        /// <param name="type">The Ability that caused the increment</param>
-        public void IncrementRam(Ability type)
+        private int Cost(Ability ability)
         {
-            switch (type)
+            switch (ability)
             {
-                case Ability.Copy: RamCapacity += settings.copyCost; break;
-                case Ability.Paste: RamCapacity += settings.pasteCost; break;
-                case Ability.Cut: RamCapacity += settings.cutCost; break;
-                case Ability.Undo: RamCapacity += settings.undoCost; break;
+                case Ability.Copy: return settings.copyCost;
+                case Ability.Paste: return settings.pasteCost;
+                case Ability.Cut: return settings.cutCost;
+                case Ability.Undo: return settings.undoCost;
             }
+            return 1;
+        }
 
-            // Make sure RAM doesn't go beyond 100%
-            RamCapacity = Mathf.Clamp(RamCapacity, 0f, 100f);
+        public bool CanPerform(Ability ability)
+        {
+            int need = Cost(ability);
+            return (totalBlocks - UsedBlocks) >= need;
+        }
+
+        public void IncrementRam(Ability ability)
+        {
+            int need = Cost(ability);
+
+            for (int i = 0; i < totalBlocks && need > 0; i++)
+            {
+                if (!blocks[i])
+                {
+                    blocks[i] = true;
+                    timers[i] = blockLifetime;
+                    UsedBlocks++;
+                    need--;
+                }
+            }
         }
     }
 }

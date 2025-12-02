@@ -1,3 +1,4 @@
+using ActionController.Scripts;
 using ActionController.Settings;
 using UnityEngine;
 
@@ -11,7 +12,8 @@ public static class DetectUtils
     {
         if (settings == null) return null;
 
-        Collider2D[] hits = Physics2D.OverlapCircleAll(origin, settings.viewDistance, settings.copyableMask);
+        //Collider2D[] hits = Physics2D.OverlapCircleAll(origin, settings.viewDistance, settings.copyableMask);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(origin, settings.viewDistance);
         //Debug.Log("Hits found (in circle): " + hits.Length);
 
         GameObject nearest = null;
@@ -20,6 +22,11 @@ public static class DetectUtils
 
         foreach (var hit in hits)
         {
+            // Filter only object that can be copied, cut or undoed
+            var cap = hit.GetComponent<ClipboardCapabilities>();
+            if (cap == null || (!cap.canCopy && !cap.canCut))
+                continue;
+            
             // Use the closest point on the collider surface
             Vector2 closestPoint = hit.ClosestPoint(origin);
             Vector2 dirToPoint = (closestPoint - (Vector2)origin).normalized;

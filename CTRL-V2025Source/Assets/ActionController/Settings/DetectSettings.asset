@@ -17,4 +17,4 @@ MonoBehaviour:
   copyableMask:
     serializedVersion: 2
     m_Bits: 64
-  pasteOffset: 2
+  pasteOffset: 1

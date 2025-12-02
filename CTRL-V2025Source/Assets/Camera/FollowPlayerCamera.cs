@@ -1,67 +1,71 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
-public class FollowPlayerCamera : MonoBehaviour
+namespace Camera
 {
-    /// <summary>
-    /// Smoothly follows the player horizontally, and vertically only when the player
-    /// moves beyond vertical thresholds. The top and bottom thresholds are independent.
-    /// </summary>
-
-    [Header("Target")]
-    public Transform target;
-
-    [Header("Camera Follow Settings")]
-    [Tooltip("How smoothly the camera follows movement (0 = instant, 1 = slow)")]
-    [Range(0f, 1f)]
-    public float smoothSpeed = 0.125f;
-
-    [Tooltip("Vertical offset for the base camera height")]
-    public float baseYOffset = 0f;
-
-    [Tooltip("Upward distance before the camera starts following")]
-    public float topThreshold = 2f;
-
-    [Tooltip("Downward distance before the camera starts following")]
-    public float bottomThreshold = 1f;
-
-    [Tooltip("Offsets on the 3 axes, including Z depth")]
-    public Vector3 additionalOffset = new Vector3(0, 0, -10);
-
-    private float targetY; // camera's intended Y position
-
-    private void Start()
+    public class FollowPlayerCamera : MonoBehaviour
     {
-        targetY = transform.position.y;
-    }
+        /// <summary>
+        /// Smoothly follows the player horizontally, and vertically only when the player
+        /// moves beyond vertical thresholds. The top and bottom thresholds are independent.
+        /// </summary>
 
-    private void LateUpdate()
-    {
-        if (target == null) return;
+        [Header("Target")]
+        [SerializeField] private Transform target;
 
-        // Always follow X
-        float targetX = target.position.x;
+        [Header("Camera Follow Settings")]
+        [Tooltip("How smoothly the camera follows movement (0 = instant, 1 = slow)")]
+        [Range(0f, 1f)]
+        [SerializeField] private float smoothSpeed = 0.125f;
 
-        // Player's Y relative to camera
-        float playerY = target.position.y + baseYOffset;
-        float cameraY = targetY;
+        [Tooltip("Vertical offset for the base camera height")]
+        [SerializeField] private float baseYOffset = 0f;
 
-        // Separate thresholds for upward and downward movement
-        if (playerY > cameraY + topThreshold)
+        [Tooltip("Upward distance before the camera starts following")]
+        [SerializeField] private float topThreshold = 2f;
+
+        [Tooltip("Downward distance before the camera starts following")]
+        [SerializeField] private float bottomThreshold = 1f;
+
+        [Tooltip("Offsets on the 3 axes, including Z depth")]
+        [SerializeField] private Vector3 additionalOffset = new Vector3(0, 0, -10);
+
+        private float _targetY; // camera's intended Y position
+
+        private void Start()
         {
-            // Move camera up but leave a small headroom
-            targetY = playerY - topThreshold;
-        }
-        else if (playerY < cameraY - bottomThreshold)
-        {
-            // Move camera down but leave a small floor margin
-            targetY = playerY + bottomThreshold;
+            _targetY = transform.position.y;
         }
 
-        // Smooth vertical follow
-        float smoothedY = Mathf.Lerp(transform.position.y, targetY, smoothSpeed);
+        private void LateUpdate()
+        {
+            if (target == null) return;
 
-        // Combine final camera position
-        Vector3 desiredPosition = new Vector3(targetX, smoothedY, 0) + additionalOffset;
-        transform.position = desiredPosition;
+            // Always follow X
+            float targetX = target.position.x;
+
+            // Player's Y relative to camera
+            float playerY = target.position.y + baseYOffset;
+            float cameraY = _targetY;
+
+            // Separate thresholds for upward and downward movement
+            if (playerY > cameraY + topThreshold)
+            {
+                // Move camera up but leave a small headroom
+                _targetY = playerY - topThreshold;
+            }
+            else if (playerY < cameraY - bottomThreshold)
+            {
+                // Move camera down but leave a small floor margin
+                _targetY = playerY + bottomThreshold;
+            }
+
+            // Smooth vertical follow
+            float smoothedY = Mathf.Lerp(transform.position.y, _targetY, smoothSpeed);
+
+            // Combine final camera position
+            Vector3 desiredPosition = new Vector3(targetX, smoothedY, 0) + additionalOffset;
+            transform.position = desiredPosition;
+        }
     }
 }
