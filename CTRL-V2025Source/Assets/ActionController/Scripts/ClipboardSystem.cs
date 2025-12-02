@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -67,6 +68,7 @@ namespace ActionController.Scripts
         private bool _ownsPrototype;
         private Stack<UndoData> _undoSequence = new Stack<UndoData>();
         public Stack<UndoData> UndoSequence => _undoSequence;
+        [SerializeField] private float _timeBeforeBlockDelete = 5f;
 
         //Todo
         private PasteCheckResult? _pasteCheckResult;
@@ -256,6 +258,7 @@ namespace ActionController.Scripts
 
             // Add Paste cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Paste);
+            StartCoroutine(DestroyPastedObject(clone));
         }
 
         // Undo
@@ -317,5 +320,48 @@ namespace ActionController.Scripts
         {
             _undoSequence.Push(new UndoData(undoneGo, UndoData.ActionType.Restored));
         }
+
+        IEnumerator DestroyPastedObject(GameObject go)
+        {
+            float duration = _timeBeforeBlockDelete;
+            float elapsed = 0f;
+
+            // Get renderers (works for objects with multiple sprites)
+            var renderers = go.GetComponentsInChildren<SpriteRenderer>();
+
+            // Store original colors
+            Color[] originalColors = new Color[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++)
+                originalColors[i] = renderers[i].color;
+
+            while (elapsed < duration)
+            {
+                float t = elapsed / duration;
+
+                // Fade each renderer
+                for (int i = 0; i < renderers.Length; i++)
+                {
+                    if (!renderers[i]) continue;
+                    Color c = originalColors[i];
+                    c.a = Mathf.Lerp(1f, 0f, t);
+                    renderers[i].color = c;
+                }
+
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+
+            // Ensure fully transparent at the end
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (!renderers[i]) continue;
+                Color c = originalColors[i];
+                c.a = 0f;
+                renderers[i].color = c;
+            }
+
+            Destroy(go);
+        }
+
     }
 }

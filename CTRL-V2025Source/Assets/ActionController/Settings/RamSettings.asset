@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1ccdd1f44f6f3172aa74c57987f53f8, type: 3}
   m_Name: RamSettings
   m_EditorClassIdentifier: 
-  copyCost: 10
-  pasteCost: 20
-  cutCost: 30
-  undoCost: 40
-  autoDecrease: 10
-  unitTime: 0.2
+  copyCost: 1
+  pasteCost: 2
+  cutCost: 3
+  undoCost: 4
+  decreasePerSecond: 10
+  initialRam: 0
+  criticalThreshold: 90
