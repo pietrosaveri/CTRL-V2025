@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_DefaultSprite: {fileID: 4943001346791211834, guid: 67647d148966d45469f9b6fd3aa4b97d, type: 3}
   m_DefaultGameObject: {fileID: 8870726140969613938, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
-  m_DefaultColliderType: 1
+  m_DefaultColliderType: 0
   m_TilingRules: []
