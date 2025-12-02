@@ -9,7 +9,7 @@ namespace ActionController.Scripts
         [SerializeField] private Rigidbody2D hook;
         public GameObject[] ropeSegments;
         [SerializeField] private int numLinks = 5;
-
+        [SerializeField] private float ropeFlexibility = 15f;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -32,6 +32,11 @@ namespace ActionController.Scripts
                 newGeneratedSegmented.transform.position = transform.position;
                 HingeJoint2D hinge = newGeneratedSegmented.GetComponent<HingeJoint2D>();
                 hinge.connectedBody = prevBody;
+                
+                JointAngleLimits2D limits = hinge.limits;
+                limits.max = ropeFlexibility;
+                limits.min = -ropeFlexibility;
+                hinge.limits = limits;
                 
                 prevBody = newGeneratedSegmented.GetComponent<Rigidbody2D>();
             }
