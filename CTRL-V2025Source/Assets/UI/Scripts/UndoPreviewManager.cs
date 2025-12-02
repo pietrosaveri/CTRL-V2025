@@ -155,6 +155,16 @@ namespace UI.Scripts
             var dummyObj = Instantiate(realObj);
             dummyObj.name = realObj.name + "_Preview";
 
+            var capacitor = dummyObj.GetComponent<Capacitor.Capacitor>();
+            if (capacitor)
+            {
+                capacitor.Disable();
+            }
+
+            var explosionRadius = dummyObj.GetComponent<CircleCollider2D>();
+            if (explosionRadius)
+                explosionRadius.enabled = false;
+
             // Sprite invisible
             if (dummyObj.TryGetComponent<SpriteRenderer>(out var sr))
             {

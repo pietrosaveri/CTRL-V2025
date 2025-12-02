@@ -138,7 +138,7 @@ namespace Capacitor
         private void OnTriggerEnter2D(Collider2D other)
         {
             // Start countdown when player enters radius
-            if (!_isActive && !_hasExploded && other.CompareTag("Player"))
+            if (!_isActive && !_isFrozen && !_hasExploded && other.CompareTag("Player"))
             {
                 ActivateCountdown();
             }
@@ -276,6 +276,15 @@ namespace Capacitor
         public bool IsActive()
         {
             return _isActive;
+        }
+
+        /// <summary>
+        /// Disables the timer 
+        /// </summary>
+        public void Disable()
+        {
+            _isActive = false;
+            _isFrozen = true;
         }
 
         #region Gizmos
