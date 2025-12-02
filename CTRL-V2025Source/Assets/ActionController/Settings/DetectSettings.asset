@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: DetectSettings
   m_EditorClassIdentifier: 
   viewDistance: 5
-  viewAngle: 45
-  copyableMask:
-    serializedVersion: 2
-    m_Bits: 64
-  pasteOffset: 1
+  viewAngle: 90
+  horizontalPasteOffset: 1
+  upwardPasteOffset: 2
+  downwardPasteOffset: 1
