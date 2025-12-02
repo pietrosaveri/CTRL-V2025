@@ -809,6 +809,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 782685608333721453, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
   m_PrefabInstance: {fileID: 1364365639}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1435585511 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3262577591967662416, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+  m_PrefabInstance: {fileID: 4696424430036439369}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edecdba869ef01c49a5877db41832161, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1659806557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1504,6 +1515,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 4294886327430524683, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: movement
+      value: 
+      objectReference: {fileID: 1435585511}
+    - target: {fileID: 4294886327430524683, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.size
       value: 2
       objectReference: {fileID: 0}
@@ -1595,7 +1610,8 @@ PrefabInstance:
       propertyPath: m_Size.y
       value: 1.1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1544805653267507504, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

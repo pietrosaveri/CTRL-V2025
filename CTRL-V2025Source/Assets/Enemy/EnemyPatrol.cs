@@ -3,37 +3,54 @@ using UnityEngine;
 namespace Enemy
 {
     [RequireComponent(typeof(EnemyController))]
-    public class EnemyPatrol : MonoBehaviour
+    public class EnemyPatrolMovement : MovementBehavior
     {
         [SerializeField] private Transform pointA;
         [SerializeField] private Transform pointB;
+        [SerializeField] private float speed = 2f;
 
-        private Vector3 _target;
-        private EnemyController _controller;
+        private Vector3 target;
 
         private void Awake()
         {
-            _controller = GetComponent<EnemyController>();
-            _target = pointB.position;
+            target = pointB.position;
         }
 
-        // Enemy goes from point A to point B and vice versa
-        private void Update()
+        public override void Patrol()
         {
-            transform.position = Vector3.MoveTowards(transform.position, _target, _controller.Speed * Time.deltaTime);
+            Move(target);
 
-            if (Vector3.Distance(transform.position, _target) < 0.1f)
-            {
-                _target = _target == pointA.position ? pointB.position : pointA.position;
-                Flip();
-            }
+            if (Mathf.Abs(transform.position.x - target.x) < 0.1f)
+                target = target == pointA.position ? pointB.position : pointA.position;
         }
 
-        // Change direction
-        private void Flip()
+        public override void MoveTowards(Vector2 targetPosition)
         {
+            Move(targetPosition);
+        }
+
+        private void Move(Vector2 destination)
+        {
+            float dir = destination.x - transform.position.x;
+            FlipTowards(dir);
+
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                new Vector2(destination.x, transform.position.y),
+                speed * Time.deltaTime
+            );
+        }
+
+        private void FlipTowards(float direction)
+        {
+            if (direction == 0) return;
+
             Vector3 scale = transform.localScale;
-            scale.x *= -1;
+            float currentSign = Mathf.Sign(scale.x);
+
+            if (currentSign != Mathf.Sign(direction))
+                scale.x *= -1;
+
             transform.localScale = scale;
         }
     }
