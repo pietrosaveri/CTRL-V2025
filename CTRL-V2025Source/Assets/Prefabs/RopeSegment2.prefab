@@ -142,8 +142,8 @@ HingeJoint2D:
     m_MaximumMotorForce: 10000
   m_UseLimits: 1
   m_AngleLimits:
-    m_LowerAngle: 30
-    m_UpperAngle: -30
+    m_LowerAngle: 5
+    m_UpperAngle: -5
 --- !u!61 &656845249665517238
 BoxCollider2D:
   m_ObjectHideFlags: 0
