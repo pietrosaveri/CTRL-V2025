@@ -18,7 +18,7 @@ namespace TarodevController
         private Rigidbody2D _rb;
         private CapsuleCollider2D _col;
         private FrameInput _frameInput;
-        private Vector2 _frameVelocity;
+        public Vector2 _frameVelocity;
         private bool _cachedQueryStartInColliders;
         
         // *** CUSTOM STUFF ****************************************************************************************************
