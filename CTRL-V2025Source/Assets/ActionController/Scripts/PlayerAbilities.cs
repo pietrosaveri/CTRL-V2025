@@ -1,3 +1,4 @@
+using System;
 using ActionController.Scripts;
 using ActionController.Settings;
 using UnityEngine;
@@ -14,6 +15,17 @@ namespace ActionController.Scripts
         [SerializeField] private ClipboardSystem clipboardSystem;
         [SerializeField] private DetectSettings detectSettings;
         [SerializeField] private CopyHighlightManager highlightManager;
+        
+        // Usable Abilities
+        [SerializeField] private bool canCopy = true;
+        [SerializeField] private bool canPaste = true;
+        [SerializeField] private bool canCut = true;
+        [SerializeField] private bool canUndo = true;
+
+        public bool CanCopy => canCopy;
+        public bool CanPaste => canPaste;
+        public bool CanCut => canCut;
+        public bool CanUndo => canUndo;
 
         // Actions
         [SerializeField] private KeyCode ctrlKey = KeyCode.LeftControl;
@@ -25,6 +37,7 @@ namespace ActionController.Scripts
 
         // Current facing/look direction
         private Vector2 _lookDirection = Vector2.right;
+
         // Targets
         private GameObject _copyTarget;
 
@@ -33,7 +46,7 @@ namespace ActionController.Scripts
             // Find components if not assigned
             if (clipboardSystem == null)
                 clipboardSystem = FindFirstObjectByType<ClipboardSystem>();
-            
+
             if (highlightManager == null)
                 highlightManager = FindFirstObjectByType<CopyHighlightManager>();
         }
@@ -48,7 +61,7 @@ namespace ActionController.Scripts
             bool paste = Input.GetKeyDown(pasteKey);
             bool cut = Input.GetKeyDown(cutKey);
             bool undo = Input.GetKeyDown(undoKey);
-            
+
             if (ctrlHeld)
             {
                 // Update copy target
@@ -57,10 +70,10 @@ namespace ActionController.Scripts
                 clipboardSystem.UpdatePastePosition(transform.position, _lookDirection, detectSettings);
 
                 // 2nd key
-                if (copy) TryCopy();
-                if (paste) TryPaste();
-                if (cut) TryCut();
-                if (undo) TryUndo();
+                if (canCopy && copy) TryCopy();
+                if (canPaste && paste) TryPaste();
+                if (canCut && cut) TryCut();
+                if (canUndo && undo) TryUndo();
             }
 
             // Look direction
@@ -79,9 +92,17 @@ namespace ActionController.Scripts
             }
 
             var caps = GetCapabilities(_copyTarget);
-            if (caps != null && !caps.canCopy)
+            if (caps != null)
             {
-                Debug.Log("Target cannot be copied");
+                if (!caps.canCopy)
+                {
+                    Debug.Log("Target cannot be copied");
+                    return;
+                }
+            } 
+            else
+            {
+                Debug.Log("Capabilities not assigned to object");
                 return;
             }
 
@@ -136,6 +157,7 @@ namespace ActionController.Scripts
         }
 
         #region Gizmo
+
         //**************************************************************************************************************
         // Gizmo
         //**************************************************************************************************************
@@ -170,8 +192,15 @@ namespace ActionController.Scripts
                 Gizmos.DrawLine(origin, origin + (Vector3)(dir * distance));
             }
         }
+
         //**************************************************************************************************************
+
         #endregion
+
+        public bool CanPerform(RamSystem.Ability ability)
+        {
+            return clipboardSystem.CanPerform(ability);
+        }
     }
 
 }

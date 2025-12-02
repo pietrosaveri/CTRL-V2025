@@ -11,9 +11,14 @@ namespace UI.Scripts
     {
         [SerializeField] private DetectSettings detectSettings;
         [SerializeField] private Transform playerTransform;
+        [SerializeField] private PlayerAbilities playerAbilities;
         [SerializeField] private ClipboardSystem clipboardSystem;
+        
+        [SerializeField] private RamSystem ramSystem;
 
-        [SerializeField] private Color previewColor;
+        [SerializeField] private Color previewColor = Color.cyan;
+        [SerializeField] private Color blockedColor = Color.red;
+
 
         private GameObject _preview;
 
@@ -22,11 +27,13 @@ namespace UI.Scripts
             // If not assigned, it finds the player automatically inside the Scene
             if (playerTransform == null)
             {
-                PlayerAbilities player = FindFirstObjectByType<PlayerAbilities>();
-                if (player != null)
-                    playerTransform = player.transform;
+                if (!playerAbilities)
+                    playerAbilities = FindFirstObjectByType<PlayerAbilities>();
                 
-                if (clipboardSystem == null)
+                if (playerAbilities)
+                    playerTransform = playerAbilities.transform;
+                
+                if (!clipboardSystem)
                     clipboardSystem = FindFirstObjectByType<ClipboardSystem>();
             }
             
@@ -37,14 +44,18 @@ namespace UI.Scripts
         {
             bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.LeftCommand);
 
-            if (ctrlHeld)
+            if (
+                ctrlHeld &&
+                playerAbilities.CanPaste &&
+                ramSystem.CanPerform(RamSystem.Ability.Paste)
+                )
             {
                 // Retrieve the object from the clipboard
                 GameObject copiedObject = clipboardSystem.CopiedObject;
 
                 if (copiedObject != null)
                 {
-                    var previewPosition = clipboardSystem.PastePosition;
+                    var pasteCheckResult = clipboardSystem.PasteCheckResult;
                     
                     // Copies size and property from the original copied object
                     // Check if the copied object has a SpriteRenderer
@@ -65,16 +76,20 @@ namespace UI.Scripts
                     _preview.transform.localScale = copiedObject.transform.localScale;
                     
                     // Places it in the paste preview position
-                    _preview.transform.position = previewPosition;
-
+                    _preview.transform.position = pasteCheckResult?.Position ?? Vector3.zero;
+                    
                     // Add aura if it doesn't already exist
                     if (!_preview.TryGetComponent(out PreviewEffect aura))
                     {
                         aura = _preview.AddComponent<PreviewEffect>();
-                        aura.SetColor(previewColor);
                     }
                     
-                    aura.SetVisible(true);
+                    aura.SetColor(pasteCheckResult is { Blocked: true } ? blockedColor : previewColor);
+
+                    if (pasteCheckResult == null)
+                        aura.SetVisible(false);
+                    else
+                        aura.SetVisible(true);
                 }
                 else
                 {
