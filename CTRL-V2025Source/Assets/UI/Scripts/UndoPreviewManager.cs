@@ -47,6 +47,7 @@ namespace UI.Scripts
             }
         }
 
+        
         private void SyncDummiesWithUndoList(IEnumerable<UndoData> undoSequence)
         {
             // Slice according to showAll / showLast
@@ -68,16 +69,42 @@ namespace UI.Scripts
             // Add or update dummies
             foreach (var realObj in currentUndoObjects)
             {
+                // If the real object was destroyed, remove its dummy
+                if (realObj == null)
+                {
+                    if (dummies.ContainsKey(realObj))
+                    {
+                        if (dummies[realObj] != null)
+                            Destroy(dummies[realObj]);
+                        dummies.Remove(realObj);
+                    }
+                    continue;
+                }
+
                 if (!dummies.TryGetValue(realObj, out var dummy) || dummy == null)
                 {
                     dummy = CreateDummy(realObj);
+
+                    // CreateDummy may return null if realObj was destroyed mid-frame
+                    if (dummy == null)
+                        continue;
+
                     dummies[realObj] = dummy;
                 }
                 else
                 {
+                    // Also protect against dummy being destroyed
+                    if (dummy == null)
+                    {
+                        dummies.Remove(realObj);
+                        continue;
+                    }
+
+                    // Safe update
                     dummy.transform.position = realObj.transform.position;
                 }
             }
+
 
             if (playerAbilities.CanUndo)
             {
@@ -123,6 +150,8 @@ namespace UI.Scripts
         
         private GameObject CreateDummy(GameObject realObj)
         {
+            if (realObj == null)
+                return null;
             var dummyObj = Instantiate(realObj);
             dummyObj.name = realObj.name + "_Preview";
 
