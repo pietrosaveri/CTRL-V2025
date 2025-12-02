@@ -2,9 +2,8 @@ using UnityEngine;
 
 namespace Enemy
 {
-    [RequireComponent(typeof(EnemyController))]
-    [RequireComponent(typeof(Rigidbody2D))]
-    public class EnemyJumpDiagonal : MonoBehaviour
+    [RequireComponent(typeof(Rigidbody2D), typeof(EnemyController))]
+    public class EnemyJumpDiagonalMovement : MovementBehavior
     {
         [SerializeField] private Transform pointA;
         [SerializeField] private Transform pointB;
@@ -12,46 +11,60 @@ namespace Enemy
         [SerializeField] private float horizontalForce = 2f;
         [SerializeField] private float jumpCooldown = 1.5f;
 
-        private Rigidbody2D _rb;
-        private EnemyController _controller;
-        private float _nextJumpTime = 0f;
-        private int _direction = 1; // 1 = to B, -1 = to A
+        private Rigidbody2D rb;
+        private float nextJumpTime;
+        private Transform targetPoint;
 
         private void Awake()
         {
-            _rb = GetComponent<Rigidbody2D>();
-            _controller = GetComponent<EnemyController>();
+            rb = GetComponent<Rigidbody2D>();
+            rb.gravityScale = 2f;
+            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
-            _rb.gravityScale = 2f;
-            _rb.constraints = RigidbodyConstraints2D.FreezeRotation;
-            _direction = 1;
+            targetPoint = pointB;
         }
 
-        private void Update()
+        public override void Patrol()
         {
-            // Check direction on x axis. If enemy goes over a point, it changes direction
-            if ((_direction == 1 && transform.position.x >= pointB.position.x) ||
-                (_direction == -1 && transform.position.x <= pointA.position.x))
+            if ((targetPoint == pointB && transform.position.x >= pointB.position.x) ||
+                (targetPoint == pointA && transform.position.x <= pointA.position.x))
             {
-                _direction *= -1;
-                Flip();
+                targetPoint = targetPoint == pointA ? pointB : pointA;
             }
 
-            // Periodic diagonal jump
-            if (Time.time >= _nextJumpTime)
-            {
-                Vector2 jumpVector = new Vector2(_direction * horizontalForce, jumpForce);
-                _rb.AddForce(jumpVector, ForceMode2D.Impulse);
-
-                _nextJumpTime = Time.time + jumpCooldown;
-            }
+            TryJump(targetPoint.position);
         }
 
-        // Change direction
-        private void Flip()
+        public override void MoveTowards(Vector2 targetPosition)
         {
+            TryJump(targetPosition);
+        }
+
+        private void TryJump(Vector2 destination)
+        {
+            if (Time.time < nextJumpTime) return;
+
+            Vector2 jumpDir = ((Vector2)destination - (Vector2)transform.position).normalized;
+            Vector2 jumpVector = new Vector2(jumpDir.x * horizontalForce, jumpForce);
+
+            // Flip
+            float dir = jumpVector.x;
+            FlipTowards(dir);
+
+            rb.AddForce(jumpVector, ForceMode2D.Impulse);
+            nextJumpTime = Time.time + jumpCooldown;
+        }
+
+        private void FlipTowards(float direction)
+        {
+            if (direction == 0) return;
+
             Vector3 scale = transform.localScale;
-            scale.x = Mathf.Abs(scale.x) * _direction;
+            float currentSign = Mathf.Sign(scale.x);
+
+            if (currentSign != Mathf.Sign(direction))
+                scale.x *= -1;
+
             transform.localScale = scale;
         }
     }

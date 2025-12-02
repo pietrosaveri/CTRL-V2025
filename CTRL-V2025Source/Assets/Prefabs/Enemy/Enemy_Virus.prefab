@@ -434,6 +434,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: Virus
   speed: 2
+  aggroRange: 5
   onPlayerTouched:
     m_PersistentCalls:
       m_Calls:
@@ -449,6 +450,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  movement: {fileID: 9086930094721139503}
 --- !u!114 &9086930094721139503
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -463,6 +465,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pointA: {fileID: 7316562148916222403}
   pointB: {fileID: 6946312586422430047}
+  speed: 2
 --- !u!114 &1601778647551852592
 MonoBehaviour:
   m_ObjectHideFlags: 0
