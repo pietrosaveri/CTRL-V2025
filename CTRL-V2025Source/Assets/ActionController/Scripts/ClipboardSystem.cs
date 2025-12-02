@@ -197,7 +197,7 @@ namespace ActionController.Scripts
                 targetPos.x = origin.x + (right ? settings.horizontalPasteOffset + half.x : -settings.horizontalPasteOffset - half.x);
 
                 // Base of the object on the base of the player
-                targetPos.y = playerFootY + half.y;
+                targetPos.y = playerFootY + half.y + 0.01f;
             }
             else
             {
