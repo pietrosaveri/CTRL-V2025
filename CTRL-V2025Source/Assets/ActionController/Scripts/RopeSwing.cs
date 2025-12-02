@@ -1,0 +1,217 @@
+﻿using System;
+using System.Collections;
+using TarodevController;
+using UnityEngine;
+
+namespace ActionController.Scripts
+{
+    public class RopeSwing : MonoBehaviour
+    {
+        [SerializeField] private Rigidbody2D playerRb;
+        private HingeJoint2D playerHj;
+
+        [SerializeField] private float swingForce = 10f;
+        private bool attached = false;
+        [SerializeField] private Transform attachedTo;
+        private GameObject disregard;
+        [SerializeField] private float jumpBoostFromRope = 40f;
+
+        [SerializeField] private float climbDuration = 0.15f;
+        private bool isClimbing = false;
+
+        private Vector2 cachedVelocity;
+        private float attachedAtTime;
+        [SerializeField] private float timeToEnableJump = 0.2f;
+        private int _playerDirection = 0;
+
+
+    void Awake()
+        {
+            playerRb = gameObject.GetComponent<Rigidbody2D>();
+            playerHj = gameObject.GetComponent<HingeJoint2D>();
+        }
+
+        private void Update()
+        {
+            if (attached) gameObject.GetComponent<PlayerController>().enabled = false;
+            else gameObject.GetComponent<PlayerController>().enabled = true;
+            CheckPlayerInputs();
+        }
+
+        private void CheckPlayerInputs()
+        {
+            if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
+            {
+                if (attached)
+                {
+                    _playerDirection = -1;
+                    playerRb.AddRelativeForce(Vector3.left * swingForce);
+                }
+            }
+
+            if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
+            {
+                if (attached)
+                {
+                    _playerDirection = 1;
+                    playerRb.AddRelativeForce(Vector3.right * swingForce);
+                }
+            }
+
+            if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+            {
+                Slide(1);
+            }
+
+            if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
+            {
+                Slide(-1);
+            }
+
+            if (Input.GetKey(KeyCode.Space) && attached)
+            {
+                if (Time.time - attachedAtTime >= timeToEnableJump)
+                {
+                    Detach();
+                    cachedVelocity += new Vector2(jumpBoostFromRope * _playerDirection, jumpBoostFromRope);
+                }
+            }
+        }
+
+        private void Attach(Rigidbody2D ropeRb)
+        {
+            ropeRb.gameObject.GetComponent<RopeSegment>().isPlayerAttached = true;
+            playerHj.connectedBody = ropeRb; 
+            playerHj.enabled = true;
+            attached = true;
+            attachedTo = ropeRb.gameObject.transform.parent;
+
+            cachedVelocity = playerRb.linearVelocity;
+            attachedAtTime = Time.time;
+        }
+
+        private void Detach()
+        {
+            // Only proceed if the joint is connected to something
+            if (playerHj.connectedBody)
+            {
+                RopeSegment seg = playerHj.connectedBody.GetComponent<RopeSegment>();
+                if (seg)
+                    seg.isPlayerAttached = false;
+            }
+            
+            cachedVelocity = playerRb.linearVelocity;
+
+            // Disable joint
+            playerHj.enabled = false;
+            playerHj.connectedBody = null;
+
+            attached = false;
+
+            StartCoroutine(AttachedNull());
+        }
+
+
+        private IEnumerator AttachedNull() 
+        {
+            yield return new WaitForSeconds(0.02f); // short delay is safer than 0.2
+
+            attachedTo = null;
+
+            var controller = gameObject.GetComponent<PlayerController>();
+            controller.enabled = true;
+
+            // -------------------------------------------------------------------------
+            // 2. Give Tarodev controller our saved rope velocity
+            // -------------------------------------------------------------------------
+            controller._frameVelocity = cachedVelocity;
+        }
+
+
+        private void Slide(int direction)
+        {
+            if (isClimbing || !attached || playerHj.connectedBody == null) return;
+
+            RopeSegment currentSeg = playerHj.connectedBody.GetComponent<RopeSegment>();
+            if (!currentSeg) return;
+
+            GameObject newSeg = null;
+
+            // --------- CLIMB UP ----------
+            if (direction > 0)
+            {
+                // Stop if above is null OR above has no RopeSegment (means it's the hook)
+                if (currentSeg.ropeConnectedAbove == null) return;
+                if (!currentSeg.ropeConnectedAbove.GetComponent<RopeSegment>()) return;
+
+                newSeg = currentSeg.ropeConnectedAbove;
+            }
+
+            // --------- CLIMB DOWN ----------
+            else
+            {
+                if (currentSeg.ropeConnectedBelow == null) return;
+                newSeg = currentSeg.ropeConnectedBelow;
+            }
+
+            StartCoroutine(LerpSlideToSegment(currentSeg, newSeg));
+        }
+
+
+        private void OnTriggerEnter2D(Collider2D rope)
+        {
+            if (!attached)
+            {
+                if (rope.gameObject.CompareTag("Rope"))
+                {
+                    if (attachedTo != rope.gameObject.transform.parent)
+                    {
+                        if (disregard == null || rope.gameObject.transform.parent.gameObject != disregard)
+                        {
+                            Debug.Log("Attaching!");
+                            Attach(rope.gameObject.GetComponent<Rigidbody2D>());
+                        }
+                    }
+                }
+            }
+        }
+        
+        private IEnumerator LerpSlideToSegment(RopeSegment oldSeg, GameObject newSeg)
+        {
+            isClimbing = true;
+
+            // Disable hinge joint temporarily
+            playerHj.enabled = false;
+
+            playerRb.bodyType = RigidbodyType2D.Kinematic;
+
+            Vector3 startPos = transform.position;
+            Vector3 endPos = newSeg.transform.position;
+            float elapsed = 0f;
+
+            while (elapsed < climbDuration)
+            {
+                elapsed += Time.deltaTime;
+                float t = elapsed / climbDuration;
+
+                transform.position = Vector3.Lerp(startPos, endPos, t);
+
+                yield return null;
+            }
+
+            // Snap exactly to final position
+            transform.position = endPos;
+
+            // Re-enable attachments correctly
+            oldSeg.isPlayerAttached = false;
+            newSeg.GetComponent<RopeSegment>().isPlayerAttached = true;
+            playerHj.connectedBody = newSeg.GetComponent<Rigidbody2D>();
+
+            // Reactivate hinge + physics
+            playerRb.bodyType = RigidbodyType2D.Dynamic;
+            playerHj.enabled = true;
+
+            isClimbing = false;
+        }
+    }
+}
