@@ -60,12 +60,12 @@ namespace ActionController.Scripts
 
             if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
             {
-                Slide(_playerDirection);
+                Slide(1);
             }
 
             if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
             {
-                Slide(_playerDirection);
+                Slide(-1);
             }
 
             if (Input.GetKey(KeyCode.Space) && attached)
