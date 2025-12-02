@@ -17,9 +17,6 @@ namespace UI.Scripts
         [SerializeField] private Image enabledImage;
         [SerializeField] private Image disabledImage;
 
-        [SerializeField] private Image enabledImageBlocked;
-        [SerializeField] private Image disabledImageBlocked;
-
         [SerializeField] private float fillSpeed = 6f;
 
         private void Start()
@@ -43,10 +40,8 @@ namespace UI.Scripts
             if (playerAbilities.enabled)
             {
                 // Abilities usable
-                enabledImage.enabled = true;
-                disabledImage.enabled = true;
-                enabledImageBlocked.enabled = false;
-                disabledImageBlocked.enabled = false;
+                enabledImage.color = availableColor;
+                disabledImage.color = availableColor;
                 
                 bool canPerform = playerAbilities.CanPerform(ability);
 
@@ -66,26 +61,12 @@ namespace UI.Scripts
                     disabledTarget,
                     Time.deltaTime * fillSpeed
                 );
-                
-                enabledImageBlocked.fillAmount = Mathf.Lerp(
-                    enabledImage.fillAmount,
-                    enabledTarget,
-                    Time.deltaTime * fillSpeed
-                );
-
-                disabledImageBlocked.fillAmount = Mathf.Lerp(
-                    disabledImage.fillAmount,
-                    disabledTarget,
-                    Time.deltaTime * fillSpeed
-                );
             }
             else
             {
                 // Abilities blocked (e.g. a Bug)
-                enabledImage.enabled = false;
-                disabledImage.enabled = false;
-                enabledImageBlocked.enabled = true;
-                disabledImageBlocked.enabled = true;
+                enabledImage.color = unavailableColor;
+                disabledImage.color = unavailableColor;
 
                 var spamProgress = removeBug.GetProgress();
                 
@@ -98,18 +79,6 @@ namespace UI.Scripts
 
                 disabledImage.fillAmount = Mathf.Lerp(
                     disabledImage.fillAmount,
-                    spamProgress,
-                    Time.deltaTime * fillSpeed
-                );
-                
-                enabledImageBlocked.fillAmount = Mathf.Lerp(
-                    enabledImageBlocked.fillAmount,
-                    1 - spamProgress,
-                    Time.deltaTime * fillSpeed
-                );
-
-                disabledImageBlocked.fillAmount = Mathf.Lerp(
-                    disabledImageBlocked.fillAmount,
                     spamProgress,
                     Time.deltaTime * fillSpeed
                 );
