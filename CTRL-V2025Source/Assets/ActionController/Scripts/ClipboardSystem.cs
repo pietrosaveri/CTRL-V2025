@@ -363,5 +363,9 @@ namespace ActionController.Scripts
             Destroy(go);
         }
 
+        public void Reset()
+        {
+            _copiedObject = null;
+        }
     }
 }
