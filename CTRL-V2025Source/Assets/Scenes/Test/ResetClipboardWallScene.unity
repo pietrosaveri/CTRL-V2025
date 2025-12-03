@@ -171,6 +171,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Main Camera
       objectReference: {fileID: 0}
+    - target: {fileID: 3778211458540690968, guid: 84ef58b8d91fe534bbd36ddc3b04b79e, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 3487
+      objectReference: {fileID: 0}
     - target: {fileID: 7030381364381691935, guid: 84ef58b8d91fe534bbd36ddc3b04b79e, type: 3}
       propertyPath: target
       value: 
