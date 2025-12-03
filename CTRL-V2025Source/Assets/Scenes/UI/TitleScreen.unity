@@ -581,6 +581,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneAsset: {fileID: 102900000, guid: 17ff660aea41396eebfec74d69ba8b53, type: 3}
+  sceneName: LevelSelectorScreen
 --- !u!1 &971729113
 GameObject:
   m_ObjectHideFlags: 0
