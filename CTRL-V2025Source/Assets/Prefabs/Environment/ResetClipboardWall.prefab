@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2351773960680539680}
   - component: {fileID: 1162468995988635065}
   - component: {fileID: 8866022768535260505}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: ResetClipboardWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}

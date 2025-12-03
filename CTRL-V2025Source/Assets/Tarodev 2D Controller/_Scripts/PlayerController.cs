@@ -52,8 +52,9 @@ namespace TarodevController
             // *** CUSTOM STUFF ****************************************************************************************************
             int playerLayer = gameObject.layer;
             int noPasteLayer = LayerMask.NameToLayer("NoPasteZone");
-            // Exclude collisions (single frame check problem) between player and noPasteLayer
-            _raycastMask = ~(1 << playerLayer | 1 << noPasteLayer);
+            int resetClipboardLayer = LayerMask.NameToLayer("ResetClipboardWall");
+            // Exclude collisions (single frame check problem) between player and noPasteLayer & ResetClipboardWall
+            _raycastMask = ~(1 << playerLayer | 1 << noPasteLayer | 1 << resetClipboardLayer);
             // *********************************************************************************************************************
         }
 
