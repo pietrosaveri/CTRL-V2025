@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 5685586430005742189}
   - component: {fileID: 9016575897733992673}
   - component: {fileID: 2796412825594472816}
-  - component: {fileID: 7868161790195567018}
   m_Layer: 6
   m_Name: Capacitor
   m_TagString: Untagged
@@ -224,7 +223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3906832bf07bb4f1bbd1916ccfada22f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canCopy: 0
+  canCopy: 1
   canCut: 1
   canUndo: 1
 --- !u!114 &2796412825594472816
@@ -257,18 +256,3 @@ MonoBehaviour:
   _isActive: 0
   _hasExploded: 0
   _isFrozen: 0
---- !u!114 &7868161790195567018
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1846386428669835502}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3906832bf07bb4f1bbd1916ccfada22f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canCopy: 0
-  canCut: 1
-  canUndo: 1
