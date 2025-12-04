@@ -58,6 +58,7 @@ GameObject:
   - component: {fileID: 7392948970867704245}
   - component: {fileID: 6263994518230408340}
   - component: {fileID: -5885048157783050471}
+  - component: {fileID: 893933324224390497}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -116,12 +117,6 @@ MonoBehaviour:
   canPaste: 1
   canCut: 1
   canUndo: 1
-  ctrlKey: 306
-  cmdKey: 310
-  copyKey: 99
-  pasteKey: 118
-  cutKey: 120
-  undoKey: 122
 --- !u!50 &1544650614272011793
 Rigidbody2D:
   serializedVersion: 5
@@ -351,7 +346,6 @@ MonoBehaviour:
   playerAbilities: {fileID: 4585781665682239449}
   clickCount: 50
   resetTime: 0.5
-  spamButton: 102
   isResetInstant: 0
   bugHandler: {fileID: 964520713713648682}
 --- !u!114 &964520713713648682
@@ -439,6 +433,19 @@ HingeJoint2D:
   m_AngleLimits:
     m_LowerAngle: 0
     m_UpperAngle: 359
+--- !u!114 &893933324224390497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a68113296c00e1d58301e7ed67bcd17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pauseMenuUI: {fileID: 0}
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0
