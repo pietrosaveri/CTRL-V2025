@@ -2,6 +2,7 @@ using System;
 using ActionController.Scripts;
 using ActionController.Settings;
 using GameSettings;
+using TarodevController;
 using UnityEngine;
 using UI.Scripts;
 
@@ -12,6 +13,8 @@ namespace ActionController.Scripts
     /// </summary>
     public class PlayerAbilities : MonoBehaviour
     {
+        [SerializeField] private PlayerController playerController;
+        
         // Actions script
         [SerializeField] private ClipboardSystem clipboardSystem;
         [SerializeField] private DetectSettings detectSettings;
@@ -37,6 +40,9 @@ namespace ActionController.Scripts
         private void Awake()
         {
             // Find components if not assigned
+            if (!playerController)
+                playerController = FindFirstObjectByType<PlayerController>();
+            
             if (clipboardSystem == null)
                 clipboardSystem = FindFirstObjectByType<ClipboardSystem>();
 
@@ -71,9 +77,10 @@ namespace ActionController.Scripts
             }
 
             // Look direction
-            Vector2 inputDir = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+            Vector2 inputDir = playerController.FrameInput; // <-- your processed input
             if (inputDir != Vector2.zero)
                 _lookDirection = inputDir.normalized;
+
         }
 
         // Handles Copy Ability (CTRL-C)
