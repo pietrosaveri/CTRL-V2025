@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using GameSettings;
 using TarodevController;
 using UnityEngine;
 
@@ -40,7 +41,7 @@ namespace ActionController.Scripts
 
         private void CheckPlayerInputs()
         {
-            if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
+            if (Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.MoveLeft)))
             {
                 if (attached)
                 {
@@ -49,7 +50,7 @@ namespace ActionController.Scripts
                 }
             }
 
-            if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
+            if (Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.MoveRight)))
             {
                 if (attached)
                 {
@@ -58,17 +59,17 @@ namespace ActionController.Scripts
                 }
             }
 
-            if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+            if (Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.LookUp)))
             {
                 Slide(1);
             }
 
-            if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
+            if (Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.LookDown)))
             {
                 Slide(-1);
             }
 
-            if (Input.GetKey(KeyCode.Space) && attached)
+            if (Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)) && attached)
             {
                 if (Time.time - attachedAtTime >= timeToEnableJump)
                 {
