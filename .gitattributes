@@ -38,3 +38,10 @@ Library/** linguist-vendored
 Temp/** linguist-vendored
 Build/** linguist-vendored
 Logs/** linguist-vendored
+
+# --- GitHub Linguist cleanup (Unity) ---
+*.shader linguist-generated
+*.compute linguist-generated
+*.cginc linguist-generated
+*.hlsl linguist-generated
+*.html linguist-generated
