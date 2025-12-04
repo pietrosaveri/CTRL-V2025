@@ -183,15 +183,19 @@ namespace Capacitor
                 Instantiate(explosionPrefab, transform.position, Quaternion.identity);
             }
             
-            // Damage/kill player if in range
             Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
             foreach (var hit in hits)
             {
+                // Kill player
                 if (hit.CompareTag("Player"))
                 {
                     // Trigger player death (same approach as Projectile)
                     hit.GetComponent<PlayerDeathHandler>()?.TriggerDeath();
-                    
+                }
+                // Kill enemy
+                if (hit.CompareTag("Destroyable"))
+                {
+                    Destroy(hit.gameObject);
                 }
             }
 

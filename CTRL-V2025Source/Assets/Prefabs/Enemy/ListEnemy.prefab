@@ -213,6 +213,7 @@ MonoBehaviour:
   firePoint: {fileID: 1351896879727252251}
   projectileSpeed: 7
   detectionRadius: 15
+  distanceDebug: 0
 --- !u!1 &5672084031554910037
 GameObject:
   m_ObjectHideFlags: 0
