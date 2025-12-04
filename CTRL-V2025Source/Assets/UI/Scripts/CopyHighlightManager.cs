@@ -19,9 +19,7 @@ namespace UI.Scripts
 
         // A Bool specifying if the overlay is currently visible or not
         private bool _overlayVisible;
-
-        // Current facing/look direction
-        private Vector2 _lookDirection = Vector2.right;
+        
         // Targets
         private GameObject _currentTarget;
 
@@ -53,7 +51,7 @@ namespace UI.Scripts
                 ramSystem.CanPerform(RamSystem.Ability.Copy )
             )
             {
-                GameObject newTarget = DetectUtils.FindCopyableInView(playerTransform.position, _lookDirection, detectSettings);
+                GameObject newTarget = playerAbilities.CopyTarget;
 
                 if (newTarget != _currentTarget)
                 {
@@ -88,11 +86,6 @@ namespace UI.Scripts
                     _currentTarget = null;
                 }
             }
-
-            // Look direction
-            Vector2 inputDir = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
-            if (inputDir != Vector2.zero)
-                _lookDirection = inputDir.normalized;
         }
 
         private void HighlightTarget(GameObject target, bool enable)
