@@ -48,6 +48,15 @@ namespace UI.Scripts
                 {
                     if (Input.GetKeyDown(kcode))
                     {
+                        if (kcode == KeyCode.Escape)
+                        {
+                            // Cancel the rebinding, restore previous key text
+                            keyText.text = KeyBindingsManager.Instance.GetKey(action).ToString();
+                            keyPressed = true; // exit coroutine
+                            break;
+                        }
+
+                        // Assign the new key
                         KeyBindingsManager.Instance.SetKey(action, kcode);
                         keyText.text = kcode.ToString();
                         keyPressed = true;
