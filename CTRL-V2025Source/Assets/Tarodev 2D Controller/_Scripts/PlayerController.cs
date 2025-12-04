@@ -1,6 +1,8 @@
 using System;
 using ActionController.Scripts;
+using GameSettings;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace TarodevController
 {
@@ -64,14 +66,53 @@ namespace TarodevController
             GatherInput();
         }
 
+        private Vector2 getMovementInput()
+        {
+            float x = Input.GetAxisRaw("Horizontal"); // default: A/D or left/right arrows
+            float y = Input.GetAxisRaw("Vertical");   // default: W/S or up/down arrows
+
+            var keyBindingsManager = KeyBindingsManager.Instance;
+            
+            // Override/add custom keys from KeyBindingsManager
+            if ((keyBindingsManager.GetKey(PlayerAction.MoveRight) != KeyCode.D 
+                 || keyBindingsManager.GetKey(PlayerAction.MoveRight) == KeyCode.RightArrow) &&
+                Input.GetKey(keyBindingsManager.GetKey(GameSettings.PlayerAction.MoveRight))
+            )
+                x += 1f;
+            if ((keyBindingsManager.GetKey(PlayerAction.MoveLeft) != KeyCode.A 
+                 || keyBindingsManager.GetKey(PlayerAction.MoveLeft) == KeyCode.LeftArrow) &&
+                Input.GetKey(keyBindingsManager.GetKey(GameSettings.PlayerAction.MoveLeft))
+               )
+                x -= 1f;
+            if ((keyBindingsManager.GetKey(PlayerAction.LookUp) != KeyCode.W 
+                 || keyBindingsManager.GetKey(PlayerAction.LookUp) == KeyCode.UpArrow) &&
+                Input.GetKey(keyBindingsManager.GetKey(GameSettings.PlayerAction.LookUp))
+               )
+                y += 1f;
+            if ((keyBindingsManager.GetKey(PlayerAction.LookDown) != KeyCode.S 
+                 || keyBindingsManager.GetKey(PlayerAction.LookDown) == KeyCode.DownArrow) &&
+                Input.GetKey(keyBindingsManager.GetKey(GameSettings.PlayerAction.LookDown))
+               )
+                y -= 1f;
+
+            // Clamp the vector to avoid >1 magnitude diagonals
+            return Vector2.ClampMagnitude(new Vector2(x, y), 1f);
+        }
+
         private void GatherInput()
         {
             _frameInput = new FrameInput
             {
-                JumpDown = Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.L),
-                JumpHeld = Input.GetButton("Jump") || Input.GetKey(KeyCode.L),
-                Move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"))
+                JumpDown = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)),
+                JumpHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)),
+
+                // *** CUSTOM MOVEMENT HANDLING ***
+                Move = getMovementInput()
+                
+                // Original Tarodev version
+                //Move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"))
             };
+
 
             if (_stats.SnapInput)
             {

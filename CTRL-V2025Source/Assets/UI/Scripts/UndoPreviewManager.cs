@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ActionController.Scripts;
 using ActionController.Settings;
+using GameSettings;
 using UnityEngine;
 
 namespace UI.Scripts
@@ -30,7 +31,8 @@ namespace UI.Scripts
 
         private void Update()
         {
-            bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.LeftCommand);
+            bool ctrlHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Ctrl)) 
+                            || Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.CtrlAlternative));
             bool canUndo = ramSystem.CanPerform(RamSystem.Ability.Undo);
 
             var undoSequence = clipboardSystem.UndoSequence;

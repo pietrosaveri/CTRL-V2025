@@ -1,3 +1,4 @@
+using GameSettings;
 using UnityEngine;
 
 namespace UI.Scripts
@@ -15,10 +16,8 @@ namespace UI.Scripts
         private void Update()
         {
             bool isCtrlHeld =
-                Input.GetKey(KeyCode.LeftControl) ||
-                Input.GetKey(KeyCode.RightControl) ||
-                Input.GetKey(KeyCode.LeftCommand) ||
-                Input.GetKey(KeyCode.RightCommand);
+                Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Ctrl)) ||
+                Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.CtrlAlternative));
 
             canvasGroup.alpha = isCtrlHeld ? 1f : 0f;
         }
