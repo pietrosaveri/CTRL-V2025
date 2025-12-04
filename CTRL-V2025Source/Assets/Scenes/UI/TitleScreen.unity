@@ -203,8 +203,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -310,9 +310,9 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
+    x: 0.022608696
     y: 0
-    width: 1
+    width: 0.9553623
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
@@ -633,7 +633,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 62.5, y: -23.3}
+  m_AnchoredPosition: {x: 62.5, y: -12.9}
   m_SizeDelta: {x: 63, y: 15}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &791430202
@@ -1109,8 +1109,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -54.6}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: 62.5, y: -33.4}
+  m_SizeDelta: {x: 63, y: 15}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1337551603
 MonoBehaviour:

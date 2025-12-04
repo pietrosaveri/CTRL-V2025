@@ -388,6 +388,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneAsset: {fileID: 102900000, guid: f45cba1d625331ec4ae19a98e667b285, type: 3}
+  sceneName: LEVEL_1_SCENE
 --- !u!1 &7339553713572994014
 GameObject:
   m_ObjectHideFlags: 0
