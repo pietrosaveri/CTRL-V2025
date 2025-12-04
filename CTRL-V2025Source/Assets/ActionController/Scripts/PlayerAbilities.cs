@@ -1,6 +1,7 @@
 using System;
 using ActionController.Scripts;
 using ActionController.Settings;
+using GameSettings;
 using UnityEngine;
 using UI.Scripts;
 
@@ -27,14 +28,6 @@ namespace ActionController.Scripts
         public bool CanCut => canCut;
         public bool CanUndo => canUndo;
 
-        // Actions
-        [SerializeField] private KeyCode ctrlKey = KeyCode.LeftControl;
-        [SerializeField] private KeyCode cmdKey = KeyCode.LeftCommand;
-        [SerializeField] private KeyCode copyKey = KeyCode.C;
-        [SerializeField] private KeyCode pasteKey = KeyCode.V;
-        [SerializeField] private KeyCode cutKey = KeyCode.X;
-        [SerializeField] private KeyCode undoKey = KeyCode.Z;
-
         // Current facing/look direction
         private Vector2 _lookDirection = Vector2.right;
 
@@ -55,12 +48,13 @@ namespace ActionController.Scripts
         private void Update()
         {
             // Requires a prolonged press.
-            bool ctrlHeld = Input.GetKey(ctrlKey) || Input.GetKey(cmdKey);
+            bool ctrlHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Ctrl)) 
+                            || Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.CtrlAlternative));
 
-            bool copy = Input.GetKeyDown(copyKey);
-            bool paste = Input.GetKeyDown(pasteKey);
-            bool cut = Input.GetKeyDown(cutKey);
-            bool undo = Input.GetKeyDown(undoKey);
+            bool copy = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Copy));
+            bool paste = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Paste));
+            bool cut = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Cut));
+            bool undo = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Undo));
 
             if (ctrlHeld)
             {

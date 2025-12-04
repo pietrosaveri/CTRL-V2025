@@ -1,5 +1,6 @@
 using ActionController.Scripts;
 using Events;
+using GameSettings;
 using UnityEngine;
 
 namespace Enemy
@@ -11,8 +12,6 @@ namespace Enemy
         [SerializeField] private int clickCount = 50;
         
         [SerializeField] private float resetTime = 0.5f;
-        
-        [SerializeField] private KeyCode spamButton = KeyCode.F;
         
         [SerializeField] private bool isResetInstant =  false;
         
@@ -34,7 +33,7 @@ namespace Enemy
         {
             if (!playerAbilities.enabled)
             {
-                if (Input.GetKeyDown(spamButton))
+                if (Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.FixBug)))
                 {
                     // Player has clicked the button, count the click but don't increase the time
                     counter++;
