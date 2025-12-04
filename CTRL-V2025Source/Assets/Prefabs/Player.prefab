@@ -56,6 +56,8 @@ GameObject:
   - component: {fileID: 2686902288365220215}
   - component: {fileID: 964520713713648682}
   - component: {fileID: 7392948970867704245}
+  - component: {fileID: 6263994518230408340}
+  - component: {fileID: -5885048157783050471}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -393,6 +395,50 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   clipboardSystem: {fileID: 5193704532476807892}
+--- !u!114 &6263994518230408340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c48c503707bd47c0aebc7091053aae32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerRb: {fileID: 0}
+  swingForce: 10
+  attachedTo: {fileID: 0}
+  jumpBoostFromRope: 40
+  climbDuration: 0.15
+  timeToEnableJump: 0.2
+--- !u!233 &-5885048157783050471
+HingeJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 0
+  serializedVersion: 4
+  m_EnableCollision: 0
+  m_ConnectedRigidBody: {fileID: 0}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_AutoConfigureConnectedAnchor: 1
+  m_Anchor: {x: 0, y: 0}
+  m_ConnectedAnchor: {x: 0, y: 0}
+  m_UseConnectedAnchor: 1
+  m_UseMotor: 0
+  m_Motor:
+    m_MotorSpeed: 0
+    m_MaximumMotorForce: 10000
+  m_UseLimits: 0
+  m_AngleLimits:
+    m_LowerAngle: 0
+    m_UpperAngle: 359
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0
