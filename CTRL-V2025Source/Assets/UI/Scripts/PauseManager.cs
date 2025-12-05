@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UI.Scripts; // needed for SettingsScenePopupManager
 
 namespace UI.Scripts
 {
@@ -9,10 +10,16 @@ namespace UI.Scripts
 
         public static bool IsPaused = false;
 
+        public static bool blockEscExit = false;
+
         void Update()
         {
             if (Input.GetKeyDown(KeyCode.Escape))
             {
+                // ignore Esc if popup is open OR Esc is blocked
+                if (blockEscExit)
+                    return;
+
                 if (IsPaused)
                     Resume();
                 else
@@ -44,6 +51,16 @@ namespace UI.Scripts
         {
             Time.timeScale = 1f;
             SceneManager.LoadScene(menuSceneName);
+        }
+
+        public void EnableEscExit()
+        {
+            blockEscExit = false;
+        }
+
+        public void DisableEscExit()
+        {
+            blockEscExit = true;
         }
 
         public void QuitGame()
