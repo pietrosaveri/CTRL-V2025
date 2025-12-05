@@ -7,25 +7,15 @@ public class FirewallResizer : MonoBehaviour
 
     private BoxCollider2D box;
 
-    void Awake()
-    {
-        box = GetComponent<BoxCollider2D>();
-    }
-
     void Update()
     {
         Vector3 s = transform.localScale;
-        
-        box.size = new Vector2(1f * s.x, 1f * s.y);
-        box.offset = Vector2.zero;
-        
+
         if (particles != null)
         {
             var shape = particles.shape;
-            shape.scale = new Vector3(box.size.x, box.size.y, 1f);
-        }
-        
-        if (particles != null)
+            shape.scale = new Vector3(1f * s.x, 1f * s.y, 1f);
             particles.transform.localScale = Vector3.one;
+        }
     }
 }
