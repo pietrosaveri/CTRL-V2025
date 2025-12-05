@@ -34,16 +34,18 @@ namespace UI.Scripts
         {
             if (Input.GetKeyDown(KeyCode.Escape))
             {
-                // ignore Esc if popup is open OR Esc is blocked
+                // Esc is blocked ONLY if blockEscExit is true
                 if (_blockEscExit)
                     return;
 
+                // Normal toggle of pause menu
                 if (IsPaused)
                     Resume();
                 else
                     Pause();
             }
         }
+
 
         public void Resume()
         {
