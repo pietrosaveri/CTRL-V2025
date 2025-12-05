@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   SnapInput: 1
   VerticalDeadZoneThreshold: 0.3
   HorizontalDeadZoneThreshold: 0.1
-  MaxSpeed: 14
+  MaxSpeed: 12
   Acceleration: 120
-  GroundDeceleration: 100
+  GroundDeceleration: 200
   AirDeceleration: 100
   GroundingForce: -5
   GrounderDistance: 0.05

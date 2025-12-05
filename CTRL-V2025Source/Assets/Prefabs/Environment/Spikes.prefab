@@ -12,8 +12,7 @@ GameObject:
   - component: {fileID: 6825438545325070095}
   - component: {fileID: 5055108138501362999}
   - component: {fileID: 1546779806652354559}
-  - component: {fileID: 4075199436780771386}
-  - component: {fileID: 2214541484639091122}
+  - component: {fileID: 6495816811276439609}
   m_Layer: 0
   m_Name: Spikes
   m_TagString: Untagged
@@ -183,7 +182,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &4075199436780771386
+--- !u!114 &6495816811276439609
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -192,35 +191,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 906799964024590513}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6a7f9c46abb824f97b884cdcb5376f, type: 3}
+  m_Script: {fileID: 11500000, guid: 50e399cf8de4a144c8d3226dd982ba1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyName: 
-  speed: 2
   onPlayerTouched:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Events.PlayerDeathHandler, Assembly-CSharp
-        m_MethodName: TriggerDeath
-        m_Mode: 1
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &2214541484639091122
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 906799964024590513}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8eafcf5683cac14e88e751013ccb98a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

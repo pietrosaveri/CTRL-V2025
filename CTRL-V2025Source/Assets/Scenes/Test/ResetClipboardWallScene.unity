@@ -975,6 +975,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 1767718473641122019, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767718473641122019, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1976659467}
+    - target: {fileID: 1767718473641122019, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ResetClipboard
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767718473641122019, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerResetClipboardHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767718473641122019, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2285250407784733975, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
       propertyPath: onTouch.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
@@ -1103,7 +1123,28 @@ PrefabInstance:
       propertyPath: m_Name
       value: ResetClipboardWall
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 8279205042885333003, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8279205042885333003, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1185140227}
+    - target: {fileID: 8279205042885333003, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Reset
+      objectReference: {fileID: 0}
+    - target: {fileID: 8279205042885333003, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ActionController.Scripts.ClipboardSystem, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8279205042885333003, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 7521843945004382736, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
