@@ -1150,6 +1150,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_Virus
       objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1185140237}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8746991134420298566, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -24.153084
@@ -1195,6 +1215,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+--- !u!114 &1597080275 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4255207835463836841, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+  m_PrefabInstance: {fileID: 977706447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e23041e4293f0c62c88d60cf0c005b2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1597080276 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 964520713713648682, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+  m_PrefabInstance: {fileID: 977706447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffdc36c1fa8446342bfc7f88a496f8ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1617585744
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1203,6 +1245,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1597080276}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1597080275}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AttachBug
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: BlockAbilities
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.BugAttachedHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Events.PlayerBlockAbilitiesHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7252953935993271985, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_Name
       value: Enemy_Bug

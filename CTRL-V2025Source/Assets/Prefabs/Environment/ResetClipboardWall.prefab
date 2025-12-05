@@ -11,8 +11,7 @@ GameObject:
   - component: {fileID: 7228554520451490418}
   - component: {fileID: 7606773773293859127}
   - component: {fileID: 2351773960680539680}
-  - component: {fileID: 1162468995988635065}
-  - component: {fileID: 8866022768535260505}
+  - component: {fileID: 8279205042885333003}
   m_Layer: 11
   m_Name: ResetClipboardWall
   m_TagString: Untagged
@@ -136,7 +135,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &1162468995988635065
+--- !u!114 &8279205042885333003
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -145,7 +144,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7738793560647911074}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3bfa9a560b5444d01a8e411caa33d1e3, type: 3}
+  m_Script: {fileID: 11500000, guid: 50e399cf8de4a144c8d3226dd982ba1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   onPlayerTouched:
@@ -163,15 +162,3 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &8866022768535260505
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7738793560647911074}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb2df57651562819093cd4cb32aabb8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
