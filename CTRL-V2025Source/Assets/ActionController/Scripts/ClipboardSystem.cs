@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -270,14 +271,13 @@ namespace ActionController.Scripts
                 print("Not enough RAM available to Undo!");
                 return;
             }
-            
             if (!_undoSequence.Any()) return;
 
             UndoData undoData = _undoSequence.Pop();
-            while (!undoData.obj)
+            while (undoData.obj == null)
             {
-                _undoSequence.Pop();
                 if (!_undoSequence.Any()) return;
+                undoData = _undoSequence.Pop();
             }
 
             // Last action = Paste
