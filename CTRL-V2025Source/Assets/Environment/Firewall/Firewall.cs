@@ -1,8 +1,7 @@
-using UnityEngine;
 using Events;
-using ActionController.Scripts;
+using UnityEngine;
 
-namespace Firewall
+namespace Environment.Firewall
 {
     public class Firewall : MonoBehaviour
     {
@@ -14,16 +13,6 @@ namespace Firewall
         {
             // Move the firewall
             transform.Translate(moveDirection * speed * Time.deltaTime);
-        }
-
-        private void OnCollisionEnter2D(Collision2D collision)
-        {
-            // Check for player collision
-            if (collision.gameObject.CompareTag("Player"))
-            {
-                // Trigger player death using the same approach as Projectile.cs
-                collision.gameObject.GetComponent<PlayerDeathHandler>()?.TriggerDeath();
-            }
         }
     }
 }
