@@ -15,6 +15,7 @@ namespace UI.Scripts
         [SerializeField] private ClipboardSystem clipboardSystem;
         [SerializeField] private RamSystem ramSystem;
         [SerializeField] private PlayerAbilities playerAbilities;
+        [SerializeField] private PauseManager pauseManager;
 
         [SerializeField] private Color highlightColor = new Color(1f, 0.92f, 0.23f, 0.6f);
 
@@ -31,6 +32,8 @@ namespace UI.Scripts
 
         private void Update()
         {
+            if (PauseManager.IsPaused) return;
+            
             bool ctrlHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Ctrl)) 
                             || Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.CtrlAlternative));
             bool canUndo = ramSystem.CanPerform(RamSystem.Ability.Undo);

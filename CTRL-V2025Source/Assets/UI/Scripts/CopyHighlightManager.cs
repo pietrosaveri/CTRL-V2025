@@ -16,6 +16,7 @@ namespace UI.Scripts
         
         [SerializeField] private RamSystem ramSystem;
         [SerializeField] private PlayerAbilities playerAbilities;
+        [SerializeField] private PauseManager pauseManager;
 
         // A Bool specifying if the overlay is currently visible or not
         private bool _overlayVisible;
@@ -40,6 +41,8 @@ namespace UI.Scripts
         
         private void Update()
         {
+            if (PauseManager.IsPaused) return;
+            
             bool ctrlHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Ctrl)) 
                             || Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.CtrlAlternative));
 
