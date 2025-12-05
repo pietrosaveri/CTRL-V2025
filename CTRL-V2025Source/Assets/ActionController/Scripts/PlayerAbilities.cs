@@ -35,7 +35,7 @@ namespace ActionController.Scripts
         private Vector2 _lookDirection = Vector2.right;
 
         // Targets
-        private GameObject _copyTarget;
+        public GameObject CopyTarget { get; private set; }
 
         private void Awake()
         {
@@ -61,11 +61,16 @@ namespace ActionController.Scripts
             bool paste = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Paste));
             bool cut = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Cut));
             bool undo = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Undo));
+            
+            // Look direction
+            Vector2 inputDir = playerController.FrameInput; 
+            if (inputDir != Vector2.zero)
+                _lookDirection = inputDir.normalized;
 
             if (ctrlHeld)
             {
                 // Update copy target
-                _copyTarget = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
+                CopyTarget = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
                 // Update paste preview position
                 clipboardSystem.UpdatePastePosition(transform.position, _lookDirection, detectSettings);
 
@@ -76,23 +81,18 @@ namespace ActionController.Scripts
                 if (canUndo && undo) TryUndo();
             }
 
-            // Look direction
-            Vector2 inputDir = playerController.FrameInput; // <-- your processed input
-            if (inputDir != Vector2.zero)
-                _lookDirection = inputDir.normalized;
-
         }
 
         // Handles Copy Ability (CTRL-C)
         private void TryCopy()
         {
-            if (_copyTarget == null)
+            if (CopyTarget == null)
             {
                 Debug.Log("No copyable object in view");
                 return;
             }
 
-            var caps = GetCapabilities(_copyTarget);
+            var caps = GetCapabilities(CopyTarget);
             if (caps != null)
             {
                 if (!caps.canCopy)
@@ -107,7 +107,7 @@ namespace ActionController.Scripts
                 return;
             }
 
-            clipboardSystem.Copy(_copyTarget);
+            clipboardSystem.Copy(CopyTarget);
         }
 
         // Handles Paste Ability (CTRL-V)
@@ -126,20 +126,20 @@ namespace ActionController.Scripts
         // Handles Cut Ability (CTRL-X)
         private void TryCut()
         {
-            if (_copyTarget == null)
+            if (CopyTarget == null)
             {
                 Debug.Log("No cuttable object in view");
                 return;
             }
 
-            var caps = GetCapabilities(_copyTarget);
+            var caps = GetCapabilities(CopyTarget);
             if (caps != null && !caps.canCut)
             {
                 Debug.Log("Target cannot be cut");
                 return;
             }
 
-            clipboardSystem.Cut(_copyTarget);
+            clipboardSystem.Cut(CopyTarget);
         }
 
         // Handles Undo Ability (CTRL-Z)
