@@ -45,6 +45,8 @@ namespace UI.Scripts
                     canvas.sortingOrder = 100;
                 }
             }
+            
+            FindFirstObjectByType<PauseManager>()?.DisableEscExit();
 
             // Load the popup scene additively
             SceneManager.LoadSceneAsync(popupSceneName, LoadSceneMode.Additive).completed += (op) =>
@@ -56,17 +58,14 @@ namespace UI.Scripts
                     return;
                 }
 
-                // Optional: parent root objects to this manager for cleanup
                 foreach (GameObject obj in popupScene.GetRootGameObjects())
                 {
-                    obj.transform.SetParent(transform, worldPositionStays: false);
-
-                    // If it has a Canvas, ensure it renders above everything
                     Canvas canvas = obj.GetComponent<Canvas>();
                     if (canvas != null)
                     {
+                        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
                         canvas.overrideSorting = true;
-                        canvas.sortingOrder = 101; // above blocker
+                        canvas.sortingOrder = 101;
                     }
                 }
 
@@ -89,6 +88,8 @@ namespace UI.Scripts
             {
                 isPopupLoaded = false;
             };
+            
+            FindFirstObjectByType<PauseManager>()?.EnableEscExit();
         }
     }
 }
