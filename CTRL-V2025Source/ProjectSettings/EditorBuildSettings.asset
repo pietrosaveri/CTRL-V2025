@@ -35,6 +35,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SpeedRun.unity
     guid: d76ee765120f6d544b49c636a88ec634
+  - enabled: 1
+    path: Assets/Scenes/Level1.unity
+    guid: c07d49f5277c44f69a6fdef3fd8b195f
+  - enabled: 1
+    path: Assets/Scenes/SandBox.unity
+    guid: 6afee62b577b149719c67c0042dd0cc4
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
