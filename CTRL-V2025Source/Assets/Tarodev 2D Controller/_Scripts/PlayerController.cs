@@ -1,6 +1,7 @@
 using System;
 using ActionController.Scripts;
 using GameSettings;
+using UI.Scripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -26,6 +27,8 @@ namespace TarodevController
         // *** CUSTOM STUFF ****************************************************************************************************
         [SerializeField] private RamSystem ramSystem;
         private LayerMask _raycastMask; // Avoid collisions with these layers
+        
+        [SerializeField] private PauseManager pauseManager;
         // *********************************************************************************************************************
         
         #region Interface
@@ -42,6 +45,9 @@ namespace TarodevController
         {
             if (!ramSystem)
                 ramSystem  = FindFirstObjectByType<RamSystem>();
+
+            if (!pauseManager)
+                pauseManager = FindFirstObjectByType<PauseManager>();
         }
 
         private void Awake()
@@ -62,6 +68,7 @@ namespace TarodevController
 
         private void Update()
         {
+            if (PauseManager.IsPaused) return; 
             _time += Time.deltaTime;
             GatherInput();
         }
