@@ -46,11 +46,12 @@ namespace UI.Scripts
                 }
             }
             
-            FindFirstObjectByType<PauseManager>()?.DisableEscExit();
-
             // Load the popup scene additively
             SceneManager.LoadSceneAsync(popupSceneName, LoadSceneMode.Additive).completed += (op) =>
             {
+                FindFirstObjectByType<PauseManager>()?.DisableEscExit();
+                
+                
                 Scene popupScene = SceneManager.GetSceneByName(popupSceneName);
                 if (!popupScene.IsValid())
                 {
