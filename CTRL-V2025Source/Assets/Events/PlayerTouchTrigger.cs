@@ -1,19 +1,21 @@
 using UnityEngine;
-using UnityEngine.Events;
 
 namespace Events
 {
-    [DisallowMultipleComponent]
+    /// <summary>
+    /// Detects when the Player enters the trigger and raises the event channel.
+    /// Attach this to enemies or hazards.
+    /// </summary>
     public class PlayerTouchTrigger : MonoBehaviour
     {
-        [Header("Events")]
-        [SerializeField] private UnityEvent onPlayerTouched;
+        [Header("Event Channel")]
+        [SerializeField] private VoidEventChannelSO playerTouchedEvent;
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Player"))
             {
-                onPlayerTouched?.Invoke();
+                playerTouchedEvent?.RaiseEvent();
             }
         }
     }

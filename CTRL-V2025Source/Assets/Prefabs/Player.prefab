@@ -58,6 +58,9 @@ GameObject:
   - component: {fileID: 7392948970867704245}
   - component: {fileID: 6263994518230408340}
   - component: {fileID: -5885048157783050471}
+  - component: {fileID: 4327560855619172802}
+  - component: {fileID: 2613919234166929343}
+  - component: {fileID: 2680657478998868650}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -198,7 +201,6 @@ MonoBehaviour:
   overlayFade: {fileID: 0}
   ramSystem: {fileID: 7581463029409313518}
   playerAbilities: {fileID: 4585781665682239449}
-  clipboardSystem: {fileID: 5193704532476807892}
 --- !u!114 &5193704532476807892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289,21 +291,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ee0e84744031b418c107f436e5834c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  onPlayerDeath:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2520563799983465957}
-        m_TargetAssemblyTypeName: Events.PlayerDeathHandler, Assembly-CSharp
-        m_MethodName: RestartLevel
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &4255207835463836841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,21 +303,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e23041e4293f0c62c88d60cf0c005b2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  onPlayerBlockAbilities:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4255207835463836841}
-        m_TargetAssemblyTypeName: Events.PlayerBlockAbilitiesHandler, Assembly-CSharp
-        m_MethodName: BlockAbilities
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   playerAbilities: {fileID: 4585781665682239449}
 --- !u!114 &2686902288365220215
 MonoBehaviour:
@@ -349,6 +321,7 @@ MonoBehaviour:
   resetTime: 0.5
   isResetInstant: 0
   bugHandler: {fileID: 964520713713648682}
+  removeBugEvent: {fileID: 11400000, guid: 9a4c42614156cd0429d844fc73892f42, type: 2}
 --- !u!114 &964520713713648682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -374,21 +347,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3d710111903720e69902243b28ceb89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  onTouch:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7392948970867704245}
-        m_TargetAssemblyTypeName: Events.PlayerResetClipboardHandler, Assembly-CSharp
-        m_MethodName: ResetClipboard
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   clipboardSystem: {fileID: 5193704532476807892}
 --- !u!114 &6263994518230408340
 MonoBehaviour:
@@ -434,6 +392,102 @@ HingeJoint2D:
   m_AngleLimits:
     m_LowerAngle: 0
     m_UpperAngle: 359
+--- !u!114 &4327560855619172802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c34100dafa89bb14186388f5701e770e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventChannel: {fileID: 11400000, guid: eeaf7bfb9aeaa394ebf7faa1f38f1b9b, type: 2}
+  response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2520563799983465957}
+        m_TargetAssemblyTypeName: Events.PlayerDeathHandler, Assembly-CSharp
+        m_MethodName: TriggerDeath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2613919234166929343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c34100dafa89bb14186388f5701e770e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventChannel: {fileID: 11400000, guid: 71e281867257c8944846464675724446, type: 2}
+  response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 964520713713648682}
+        m_TargetAssemblyTypeName: Events.BugAttachedHandler, Assembly-CSharp
+        m_MethodName: AttachBug
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4255207835463836841}
+        m_TargetAssemblyTypeName: Events.PlayerBlockAbilitiesHandler, Assembly-CSharp
+        m_MethodName: BlockAbilities
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2680657478998868650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c34100dafa89bb14186388f5701e770e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventChannel: {fileID: 11400000, guid: a23a12ff7f9adb145925614526210886, type: 2}
+  response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7392948970867704245}
+        m_TargetAssemblyTypeName: Events.PlayerResetClipboardHandler, Assembly-CSharp
+        m_MethodName: ResetClipboard
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0

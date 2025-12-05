@@ -11,6 +11,9 @@ namespace Enemy
         [SerializeField] private float lifetime = 5f;
         [SerializeField] private LayerMask destroyLayer;
 
+        [Header("Events")]
+        [SerializeField] private VoidEventChannelSO playerDeathEvent;
+
         public void Initialize(Vector2 direction, float speed)
         {
             _direction = direction;
@@ -25,27 +28,30 @@ namespace Enemy
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
+            // Hit player
             if (collision.gameObject.CompareTag("Player"))
             {
-                // Trigger player dies
-                collision.gameObject.GetComponent<PlayerDeathHandler>()?.TriggerDeath();
+                // 🔥 Usa l'evento, non il PlayerDeathHandler
+                playerDeathEvent?.RaiseEvent();
                 Destroy(gameObject);
+                return;
             }
 
             // Destroy objects in destroyLayer
             if ((destroyLayer & (1 << collision.gameObject.layer)) != 0)
             {
-                Destroy(collision.gameObject); 
+                Destroy(collision.gameObject);
                 Destroy(gameObject);
+                return;
             }
-            
+
             // Pass through turret
             if (collision.gameObject.CompareTag("Turret"))
             {
                 return;
             }
 
-            // Other layers -> destroy objects
+            // Everything else destroys projectile
             Destroy(gameObject);
         }
     }
