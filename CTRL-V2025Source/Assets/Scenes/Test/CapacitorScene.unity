@@ -1554,16 +1554,63 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 101286514865713176, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 101286514865713176, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: NoiseModule.enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 101286514865713176, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: ClampVelocityModule.dampen
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 101286514865713176, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: ClampVelocityModule.drag.scalar
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 101286514865713176, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.atime0
+      value: 41094
+      objectReference: {fileID: 0}
+    - target: {fileID: 101286514865713176, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.ctime0
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 101286514865713176, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[0].time
+      value: 0.3844719
+      objectReference: {fileID: 0}
+    - target: {fileID: 101286514865713176, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1846386428669835502, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_Name
       value: Capacitor
       objectReference: {fileID: 0}
-    - target: {fileID: 7868161790195567018, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
-      propertyPath: canCopy
-      value: 1
+    - target: {fileID: 2796412825594472816, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: sparksEffect
+      value: 
+      objectReference: {fileID: 885791657723378137, guid: 2da199b900787a8468b9dcc5b59c8abb, type: 3}
+    - target: {fileID: 5269491046557603586, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+    - target: {fileID: 5269491046557603586, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 9016575897733992673, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+    - target: {fileID: 5269491046557603586, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: m_MaskInteraction
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269491046557603586, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1700,6 +1747,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2430719780189408217, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 7228554520451490418, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
       propertyPath: m_LocalScale.y
       value: 30.261389
