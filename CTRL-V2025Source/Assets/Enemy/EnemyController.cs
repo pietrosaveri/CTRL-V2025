@@ -7,17 +7,12 @@ namespace Enemy
     public class EnemyController : MonoBehaviour
     {
         [Header("Enemy Settings")]
-        [SerializeField] private string enemyName;
         [SerializeField] private float speed = 2f;
         [SerializeField] private float aggroRange = 5f;
-
-        [Header("Events")]
-        [SerializeField] private UnityEvent onPlayerTouched;
 
         private Transform player;
 
         public float Speed => speed;
-        public string EnemyName => enemyName;
         
         [SerializeField] private MovementBehavior movement;
 
@@ -36,11 +31,6 @@ namespace Enemy
             {
                 movement.Patrol();
             }
-        }
-
-        public void NotifyPlayerTouched()
-        {
-            onPlayerTouched?.Invoke();
         }
 
         private void OnDrawGizmosSelected()

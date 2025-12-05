@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 7895826943942206347}
   - component: {fileID: 9053160680575978481}
   - component: {fileID: 3262577591967662416}
-  - component: {fileID: 3090205416886180339}
+  - component: {fileID: 722049857368704450}
   m_Layer: 0
   m_Name: Bug
   m_TagString: Destroyable
@@ -192,24 +192,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a6a7f9c46abb824f97b884cdcb5376f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyName: Bug
   speed: 2
   aggroRange: 5
-  onPlayerTouched:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Events.PlayerDeathHandler, Assembly-CSharp
-        m_MethodName: TriggerDeath
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   movement: {fileID: 3262577591967662416}
 --- !u!50 &9205751937866425509
 Rigidbody2D:
@@ -347,7 +331,7 @@ MonoBehaviour:
   jumpForce: 5
   horizontalForce: 2
   jumpCooldown: 1.5
---- !u!114 &3090205416886180339
+--- !u!114 &722049857368704450
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -356,9 +340,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 1948886322628570086}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8eafcf5683cac14e88e751013ccb98a, type: 3}
+  m_Script: {fileID: 11500000, guid: 50e399cf8de4a144c8d3226dd982ba1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  onPlayerTouched:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3944408570560816096
 GameObject:
   m_ObjectHideFlags: 0

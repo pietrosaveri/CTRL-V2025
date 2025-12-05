@@ -223,7 +223,7 @@ GameObject:
   - component: {fileID: 8936801221550102626}
   - component: {fileID: 3093625735314107699}
   - component: {fileID: 9086930094721139503}
-  - component: {fileID: 1601778647551852592}
+  - component: {fileID: 8519098149046492038}
   m_Layer: 0
   m_Name: Virus
   m_TagString: Destroyable
@@ -432,24 +432,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a6a7f9c46abb824f97b884cdcb5376f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyName: Virus
   speed: 2
   aggroRange: 5
-  onPlayerTouched:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Events.PlayerDeathHandler, Assembly-CSharp
-        m_MethodName: TriggerDeath
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   movement: {fileID: 9086930094721139503}
 --- !u!114 &9086930094721139503
 MonoBehaviour:
@@ -466,7 +450,7 @@ MonoBehaviour:
   pointA: {fileID: 7316562148916222403}
   pointB: {fileID: 6946312586422430047}
   speed: 2
---- !u!114 &1601778647551852592
+--- !u!114 &8519098149046492038
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -475,6 +459,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 6837000553644700673}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8eafcf5683cac14e88e751013ccb98a, type: 3}
+  m_Script: {fileID: 11500000, guid: 50e399cf8de4a144c8d3226dd982ba1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  onPlayerTouched:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
