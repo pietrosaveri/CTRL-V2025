@@ -74297,11 +74297,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 16.875
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Lens.OrthographicSize
-      value: 11.7
+      value: 11.23
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Target.TrackingTarget
@@ -74342,10 +74342,18 @@ PrefabInstance:
     - target: {fileID: 7209737315427408346, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: BoundingShape2D
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1057269926}
     - target: {fileID: 7209737315427408346, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: OversizeWindow.Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7209737315427408346, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: OversizeWindow.Padding
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7209737315427408346, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: OversizeWindow.MaxWindowSize
+      value: 1.55
       objectReference: {fileID: 0}
     - target: {fileID: 8552762640913156574, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
@@ -74390,6 +74398,10 @@ PrefabInstance:
     - target: {fileID: 8624616023005042801, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_Name
       value: Main Cinecamera
+      objectReference: {fileID: 0}
+    - target: {fileID: 8913430094629793857, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
