@@ -1105,6 +1105,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+      propertyPath: explosionDelay
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+      propertyPath: explosionPrefab
+      value: 
+      objectReference: {fileID: 6851198333491374096, guid: 2da199b900787a8468b9dcc5b59c8abb, type: 3}
+    - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
       propertyPath: explosionRadius
       value: 7.48
       objectReference: {fileID: 0}
@@ -1197,6 +1205,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+      propertyPath: explosionDelay
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+      propertyPath: explosionPrefab
+      value: 
+      objectReference: {fileID: 6851198333491374096, guid: 2da199b900787a8468b9dcc5b59c8abb, type: 3}
     - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
       propertyPath: explosionRadius
       value: 7.48
@@ -24359,11 +24375,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.06
+      value: -7.7780337
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.07
+      value: -1.0699991
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.z
@@ -24395,7 +24411,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 6.25
+      value: 4.0625
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Lens.OrthographicSize
@@ -25666,6 +25682,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+      propertyPath: explosionDelay
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+      propertyPath: explosionPrefab
+      value: 
+      objectReference: {fileID: 6851198333491374096, guid: 2da199b900787a8468b9dcc5b59c8abb, type: 3}
     - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
       propertyPath: explosionRadius
       value: 7.48
