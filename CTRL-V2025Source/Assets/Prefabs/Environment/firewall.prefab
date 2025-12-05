@@ -136,6 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50e399cf8de4a144c8d3226dd982ba1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerTouchedEvent: {fileID: 11400000, guid: eeaf7bfb9aeaa394ebf7faa1f38f1b9b, type: 2}
   onPlayerTouched:
     m_PersistentCalls:
       m_Calls:

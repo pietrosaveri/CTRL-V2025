@@ -5,87 +5,103 @@ using UnityEngine;
 
 namespace Enemy
 {
+    /// <summary>
+    /// Gestisce la rimozione del bug del player tramite spam input o EventChannel.
+    /// </summary>
     public class PlayerRemoveBug : MonoBehaviour
     {
+        [Header("Player")]
         [SerializeField] private PlayerAbilities playerAbilities;
-        
+
+        [Header("Bug Settings")]
         [SerializeField] private int clickCount = 50;
-        
         [SerializeField] private float resetTime = 0.5f;
-        
-        [SerializeField] private bool isResetInstant =  false;
-        
-        [SerializeField] private BugAttachedHandler bugHandler; // To remove the attached bug
+        [SerializeField] private bool isResetInstant = false;
+        [SerializeField] private BugAttachedHandler bugHandler;
+
+        [Header("Event Channel (Optional)")]
+        [SerializeField] private VoidEventChannelSO removeBugEvent;
 
         private int counter = 0;
         private float timeCounter = 0f;
 
-        /// <summary>
-        /// Returns a float value between 0 and 1 indicating the progress of the spam (current counter / total clicks) 
-        /// </summary>
-        public float GetProgress()
+        private void OnEnable()
         {
-            return (float)counter / (float)clickCount;
+            if (removeBugEvent != null)
+                removeBugEvent.OnEventRaised += ForceRemove;
         }
 
-        // Update is called once per frame
-        void Update()
+        private void OnDisable()
+        {
+            if (removeBugEvent != null)
+                removeBugEvent.OnEventRaised -= ForceRemove;
+        }
+
+        public float GetProgress()
+        {
+            return (float)counter / clickCount;
+        }
+
+        private void Update()
         {
             if (!playerAbilities.enabled)
             {
-                if (Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.FixBug)))
+                HandleInput();
+                HandleResetTimer();
+            }
+        }
+
+        private void HandleInput()
+        {
+            if (Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.FixBug)))
+            {
+                counter++;
+                timeCounter = 0f;
+                Debug.Log("Click");
+
+                if (counter >= clickCount)
                 {
-                    // Player has clicked the button, count the click but don't increase the time
-                    counter++;
-                    
-                    print("Click");
-                    
-                    // Reset the pause time counter
-                    timeCounter = 0;
-                    
-                    // Check if player has spammed enough
-                    if (counter >= clickCount)
-                    {
-                        print("Bug fixed");
-                        Reset();
-                        // Re-enable Abilities
-                        playerAbilities.enabled = true;
-                        // Detach bug
-                        if (bugHandler != null)
-                            bugHandler.DetachBug();
-                    }
-                }
-                else
-                {
-                    // Player has NOT clicked the button, add the deltaTime into the timeCounter to check
-                    // if the player has stopped spamming
-                    timeCounter += Time.deltaTime;
-                    
-                    // If the wait between clicks is too much, reset the counter -> Player loses its spam progress
-                    if (timeCounter >= resetTime)
-                    {
-                        if (isResetInstant)
-                        {
-                            Reset();
-                            print("Counter reset");
-                        }
-                        else
-                        {
-                            if (counter > 0)
-                            {
-                                counter--;
-                                print("Counter decreased");
-                            }
-                        }
-                    }
+                    Debug.Log("Bug fixed");
+                    ResetCounter();
+                    playerAbilities.enabled = true;
+                    bugHandler?.DetachBug();
                 }
             }
         }
 
-        private void Reset()
+        private void HandleResetTimer()
+        {
+            timeCounter += Time.deltaTime;
+
+            if (timeCounter >= resetTime)
+            {
+                if (isResetInstant)
+                {
+                    ResetCounter();
+                    Debug.Log("Counter reset");
+                }
+                else if (counter > 0)
+                {
+                    counter--;
+                    Debug.Log("Counter decreased");
+                }
+
+                timeCounter = 0f;
+            }
+        }
+
+        private void ResetCounter()
         {
             counter = 0;
             timeCounter = 0f;
+        }
+        
+        public void ForceRemove()
+        {
+            ResetCounter();
+            playerAbilities.enabled = true;
+            bugHandler?.DetachBug();
+            Debug.Log("Bug forcibly reset via EventChannel.");
         }
     }
 }

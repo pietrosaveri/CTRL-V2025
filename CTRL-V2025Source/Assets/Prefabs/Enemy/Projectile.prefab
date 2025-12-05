@@ -106,6 +106,7 @@ MonoBehaviour:
   destroyLayer:
     serializedVersion: 2
     m_Bits: 64
+  playerDeathEvent: {fileID: 11400000, guid: eeaf7bfb9aeaa394ebf7faa1f38f1b9b, type: 2}
 --- !u!50 &-1527772992020904918
 Rigidbody2D:
   serializedVersion: 5

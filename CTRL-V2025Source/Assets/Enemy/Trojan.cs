@@ -17,10 +17,13 @@ namespace Enemy
         [SerializeField] private Sprite trueFormSprite;
         [SerializeField] private Color trueFormColor = Color.red;
         [SerializeField] private GameObject explosionPrefab;
-        
+
         [Header("Audio")]
         [SerializeField] private AudioClip revealSound;
         [SerializeField] private AudioClip explosionSound;
+
+        [Header("Events")]
+        [SerializeField] private VoidEventChannelSO playerDeathEvent;
 
         private bool _isActivated = false;
         private SpriteRenderer _spriteRenderer;
@@ -33,7 +36,6 @@ namespace Enemy
         private void Start()
         {
             // Check if this is a pasted copy
-            // ClipboardSystem appends "_Copy" to pasted objects
             if (name.EndsWith("_Copy"))
             {
                 ActivateTrojan();
@@ -64,7 +66,7 @@ namespace Enemy
             {
                 AudioSource.PlayClipAtPoint(revealSound, transform.position);
             }
-            
+
             Debug.Log("Trojan revealed!");
         }
 
@@ -95,11 +97,8 @@ namespace Enemy
             {
                 if (hit.CompareTag("Player"))
                 {
-                    var deathHandler = hit.GetComponent<PlayerDeathHandler>();
-                    if (deathHandler != null)
-                    {
-                        deathHandler.TriggerDeath();
-                    }
+                    // 🔥 Invia l'evento invece di chiamare direttamente il PlayerDeathHandler
+                    playerDeathEvent?.RaiseEvent();
                 }
             }
 
