@@ -331,7 +331,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 0.7058824}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -532,7 +532,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 0.80784315}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -586,6 +586,7 @@ GameObject:
   - component: {fileID: 3294907806369012475}
   - component: {fileID: 4332323100644574070}
   - component: {fileID: 7606728578177336861}
+  - component: {fileID: 8508410641458687535}
   m_Layer: 0
   m_Name: SettingsBtn
   m_TagString: Untagged
@@ -694,7 +695,33 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4332323100644574070}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8508410641458687535}
+        m_TargetAssemblyTypeName: UI.Scripts.SettingsScenePopupManager, Assembly-CSharp
+        m_MethodName: TogglePopup
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &8508410641458687535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5806243754172000628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e48bed9b0f041036952cc13c14aeb0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  popupSceneName: SettingsScenePopup
+  inputBlockerPrefab: {fileID: 0}
 --- !u!1 &6060569756445925313
 GameObject:
   m_ObjectHideFlags: 0
@@ -706,6 +733,7 @@ GameObject:
   - component: {fileID: 4637768580580990321}
   - component: {fileID: 3795199451175158216}
   - component: {fileID: 5037871323431562953}
+  - component: {fileID: 6833238566692627487}
   m_Layer: 0
   m_Name: PauseMenu
   m_TagString: Untagged
@@ -765,6 +793,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6060569756445925313}
   m_CullTransparentMesh: 0
+--- !u!114 &6833238566692627487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6060569756445925313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &6979040581820579280
 GameObject:
   m_ObjectHideFlags: 0
