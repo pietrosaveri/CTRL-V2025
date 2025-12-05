@@ -29,8 +29,8 @@ namespace UI.Scripts
 
         void Pause()
         {
-            pauseMenuUI.SetActive(true);
             Time.timeScale = 0f;
+            pauseMenuUI.SetActive(true);
             IsPaused = true;
         }
 
