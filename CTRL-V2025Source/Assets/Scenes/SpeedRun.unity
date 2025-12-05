@@ -406,6 +406,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -487,6 +507,26 @@ PrefabInstance:
     - target: {fileID: 4075199436780771386, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
@@ -652,6 +692,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -733,6 +793,26 @@ PrefabInstance:
     - target: {fileID: 4075199436780771386, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
@@ -24567,6 +24647,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -24648,6 +24748,26 @@ PrefabInstance:
     - target: {fileID: 4075199436780771386, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
@@ -47783,6 +47903,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1353931478}
     m_Modifications:
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350394}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1588350392}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AttachBug
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: BlockAbilities
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.BugAttachedHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Events.PlayerBlockAbilitiesHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.89
@@ -48452,6 +48612,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -48674,6 +48854,26 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.37
       objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8746991134420298566, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 14.972954
@@ -48736,6 +48936,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1040253183}
     m_Modifications:
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350394}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1588350392}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AttachBug
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: BlockAbilities
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.BugAttachedHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Events.PlayerBlockAbilitiesHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.89
@@ -49005,6 +49245,26 @@ PrefabInstance:
     - target: {fileID: 4075199436780771386, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
@@ -49339,6 +49599,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -49569,6 +49849,26 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.37
       objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519098149046492038, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8746991134420298566, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11.0429535
@@ -49682,6 +49982,26 @@ PrefabInstance:
     - target: {fileID: 4075199436780771386, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
@@ -50092,6 +50412,26 @@ PrefabInstance:
     - target: {fileID: 4075199436780771386, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
@@ -73541,7 +73881,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 13.890625
+      value: 16.875
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Lens.OrthographicSize
@@ -74583,6 +74923,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: ResetClipboardWall
       objectReference: {fileID: 0}
+    - target: {fileID: 8279205042885333003, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8279205042885333003, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350395}
+    - target: {fileID: 8279205042885333003, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ResetClipboard
+      objectReference: {fileID: 0}
+    - target: {fileID: 8279205042885333003, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerResetClipboardHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8279205042885333003, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -75340,6 +75700,26 @@ PrefabInstance:
     - target: {fileID: 4075199436780771386, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
@@ -113018,6 +113398,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -113048,6 +113448,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1353931478}
     m_Modifications:
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350394}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1588350392}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AttachBug
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: BlockAbilities
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.BugAttachedHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Events.PlayerBlockAbilitiesHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.89
@@ -113815,6 +114255,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -113896,6 +114356,26 @@ PrefabInstance:
     - target: {fileID: 4075199436780771386, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
@@ -114087,6 +114567,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -114199,6 +114699,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1353931478}
     m_Modifications:
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350394}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1588350392}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AttachBug
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: BlockAbilities
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.BugAttachedHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Events.PlayerBlockAbilitiesHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.89
@@ -114459,6 +114999,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -114541,6 +115101,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -114622,6 +115202,26 @@ PrefabInstance:
     - target: {fileID: 4075199436780771386, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
@@ -114867,6 +115467,39 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66ee0e84744031b418c107f436e5834c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1588350392 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4255207835463836841, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+  m_PrefabInstance: {fileID: 1732209081}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588350388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e23041e4293f0c62c88d60cf0c005b2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1588350394 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 964520713713648682, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+  m_PrefabInstance: {fileID: 1732209081}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588350388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffdc36c1fa8446342bfc7f88a496f8ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1588350395 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7392948970867704245, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+  m_PrefabInstance: {fileID: 1732209081}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588350388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3d710111903720e69902243b28ceb89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!20 &1622963776 stripped
@@ -115204,6 +115837,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -115447,6 +116100,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -115673,6 +116346,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2187833078363551744, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2187833078363551744, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 2187833078363551744, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 2187833078363551744, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2187833078363551744, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2351773960680539680, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7228554520451490418, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
       propertyPath: m_LocalScale.y
       value: 69.37611
@@ -139050,6 +139747,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -139214,6 +139931,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -139296,6 +140033,26 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -139377,6 +140134,26 @@ PrefabInstance:
     - target: {fileID: 4075199436780771386, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
@@ -139506,6 +140283,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1353931478}
     m_Modifications:
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350394}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1588350392}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AttachBug
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: BlockAbilities
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.BugAttachedHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Events.PlayerBlockAbilitiesHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 722049857368704450, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.89
@@ -140265,6 +141082,26 @@ PrefabInstance:
     - target: {fileID: 4075199436780771386, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588350391}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDeath
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events.PlayerDeathHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495816811276439609, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6825438545325070095, guid: 53397654da2c24068923174b9303181a, type: 3}
       propertyPath: m_Color.b
