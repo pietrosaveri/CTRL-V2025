@@ -29,7 +29,7 @@ namespace ActionController.Scripts
                 gameObject.SetActive(false);
             }
 
-            platformFallingEvent.Invoke();
+            platformFallingEvent?.Invoke();
         }
     }
 }
