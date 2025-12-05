@@ -10,14 +10,32 @@ namespace UI.Scripts
 
         public static bool IsPaused = false;
 
-        public static bool blockEscExit = false;
+        private static bool _blockEscExit = false;
+
+        void OnEnable()
+        {
+            // Reset static state whenever a new scene loads
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+
+        void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            IsPaused = false;
+            _blockEscExit = false;
+        }
+
 
         void Update()
         {
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 // ignore Esc if popup is open OR Esc is blocked
-                if (blockEscExit)
+                if (_blockEscExit)
                     return;
 
                 if (IsPaused)
@@ -55,12 +73,12 @@ namespace UI.Scripts
 
         public void EnableEscExit()
         {
-            blockEscExit = false;
+            _blockEscExit = false;
         }
 
         public void DisableEscExit()
         {
-            blockEscExit = true;
+            _blockEscExit = true;
         }
 
         public void QuitGame()
