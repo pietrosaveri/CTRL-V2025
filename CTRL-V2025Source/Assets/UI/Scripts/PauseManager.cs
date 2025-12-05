@@ -54,7 +54,7 @@ namespace UI.Scripts
             IsPaused = false;
         }
 
-        void Pause()
+        public void Pause()
         {
             Time.timeScale = 0f;
             pauseMenuUI.SetActive(true);
