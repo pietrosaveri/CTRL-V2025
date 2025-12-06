@@ -7,10 +7,13 @@ public class GoogleFormSubmitEventTrigger : MonoBehaviour
 {
     [SerializeField] GoogleFormDataEventChannelSO formDataEventChannelSO;
     
-    [SerializeField] private TextMeshProUGUI feedbackText;
+    [SerializeField] private TextMeshProUGUI question1;
+    [SerializeField] private TextMeshProUGUI question2;
+    [SerializeField] private TextMeshProUGUI question3;
+    
     [SerializeField] private string videogameName = "Space Invaders";
     
-    private void Awake()
+    private void Awake() 
     {
         if (formDataEventChannelSO == null)
         {
@@ -20,7 +23,15 @@ public class GoogleFormSubmitEventTrigger : MonoBehaviour
 
     public void OnSubmitButtonClicked()
     {
-        GoogleFormData formData = new GoogleFormData(videogameName, feedbackText.text);
+        var data = new Dictionary<string, string>
+        {
+            { "Question1", question1.text },
+            { "Question2", question2.text },
+            { "Question3", question3.text },
+        };
+
+        GoogleFormData formData = new GoogleFormData(data);
         formDataEventChannelSO.RaiseEvent(formData);
     }
+
 }

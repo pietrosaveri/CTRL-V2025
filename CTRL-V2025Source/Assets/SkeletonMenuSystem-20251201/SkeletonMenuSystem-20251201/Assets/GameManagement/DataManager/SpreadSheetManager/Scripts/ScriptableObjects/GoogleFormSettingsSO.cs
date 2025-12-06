@@ -6,17 +6,23 @@ using UnityEngine;
 public class GoogleFormSettingsSO : ScriptableObject
 {
     [SerializeField] private string url;
-    [SerializeField] private string idEntryField;
-    [SerializeField] private string dataEntryField;
+
+    [SerializeField] 
+    private List<GoogleFormField> fields = new List<GoogleFormField>();
 
     public string Url => url;
-    public string IdEntryField => idEntryField;
-    public string DataEntryField => dataEntryField;
-    
+    public IReadOnlyList<GoogleFormField> Fields => fields;
+
 #if UNITY_EDITOR
     [Multiline]
-    [Tooltip("Event description (only available when using the Unity Editor).")]
     public string Description = "";
 #endif
-    
+}
+
+
+[System.Serializable]
+public class GoogleFormField
+{
+    public string label;      // e.g. "Age", "Score", "Feedback"
+    public string entryId;    // e.g. entry.123456
 }
