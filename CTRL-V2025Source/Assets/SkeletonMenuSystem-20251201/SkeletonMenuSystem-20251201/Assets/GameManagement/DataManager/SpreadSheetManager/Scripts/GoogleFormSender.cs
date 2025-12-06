@@ -1,16 +1,15 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
 
 public struct GoogleFormData
 {
-    public string Id;
-    public string Data;
+    public Dictionary<string, string> Values;
 
-    public GoogleFormData(string id, string data)
+    public GoogleFormData(Dictionary<string, string> values)
     {
-        this.Id = id;
-        this.Data = data;
+        Values = values;
     }
 }
 
@@ -21,39 +20,49 @@ public struct GoogleFormData
 public class GoogleFormSender : MonoBehaviour
 {
     [SerializeField] GoogleFormSettingsSO settings;
-    
+
     private bool _completed = false;
     private bool _success = false;
-    
+
     void Awake()
     {
         if (settings == null)
         {
-            settings = Resources.Load<GoogleFormSettingsSO>("GameManagement/DataManager/GoogleFormManager/Settings/CommentForm");
+            settings = Resources.Load<GoogleFormSettingsSO>(
+                "GameManagement/DataManager/GoogleFormManager/Settings/CommentForm"
+            );
+
+            print(settings.Fields.Count);
         }
     }
 
     public void SubmitForm(GoogleFormData formData)
     {
-        StartCoroutine(Post(formData.Id, formData.Data));
+        StartCoroutine(Post(formData));
     }
-    
-    // public void SubmitForm(string id, string data)
-    // {
-    //     StartCoroutine(Post(id, data));
-    // }
 
-    IEnumerator Post(string id, string data)
+    IEnumerator Post(GoogleFormData formData)
     {
         WWWForm form = new WWWForm();
-        form.AddField(settings.IdEntryField, id);
-        form.AddField(settings.DataEntryField, data);
+
+        // Loop over ScriptableObject fields
+        foreach (var field in settings.Fields)
+        {
+            if (formData.Values.TryGetValue(field.label, out string value))
+            {
+                form.AddField(field.entryId, value);
+            }
+            else
+            {
+                Debug.LogWarning($"No data found for field: {field.label}");
+            }
+        }
 
         using (UnityWebRequest www = UnityWebRequest.Post(settings.Url, form))
         {
-            print("Start submission");
+            Debug.Log("Start submission");
             _completed = false;
-            
+
             yield return www.SendWebRequest();
 
             if (www.result == UnityWebRequest.Result.Success)
@@ -64,20 +73,28 @@ public class GoogleFormSender : MonoBehaviour
             else
             {
                 _success = false;
-                Debug.Log("Form Submission Error: "+ www.error);
+                Debug.LogError("Form Submission Error: " + www.error);
             }
-            print("End submission");
 
+            Debug.Log("End submission");
             _completed = true;
         }
     }
 
+    // Example test
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.G))
         {
-            SubmitForm(new GoogleFormData("Space Invaders", "Bellissimo"));
+            var data = new Dictionary<string, string>
+            {
+                { "PlayerId", "CTRL-V" },
+                { "Comment", "Bellissimo" },
+                { "Score", UnityEngine.Random.Range(0, 100).ToString() },
+                { "Level", "3" }
+            };
+
+            SubmitForm(new GoogleFormData(data));
         }
     }
-    
 }

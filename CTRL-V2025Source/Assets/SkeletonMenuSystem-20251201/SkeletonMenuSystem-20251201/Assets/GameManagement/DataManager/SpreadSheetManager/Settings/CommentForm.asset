@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c602ba1af1a85403f9bac6fe9b274622, type: 3}
   m_Name: CommentForm
   m_EditorClassIdentifier: 
-  url: https://docs.google.com/forms/d/e/1FAIpQLSdclFeL0oCzxYVU673FfkEO_Aq3Wwbk7q43cRAFv6gCbC8R_Q/formResponse
-  idEntryField: entry.458025288
-  dataEntryField: entry.510753596
-  Description: 'Simple example to save comments from users who
-
-    played the game'
+  url: https://docs.google.com/forms/u/0/d/e/1FAIpQLSc86ntdG90YO_aGL4kiNceYH6sO_zZnxE_9hLk7egIIFyyv4Q/formResponse
+  fields:
+  - label: Question1
+    entryId: entry.848864375
+  - label: Question2
+    entryId: entry.1036907351
+  - label: Question3
+    entryId: entry.1311471730
+  Description: 
