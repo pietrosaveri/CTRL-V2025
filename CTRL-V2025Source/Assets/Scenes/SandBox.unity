@@ -36883,15 +36883,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.6500001
+      value: -1.546
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 4.78125
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Lens.OrthographicSize
-      value: 11
+      value: 11.26
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Target.TrackingTarget
@@ -36963,7 +36963,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.6500001
+      value: -1.546
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -37357,10 +37357,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 5992156036657090157, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: pauseMenuUI
-      value: 
-      objectReference: {fileID: 1715267988}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -37980,11 +37976,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 1387989864898334226, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
   m_PrefabInstance: {fileID: 1827911407}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1715267988 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6060569756445925313, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
-  m_PrefabInstance: {fileID: 1501011395}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1744424864 stripped
 Transform:

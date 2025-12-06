@@ -61,6 +61,7 @@ GameObject:
   - component: {fileID: 2613919234166929343}
   - component: {fileID: 2680657478998868650}
   - component: {fileID: 366074875089439077}
+  - component: {fileID: 3862358843835376564}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -502,6 +503,24 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3862358843835376564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c48c503707bd47c0aebc7091053aae32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerRb: {fileID: 0}
+  swingForce: 10
+  attachedTo: {fileID: 0}
+  jumpBoostFromRope: 20
+  climbDuration: 0.15
+  timeToEnableJump: 0.2
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0
