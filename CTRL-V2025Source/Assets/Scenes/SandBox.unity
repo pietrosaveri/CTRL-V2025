@@ -36887,7 +36887,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 16
+      value: 4.78125
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Lens.OrthographicSize
@@ -37357,6 +37357,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2326219311310296015, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: pauseMenuUI
+      value: 
+      objectReference: {fileID: 1501011396}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -37716,6 +37720,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
+--- !u!1 &1501011396 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6060569756445925313, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
+  m_PrefabInstance: {fileID: 1501011395}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1520964177 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8124603439170800396, guid: 110213649f233e3479e501318af55a29, type: 3}
