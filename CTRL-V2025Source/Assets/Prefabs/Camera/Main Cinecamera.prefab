@@ -66,7 +66,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 12.582159, y: -0.45471}
+  m_Offset: {x: 311.955, y: 4.5470314}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -76,7 +76,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 90.9456, y: 32.93317}
+  m_Size: {x: 683.6873, y: 36.915657}
   m_EdgeRadius: 0
 --- !u!1 &5904019718216347067
 GameObject:
@@ -108,7 +108,7 @@ Transform:
   m_GameObject: {fileID: 5904019718216347067}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12.009999, y: -0.28999996, z: -10.000477}
+  m_LocalPosition: {x: -15.509999, y: -1.7380004, z: -10.000477}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -139,7 +139,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 40
-    OrthographicSize: 5.6
+    OrthographicSize: 14.28
     NearClipPlane: 0.1
     FarClipPlane: 5000
     Dutch: 0
@@ -172,7 +172,7 @@ MonoBehaviour:
   CameraDistance: 10
   DeadZoneDepth: 0
   Composition:
-    ScreenPosition: {x: 0, y: 0.3}
+    ScreenPosition: {x: 0, y: 0.2}
     DeadZone:
       Enabled: 0
       Size: {x: 0.2, y: 0.2}
@@ -181,8 +181,8 @@ MonoBehaviour:
       Size: {x: 0.8, y: 0.8}
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
-  TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 1, y: 2, z: 1}
+  TargetOffset: {x: 0, y: 0.8, z: 0}
+  Damping: {x: 1, y: 1.5, z: 1}
   Lookahead:
     Enabled: 1
     Time: 0.114
@@ -231,7 +231,7 @@ Transform:
   m_GameObject: {fileID: 7949718929567826659}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.009999, y: -0.28999996, z: -10.000477}
+  m_LocalPosition: {x: -4.7348475, y: -0.8668833, z: -10.000477}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -272,7 +272,7 @@ Camera:
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 5.55625
+  orthographic size: 16
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -386,8 +386,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_ComponentVersion: 1
   m_AssetsPPU: 32
-  m_RefResolutionX: 640
-  m_RefResolutionY: 360
+  m_RefResolutionX: 960
+  m_RefResolutionY: 540
   m_CropFrame: 0
   m_GridSnapping: 0
   m_FilterMode: 0
@@ -663,7 +663,7 @@ MonoBehaviour:
   SlowingDistance: 5
   OversizeWindow:
     Enabled: 1
-    MaxWindowSize: 9.17
+    MaxWindowSize: 19.39
     Padding: 0
   m_LegacyMaxWindowSize: -2
 --- !u!114 &4111984767364543762
