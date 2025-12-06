@@ -165,21 +165,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   secondUntilFall: 5
-  platformFallingEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5193704532476807892, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-        m_TargetAssemblyTypeName: ActionController.Scripts.ClipboardSystem, Assembly-CSharp
-        m_MethodName: AddToUndoStack
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1126567271179266962}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  platformFallingEvent: {fileID: 11400000, guid: 19c2840ced9bec04ea4032cf3d349abe, type: 2}
 --- !u!61 &5236719448047121783
 BoxCollider2D:
   m_ObjectHideFlags: 0
