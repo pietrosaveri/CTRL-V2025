@@ -1,15 +1,13 @@
-using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Events;
 
-
-namespace ActionController.Scripts
+namespace Events
 {
     public class PlatformFalling : MonoBehaviour
     {
         [SerializeField] [Range(0, 10)] private float secondUntilFall = 5f;
-        public UnityEvent platformFallingEvent;
+        [SerializeField] private GameObjectEventChannelSO platformFallingEvent;
+
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
@@ -29,7 +27,7 @@ namespace ActionController.Scripts
                 gameObject.SetActive(false);
             }
 
-            platformFallingEvent?.Invoke();
+            platformFallingEvent?.RaiseEvent(gameObject);
         }
     }
 }

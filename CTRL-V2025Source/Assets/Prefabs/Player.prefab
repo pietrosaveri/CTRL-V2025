@@ -56,11 +56,12 @@ GameObject:
   - component: {fileID: 2686902288365220215}
   - component: {fileID: 964520713713648682}
   - component: {fileID: 7392948970867704245}
-  - component: {fileID: 6263994518230408340}
   - component: {fileID: -5885048157783050471}
   - component: {fileID: 4327560855619172802}
   - component: {fileID: 2613919234166929343}
   - component: {fileID: 2680657478998868650}
+  - component: {fileID: 366074875089439077}
+  - component: {fileID: 3862358843835376564}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -352,24 +353,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clipboardSystem: {fileID: 5193704532476807892}
---- !u!114 &6263994518230408340
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544650614272011804}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c48c503707bd47c0aebc7091053aae32, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerRb: {fileID: 0}
-  swingForce: 10
-  attachedTo: {fileID: 0}
-  jumpBoostFromRope: 40
-  climbDuration: 0.15
-  timeToEnableJump: 0.2
 --- !u!233 &-5885048157783050471
 HingeJoint2D:
   m_ObjectHideFlags: 0
@@ -492,6 +475,52 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &366074875089439077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b538bf41ce6bb7b41a4b1776aa7c19a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Event: {fileID: 11400000, guid: 19c2840ced9bec04ea4032cf3d349abe, type: 2}
+  Response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5193704532476807892}
+        m_TargetAssemblyTypeName: ActionController.Scripts.ClipboardSystem, Assembly-CSharp
+        m_MethodName: AddToUndoStack
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3862358843835376564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c48c503707bd47c0aebc7091053aae32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerRb: {fileID: 0}
+  swingForce: 10
+  attachedTo: {fileID: 0}
+  jumpBoostFromRope: 20
+  climbDuration: 0.15
+  timeToEnableJump: 0.2
 --- !u!1 &2969068311587289281
 GameObject:
   m_ObjectHideFlags: 0
