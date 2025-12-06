@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 7102407641330531136}
   - component: {fileID: 972897400435610073}
   - component: {fileID: 1709588428708862098}
+  - component: {fileID: 1801034084716629819}
+  - component: {fileID: 8981323424909153581}
   m_Layer: 6
   m_Name: Trojan
   m_TagString: Untagged
@@ -30,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -21.884, y: -3.468, z: 0}
-  m_LocalScale: {x: 1.1074427, y: 1.1381435, z: 1.476}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -79,8 +81,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0.0047169924, b: 0.69202995, a: 1}
+  m_Sprite: {fileID: -3939533912702946888, guid: f26ff9d1bd2cbeb4887772f479e96f7f, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -173,3 +175,38 @@ MonoBehaviour:
   explosionPrefab: {fileID: 0}
   revealSound: {fileID: 0}
   explosionSound: {fileID: 0}
+  playerDeathEvent: {fileID: 0}
+--- !u!95 &1801034084716629819
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9075513307197966011}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 03fc468a936d89b438317d8361618969, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8981323424909153581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9075513307197966011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35c3ca0b009a34643aa515dc27316228, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
