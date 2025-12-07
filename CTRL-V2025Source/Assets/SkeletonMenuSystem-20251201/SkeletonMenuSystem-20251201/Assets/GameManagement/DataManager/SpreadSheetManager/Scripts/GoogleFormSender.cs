@@ -22,7 +22,7 @@ public class GoogleFormSender : MonoBehaviour
 {
     [SerializeField] GoogleFormSettingsSO settings;
 
-    [SerializeField] private UnityEditor.SceneAsset onSuccessScene;
+    [SerializeField] private string onSuccessScene;
     
     private bool _completed = false;
     private bool _success = false;
@@ -73,7 +73,7 @@ public class GoogleFormSender : MonoBehaviour
                 _success = true;
                 Debug.Log("Form Submitted");
 
-                SceneManager.LoadScene(onSuccessScene.name);
+                SceneManager.LoadScene(onSuccessScene);
             }
             else
             {

@@ -8,7 +8,7 @@ namespace Environment.FinishLevel
 {
     public class FinishLevelScript : MonoBehaviour
     {
-        [SerializeField] private SceneAsset sceneToLoad; // Assign the scene name in the inspector
+        [SerializeField] private string sceneToLoad; // Assign the scene name in the inspector
 
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -16,7 +16,7 @@ namespace Environment.FinishLevel
             if (other.CompareTag("Player"))
             {
                 // Load the specified scene
-                SceneManager.LoadScene(sceneToLoad.name);
+                SceneManager.LoadScene(sceneToLoad);
             }
         }
     }

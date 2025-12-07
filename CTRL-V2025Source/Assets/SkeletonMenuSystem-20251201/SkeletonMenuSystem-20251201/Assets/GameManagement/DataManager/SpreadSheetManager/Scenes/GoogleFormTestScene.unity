@@ -3391,7 +3391,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1547959427}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.23567584
+  m_Size: 0.2356021
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -3647,8 +3647,8 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 9b9e20f7eaee0c459a77166a89834256, type: 2}
     - target: {fileID: 5571957361642715909, guid: e12f98b2af8234d8a9a6019a551c348b, type: 3}
       propertyPath: onSuccessScene
-      value: 
-      objectReference: {fileID: 102900000, guid: 17ff660aea41396eebfec74d69ba8b53, type: 3}
+      value: LevelSelectorScreen
+      objectReference: {fileID: 0}
     - target: {fileID: 6137126357014445139, guid: e12f98b2af8234d8a9a6019a551c348b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
