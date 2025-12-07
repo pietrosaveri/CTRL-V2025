@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.SceneManagement;
 
 public struct GoogleFormData
 {
@@ -21,6 +22,8 @@ public class GoogleFormSender : MonoBehaviour
 {
     [SerializeField] GoogleFormSettingsSO settings;
 
+    [SerializeField] private UnityEditor.SceneAsset onSuccessScene;
+    
     private bool _completed = false;
     private bool _success = false;
 
@@ -69,6 +72,8 @@ public class GoogleFormSender : MonoBehaviour
             {
                 _success = true;
                 Debug.Log("Form Submitted");
+
+                SceneManager.LoadScene(onSuccessScene.name);
             }
             else
             {
@@ -81,20 +86,4 @@ public class GoogleFormSender : MonoBehaviour
         }
     }
 
-    // Example test
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.G))
-        {
-            var data = new Dictionary<string, string>
-            {
-                { "PlayerId", "CTRL-V" },
-                { "Comment", "Bellissimo" },
-                { "Score", UnityEngine.Random.Range(0, 100).ToString() },
-                { "Level", "3" }
-            };
-
-            SubmitForm(new GoogleFormData(data));
-        }
-    }
 }
