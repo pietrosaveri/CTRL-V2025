@@ -552,6 +552,11 @@ MonoBehaviour:
   topThreshold: 3
   bottomThreshold: 1
   additionalOffset: {x: 0, y: 0.2, z: -10}
+--- !u!1 &528511577 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6060569756445925313, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
+  m_PrefabInstance: {fileID: 1098252044}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &553444164 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1544650614272011804, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
@@ -1038,6 +1043,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2326219311310296015, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: pauseMenuUI
+      value: 
+      objectReference: {fileID: 528511577}
     - target: {fileID: 4585781665682239449, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -1370,6 +1379,17 @@ MonoBehaviour:
   jumpBoostFromRope: 40
   climbDuration: 0.15
   timeToEnableJump: 0.2
+--- !u!114 &1185140247 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2326219311310296015, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+  m_PrefabInstance: {fileID: 977706447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553444164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a68113296c00e1d58301e7ed67bcd17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1269361973
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1564,6 +1584,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1393776032695174812, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: pauseManager
+      value: 
+      objectReference: {fileID: 1185140247}
     - target: {fileID: 3144550353564373894, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_SizeDelta.y
       value: 18
