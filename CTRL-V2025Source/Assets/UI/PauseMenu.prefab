@@ -149,6 +149,7 @@ GameObject:
   - component: {fileID: 39707084291028586}
   - component: {fileID: 5145562852439432002}
   - component: {fileID: 1006300087927469995}
+  - component: {fileID: 2286828421473192436}
   m_Layer: 0
   m_Name: QuitBtn
   m_TagString: Untagged
@@ -258,9 +259,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1006300087927469995}
-        m_TargetAssemblyTypeName: UI.Scripts.PauseManager, Assembly-CSharp
-        m_MethodName: QuitGame
+      - m_Target: {fileID: 2286828421473192436}
+        m_TargetAssemblyTypeName: UI.Scripts.NavigateToScene, Assembly-CSharp
+        m_MethodName: LoadScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -277,12 +278,26 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1049313546684956662}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6a68113296c00e1d58301e7ed67bcd17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   pauseMenuUI: {fileID: 6060569756445925313}
+--- !u!114 &2286828421473192436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049313546684956662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a52cb1623d3c2af5c9972ac7f8181ed3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneAsset: {fileID: 102900000, guid: 1c36e4289923e321f86dd9bef9257987, type: 3}
+  sceneName: TitleScreen
 --- !u!1 &2180457272478638248
 GameObject:
   m_ObjectHideFlags: 0
