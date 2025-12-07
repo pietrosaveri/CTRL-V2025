@@ -11,7 +11,7 @@ namespace Capacitor
     public class CapacitorTimer : MonoBehaviour
     {
         private TextMeshPro _text;
-        private Capacitor _capacitor;
+        private Environment.Capacitor.Capacitor _capacitor;
         
         private Color _activeColor = Color.red;
         private Color _inactiveColor = Color.gray;
@@ -41,7 +41,7 @@ namespace Capacitor
         private void Awake()
         {
             _text = GetComponent<TextMeshPro>();
-            _capacitor = GetComponentInParent<Capacitor>();
+            _capacitor = GetComponentInParent<Environment.Capacitor.Capacitor>();
             
             // Setup text appearance
             _text.alignment = TextAlignmentOptions.Center;

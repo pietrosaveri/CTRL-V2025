@@ -1,4 +1,3 @@
-using Events;
 using UnityEngine;
 
 namespace Enemy
@@ -12,7 +11,7 @@ namespace Enemy
         [SerializeField] private LayerMask destroyLayer;
 
         [Header("Events")]
-        [SerializeField] private VoidEventChannelSO playerDeathEvent;
+        [SerializeField] private Events_CTRLV.VoidEventChannelSO playerDeathEvent;
 
         public void Initialize(Vector2 direction, float speed)
         {

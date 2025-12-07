@@ -1,9 +1,7 @@
 using ActionController.Scripts;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.SceneManagement;
 
-namespace Events
+namespace Events_CTRLV
 {
     public class PlayerResetClipboardHandler : MonoBehaviour
     {

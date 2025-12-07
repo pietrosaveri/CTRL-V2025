@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using ActionController.Scripts;
-using Events;
 
 namespace Enemy
 {
@@ -23,7 +22,7 @@ namespace Enemy
         [SerializeField] private AudioClip explosionSound;
 
         [Header("Events")]
-        [SerializeField] private VoidEventChannelSO playerDeathEvent;
+        [SerializeField] private Events_CTRLV.VoidEventChannelSO playerDeathEvent;
 
         private bool _isActivated = false;
         private SpriteRenderer _spriteRenderer;

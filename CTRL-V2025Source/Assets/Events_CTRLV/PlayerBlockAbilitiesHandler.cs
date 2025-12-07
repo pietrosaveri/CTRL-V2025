@@ -1,7 +1,7 @@
 using ActionController.Scripts;
 using UnityEngine;
 
-namespace Events
+namespace Events_CTRLV
 {
     public class PlayerBlockAbilitiesHandler : MonoBehaviour
     {
