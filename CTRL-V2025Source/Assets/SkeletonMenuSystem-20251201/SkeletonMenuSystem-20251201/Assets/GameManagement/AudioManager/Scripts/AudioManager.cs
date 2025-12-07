@@ -65,14 +65,41 @@ namespace GameManagement.Audio
                 sfxSource.volume = volume;
             }
         }
+        
+        void OnEnable()
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name == "TitleScreen")
+            {
+                PlayMenuMusicLoop();
+            }
+            else if (scene.name == "Level1" ||
+                     scene.name == "SpeedRun" ||
+                     scene.name == "SandBox")
+            {
+                PlayGameMusicLoop();
+            }
+        }
+
 
         // Start is called before the first frame update
         void Start()
         {
-            if (SceneManager.GetActiveScene().name == "Main")
+            if (SceneManager.GetActiveScene().name == "TitleScreen")
             {
                 PlayMenuMusicLoop();
-            } else if (SceneManager.GetActiveScene().name == "Gameplay")
+            } else if (SceneManager.GetActiveScene().name == "Level1" ||
+                       SceneManager.GetActiveScene().name == "SpeedRun" ||
+                       SceneManager.GetActiveScene().name == "SandBox")
             {
                 PlayGameMusicLoop();
             }
