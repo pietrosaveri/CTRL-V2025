@@ -137,4 +137,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a76af0c26b20387fbf7d5d265074abf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneToLoad: {fileID: 102900000, guid: 17ff660aea41396eebfec74d69ba8b53, type: 3}
+  sceneToLoad: LevelSelectorScreen
