@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace TarodevController
 {
@@ -27,14 +29,14 @@ namespace TarodevController
         private AudioClip[] _footsteps;
 
         private AudioSource _source;
-        private IPlayerController _player;
+        private PlayerController _player;
         private bool _grounded;
         private ParticleSystem.MinMaxGradient _currentGradient;
 
         private void Awake()
         {
             _source = GetComponent<AudioSource>();
-            _player = GetComponentInParent<IPlayerController>();
+            _player = GetComponentInParent<PlayerController>();
         }
 
         private void OnEnable()
@@ -64,6 +66,8 @@ namespace TarodevController
             HandleIdleSpeed();
 
             HandleCharacterTilt();
+            
+            _anim.SetFloat(SpeedX, Math.Abs(_player._frameVelocity.x));
         }
 
         private void HandleSpriteFlip()
@@ -139,5 +143,6 @@ namespace TarodevController
         private static readonly int GroundedKey = Animator.StringToHash("Grounded");
         private static readonly int IdleSpeedKey = Animator.StringToHash("IdleSpeed");
         private static readonly int JumpKey = Animator.StringToHash("Jump");
+        private static readonly int SpeedX = Animator.StringToHash("SpeedX");
     }
 }

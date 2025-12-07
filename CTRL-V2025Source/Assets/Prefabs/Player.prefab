@@ -327,7 +327,7 @@ MonoBehaviour:
   resetTime: 0.5
   isResetInstant: 0
   bugHandler: {fileID: 964520713713648682}
-  removeBugEvent: {fileID: 11400000, guid: 9a4c42614156cd0429d844fc73892f42, type: 2}
+  removeBugEvent: {fileID: 0}
 --- !u!114 &964520713713648682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30021,7 +30021,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2969068311962969430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -30069,12 +30069,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 4334783836991956000, guid: eeab2758730b1aa46ba1879d84c3af2b, type: 3}
+  m_Sprite: {fileID: 232769579191215070, guid: 3f63114318e305443a72c260d37dc805, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 1
-  m_Size: {x: 2, y: 2}
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
