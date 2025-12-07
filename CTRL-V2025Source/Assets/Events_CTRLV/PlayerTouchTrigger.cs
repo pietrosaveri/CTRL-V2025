@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Events
+namespace Events_CTRLV
 {
     /// <summary>
     /// Detects when the Player enters the trigger and raises the event channel.
@@ -9,7 +9,7 @@ namespace Events
     public class PlayerTouchTrigger : MonoBehaviour
     {
         [Header("Event Channel")]
-        [SerializeField] private VoidEventChannelSO playerTouchedEvent;
+        [SerializeField] private Events_CTRLV.VoidEventChannelSO playerTouchedEvent;
 
         private void OnTriggerEnter2D(Collider2D collision)
         {

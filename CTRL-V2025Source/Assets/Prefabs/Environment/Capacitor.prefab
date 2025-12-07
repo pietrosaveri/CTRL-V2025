@@ -252,7 +252,7 @@ MonoBehaviour:
   timerInactiveColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   timerOffsetY: 0.8
   timerFontSize: 10
-  playerDeathEvent: {fileID: 0}
+  playerDeathEvent: {fileID: 11400000, guid: eeaf7bfb9aeaa394ebf7faa1f38f1b9b, type: 2}
   _currentCountdown: 0
   _isActive: 0
   _hasExploded: 0

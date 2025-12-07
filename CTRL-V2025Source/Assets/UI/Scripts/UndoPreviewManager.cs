@@ -160,7 +160,7 @@ namespace UI.Scripts
             var dummyObj = Instantiate(realObj);
             dummyObj.name = realObj.name + "_Preview";
 
-            var capacitor = dummyObj.GetComponent<Capacitor.Capacitor>();
+            var capacitor = dummyObj.GetComponent<Environment.Capacitor.Capacitor>();
             if (capacitor)
             {
                 capacitor.Disable();

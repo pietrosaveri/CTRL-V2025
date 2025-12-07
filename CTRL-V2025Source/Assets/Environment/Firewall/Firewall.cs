@@ -1,4 +1,3 @@
-using Events;
 using UnityEngine;
 
 namespace Environment.Firewall
