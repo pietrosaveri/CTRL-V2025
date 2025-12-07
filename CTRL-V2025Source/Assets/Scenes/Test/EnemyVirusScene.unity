@@ -560,14 +560,14 @@ PrefabInstance:
       propertyPath: overlayFade
       value: 
       objectReference: {fileID: 2105861848}
-    - target: {fileID: 1330168009270225874, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-      propertyPath: response.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 893933324224390497, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: pauseMenuUI
       value: 
       objectReference: {fileID: 1481490838}
+    - target: {fileID: 1330168009270225874, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: response.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -46.5
