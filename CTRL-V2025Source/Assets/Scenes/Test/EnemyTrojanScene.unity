@@ -1687,6 +1687,10 @@ PrefabInstance:
       value: 8.62
       objectReference: {fileID: 0}
     - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+      propertyPath: playerDeathEvent
+      value: 
+      objectReference: {fileID: 11400000, guid: eeaf7bfb9aeaa394ebf7faa1f38f1b9b, type: 2}
+    - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
       propertyPath: playerLayer.m_Bits
       value: 8
       objectReference: {fileID: 0}
