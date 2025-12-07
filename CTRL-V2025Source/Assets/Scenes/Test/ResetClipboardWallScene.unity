@@ -797,6 +797,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -175
       objectReference: {fileID: 0}
+    - target: {fileID: 1006300087927469995, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1007957394230311859, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -925,6 +929,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -135
       objectReference: {fileID: 0}
+    - target: {fileID: 5145562852439432002, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1526397029}
+    - target: {fileID: 5145562852439432002, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: QuitGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145562852439432002, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI.Scripts.PauseManager, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 5192035583982262117, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -949,7 +965,8 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2286828421473192436, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -959,6 +976,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6060569756445925313, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
   m_PrefabInstance: {fileID: 1526397027}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1526397029 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1006300087927469995, guid: 46df756f6aac9c1738cfbfcd24d7084d, type: 3}
+  m_PrefabInstance: {fileID: 1526397027}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a68113296c00e1d58301e7ed67bcd17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1659806557
 PrefabInstance:
   m_ObjectHideFlags: 0

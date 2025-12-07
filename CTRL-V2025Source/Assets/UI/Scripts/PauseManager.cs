@@ -25,6 +25,7 @@ namespace UI.Scripts
 
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            Time.timeScale = 1f;
             IsPaused = false;
             _blockEscExit = false;
         }
@@ -85,7 +86,10 @@ namespace UI.Scripts
 
         public void QuitGame()
         {
-            Application.Quit();
+            Time.timeScale = 1f;
+            IsPaused = false;
+            SceneManager.LoadScene("TitleScreen");
+            //Application.Quit();
         }
     }
 }
