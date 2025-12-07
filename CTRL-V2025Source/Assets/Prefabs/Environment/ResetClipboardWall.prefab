@@ -4845,6 +4845,7 @@ GameObject:
   - component: {fileID: 2351773960680539680}
   - component: {fileID: 8279205042885333003}
   - component: {fileID: 888373700484473355}
+  - component: {fileID: 1907626748176756111}
   m_Layer: 11
   m_Name: ResetClipboardWall
   m_TagString: Untagged
@@ -4940,3 +4941,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   particles: {fileID: 1220539389663393648}
+--- !u!114 &1907626748176756111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7738793560647911074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba8a40f8ed7c0ea4ebffd11e576eee56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 0.9960785, g: 0.75294125, b: 0.9490197, a: 1}
