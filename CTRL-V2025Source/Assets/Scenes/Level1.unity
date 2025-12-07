@@ -127578,18 +127578,6 @@ PrefabInstance:
       propertyPath: trueFormColor.r
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 5303940628379524656, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
-      propertyPath: m_Color.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5303940628379524656, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
-      propertyPath: m_Color.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5303940628379524656, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
-      propertyPath: m_Color.r
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 9075513307197966011, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
       propertyPath: m_Name
       value: Trojan (4)

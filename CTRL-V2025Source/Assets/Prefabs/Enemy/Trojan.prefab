@@ -175,7 +175,7 @@ MonoBehaviour:
   explosionPrefab: {fileID: 0}
   revealSound: {fileID: 0}
   explosionSound: {fileID: 0}
-  playerDeathEvent: {fileID: 11400000, guid: eeaf7bfb9aeaa394ebf7faa1f38f1b9b, type: 2}
+  playerDeathEvent: {fileID: 0}
 --- !u!95 &1801034084716629819
 Animator:
   serializedVersion: 7
