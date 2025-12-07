@@ -665,7 +665,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1458384669160424320, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_Color.b
-      value: 0.19021702
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1458384669160424320, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_Color.g
@@ -673,7 +673,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1458384669160424320, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_Color.r
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1846386428669835502, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_Name
@@ -1233,11 +1233,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8124603439170800396, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.035
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8124603439170800396, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.354875
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8124603439170800396, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: m_LocalPosition.x
@@ -36887,7 +36887,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 4.78125
+      value: 16.875
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Lens.OrthographicSize
@@ -37211,7 +37211,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1458384669160424320, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_Color.b
-      value: 0.19021702
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1458384669160424320, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_Color.g
@@ -37219,7 +37219,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1458384669160424320, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_Color.r
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1846386428669835502, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
       propertyPath: m_Name
@@ -38266,11 +38266,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8124603439170800396, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.035
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8124603439170800396, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.35487497
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8124603439170800396, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: m_LocalPosition.x
