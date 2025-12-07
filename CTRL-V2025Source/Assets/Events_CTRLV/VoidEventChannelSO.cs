@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Events
+namespace Events_CTRLV
 {
     /// <summary>
     /// ScriptableObject event channel that broadcasts a simple "void" event.

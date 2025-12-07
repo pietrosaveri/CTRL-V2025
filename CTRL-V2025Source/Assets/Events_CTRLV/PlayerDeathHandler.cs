@@ -1,8 +1,8 @@
+using Environment;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Environment;
 
-namespace Events
+namespace Events_CTRLV
 {
     public class PlayerDeathHandler : MonoBehaviour
     {

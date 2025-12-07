@@ -1,9 +1,9 @@
-using UnityEngine;
 using ActionController.Scripts;
-using Events;
+using Capacitor;
 using TMPro;
+using UnityEngine;
 
-namespace Capacitor
+namespace Environment.Capacitor
 {
     /// <summary>
     /// Capacitor acts as a bomb that starts countdown when player approaches.
@@ -36,7 +36,7 @@ namespace Capacitor
         [SerializeField] private float timerFontSize = 3f;
 
         [Header("Events")]
-        [SerializeField] private VoidEventChannelSO playerDeathEvent;
+        [SerializeField] private Events_CTRLV.VoidEventChannelSO playerDeathEvent;
         
         // State tracking (serialized to preserve state when copied/cut)
         [SerializeField, HideInInspector] private float _currentCountdown;
