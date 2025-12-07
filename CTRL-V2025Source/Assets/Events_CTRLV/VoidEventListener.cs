@@ -1,11 +1,11 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Events
+namespace Events_CTRLV
 {
     public class VoidEventListener : MonoBehaviour
     {
-        [SerializeField] private VoidEventChannelSO eventChannel;
+        [SerializeField] private Events_CTRLV.VoidEventChannelSO eventChannel;
         [SerializeField] private UnityEvent response;
 
         private void OnEnable() => eventChannel.OnEventRaised += Respond;

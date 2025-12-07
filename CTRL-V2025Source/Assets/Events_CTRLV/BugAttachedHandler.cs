@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Events
+namespace Events_CTRLV
 {
     public class BugAttachedHandler : MonoBehaviour
     {

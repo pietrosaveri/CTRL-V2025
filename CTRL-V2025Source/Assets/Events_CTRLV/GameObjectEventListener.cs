@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Events
+namespace Events_CTRLV
 {
     public class GameObjectEventListener : MonoBehaviour
     {
