@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2996d2776e0ca0b4591c75c86b2c16da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  secondUntilFall: 5
+  secondUntilFall: 0.3
   platformFallingEvent: {fileID: 11400000, guid: 19c2840ced9bec04ea4032cf3d349abe, type: 2}
 --- !u!61 &5236719448047121783
 BoxCollider2D:
