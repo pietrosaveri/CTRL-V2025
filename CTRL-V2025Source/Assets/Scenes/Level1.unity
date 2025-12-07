@@ -51370,11 +51370,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1387989864898334226, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.37027
+      value: -5.54
       objectReference: {fileID: 0}
     - target: {fileID: 1387989864898334226, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -14.111149
+      value: -14.3
       objectReference: {fileID: 0}
     - target: {fileID: 1387989864898334226, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -153853,7 +153853,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 16
+      value: 4.78125
       objectReference: {fileID: 0}
     - target: {fileID: 5729395030627762059, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: layers.Array.data[0].layerTransform
