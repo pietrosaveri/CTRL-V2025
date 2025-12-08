@@ -3526,7 +3526,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3596884034007917099, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: ropeFlexibility
-      value: 10
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4954533703104522708, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: m_EnableCollision
@@ -153495,15 +153495,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.780013
+      value: -4.1174464
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.72199893
+      value: 0.722002
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 6.21875
+      value: 16.875
       objectReference: {fileID: 0}
     - target: {fileID: 5729395030627762059, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: layers.Array.data[0].layerTransform
@@ -349486,7 +349486,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3596884034007917099, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: ropeFlexibility
-      value: 15
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4954533703104522708, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: m_EnableCollision
