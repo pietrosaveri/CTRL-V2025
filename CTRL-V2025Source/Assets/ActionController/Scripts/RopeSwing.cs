@@ -115,7 +115,7 @@ namespace ActionController.Scripts
 
         private IEnumerator AttachedNull() 
         {
-            yield return new WaitForSeconds(0.02f); // short delay is safer than 0.2
+            yield return new WaitForSeconds(0.05f); // short delay is safer than 0.2
 
             attachedTo = null;
 
