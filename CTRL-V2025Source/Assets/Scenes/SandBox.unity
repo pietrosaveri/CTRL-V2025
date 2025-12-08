@@ -1235,7 +1235,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4986024051772198708, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: distanceMax
-      value: 13.82
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4986024051772198708, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: fanStrength
@@ -43233,7 +43233,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 16
+      value: 16.875
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Lens.OrthographicSize
