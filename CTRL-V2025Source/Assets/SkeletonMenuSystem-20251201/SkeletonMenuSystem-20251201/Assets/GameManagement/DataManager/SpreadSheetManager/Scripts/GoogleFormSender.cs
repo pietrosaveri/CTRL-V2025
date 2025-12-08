@@ -79,6 +79,7 @@ public class GoogleFormSender : MonoBehaviour
             {
                 _success = false;
                 Debug.LogError("Form Submission Error: " + www.error);
+                SceneManager.LoadScene(onSuccessScene);
             }
 
             Debug.Log("End submission");
