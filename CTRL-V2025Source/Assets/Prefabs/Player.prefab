@@ -323,7 +323,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerAbilities: {fileID: 4585781665682239449}
-  clickCount: 50
+  clickCount: 20
   resetTime: 0.5
   isResetInstant: 0
   bugHandler: {fileID: 964520713713648682}
@@ -517,7 +517,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerRb: {fileID: 0}
-  swingForce: 10
+  swingForce: 20
   attachedTo: {fileID: 0}
   jumpBoostFromRope: 20
   climbDuration: 0.15
