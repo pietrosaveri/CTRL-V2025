@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Enemy
 {
     [RequireComponent(typeof(EnemyController))]
-    public class EnemyFlyingMovement : MonoBehaviour
+    public class EnemyFlyingMovement : MovementBehavior
     {
         [SerializeField] private Transform pointA;
         [SerializeField] private Transform pointB;
@@ -22,7 +22,7 @@ namespace Enemy
             }
         }
 
-        public void Patrol()
+        public override void Patrol()
         {
             Move(target);
 
@@ -30,7 +30,7 @@ namespace Enemy
                 target = target == pointA.position ? pointB.position : pointA.position;
         }
 
-        public void MoveTowards(Vector2 targetPosition)
+        public override void MoveTowards(Vector2 targetPosition)
         {
             Move(targetPosition);
         }
