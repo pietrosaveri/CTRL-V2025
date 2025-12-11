@@ -267,3 +267,75 @@ We don't expect it to be graphically demanding, so hardware requirements should 
     - Initial mood and visual style concepts
     - Early concept arts, if available
     - Preliminary artistic and technical decisions (e.g. pixel-art resolution, color palette, animation style)
+
+### First Beta Submission Deadline (December 7th)
+The prototype is now in a playable state and has been uploaded on 'itch.io' for testing and online evaluation.
+
+It features all key mechanics, most environmental elements such as enemies and interactive objects, a first version of game graphics and 3 test levels to showcase the gameplay and some ideas of level design.
+
+The team split into small groups to implement all the features for this deadline:
+- Graphics design (
+  <a href="https://github.com/Giolti2" target="_blank">
+    <img src="https://github.com/Giolti2.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+    <span style="vertical-align:middle;">Giolti2</span>
+  </a>
+)
+- Character design (
+  <a href="https://github.com/DeltaCharts" target="_blank">
+    <img src="https://github.com/DeltaCharts.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+    <span style="vertical-align:middle;">DeltaCharts</span>
+  </a>
+  ,
+  <a href="https://github.com/Giolti2" target="_blank">
+    <img src="https://github.com/Giolti2.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+    <span style="vertical-align:middle;">Giolti2</span>
+  </a>
+  )
+- Level design (
+  <a href="https://github.com/pietrosaveri" target="_blank">
+    <img src="https://github.com/pietrosaveri.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+    <span style="vertical-align:middle;">pietrosaveri</span>
+  </a>
+  ,
+  <a href="https://github.com/SimoPolimi" target="_blank">
+    <img src="https://github.com/SimoPolimi.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+    <span style="vertical-align:middle;">SimoPolimi</span>
+  </a>
+  )
+- Enemies (
+  <a href="https://github.com/SimoPolimi" target="_blank">
+    <img src="https://github.com/SimoPolimi.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+    <span style="vertical-align:middle;">SimoPolimi</span>
+  </a>
+  , 
+  <a href="https://github.com/summacristian" target="_blank">
+    <img src="https://github.com/summacristian.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+    <span style="vertical-align:middle;">SummaCristian</span>
+  </a>
+)
+- Environment objects (
+  <a href="https://github.com/DeltaCharts" target="_blank">
+    <img src="https://github.com/DeltaCharts.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+    <span style="vertical-align:middle;">DeltaCharts</span>
+  </a>
+  ,
+  <a href="https://github.com/pietrosaveri" target="_blank">
+    <img src="https://github.com/pietrosaveri.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+    <span style="vertical-align:middle;">pietrosaveri</span>
+  </a>
+  )
+- HUD and menus (
+  <a href="https://github.com/summacristian" target="_blank">
+    <img src="https://github.com/summacristian.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+    <span style="vertical-align:middle;">SummaCristian</span>
+  </a>)
+- Keyboard input handling and customization (
+  <a href="https://github.com/summacristian" target="_blank">
+    <img src="https://github.com/summacristian.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+    <span style="vertical-align:middle;">SummaCristian</span>
+  </a>
+)
+
+All features have been implemented mostly completely. A few little bugs were known at the time of submission, with others coming out during online playtesting.
+
+### Playtest feedback (December 18th)
