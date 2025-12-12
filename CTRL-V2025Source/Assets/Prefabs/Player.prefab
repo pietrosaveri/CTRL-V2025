@@ -330,7 +330,7 @@ MonoBehaviour:
   resetTime: 0.5
   isResetInstant: 0
   bugHandler: {fileID: 964520713713648682}
-  removeBugEvent: {fileID: 11400000, guid: 9a4c42614156cd0429d844fc73892f42, type: 2}
+  removeBugEvent: {fileID: 0}
 --- !u!114 &964520713713648682
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -14,7 +14,7 @@ namespace Enemy
         private void Awake()
         {
             target = pointB.position;
-
+            
             if (TryGetComponent<Rigidbody2D>(out var rb))
             {
                 rb.gravityScale = 0;
@@ -25,7 +25,6 @@ namespace Enemy
         public override void Patrol()
         {
             Move(target);
-
             if (Vector3.Distance(transform.position, target) < 0.1f)
                 target = target == pointA.position ? pointB.position : pointA.position;
         }
