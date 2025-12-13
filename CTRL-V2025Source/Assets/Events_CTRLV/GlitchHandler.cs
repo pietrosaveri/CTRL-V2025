@@ -4,13 +4,21 @@ namespace Events_CTRLV
 {
     public class GlitchHandler : MonoBehaviour
     {
-        [Header("Riferimenti agli effetti")]
-        [SerializeField] private GameObject screenGlitchEffect;
-        [SerializeField] private float glitchDuration = 10f; // Time before death (glitching)
-        [SerializeField] private Events_CTRLV.VoidEventChannelSO killPlayerEvent; // Death event for the player
+        [Header("Effect references")]
+        [SerializeField] private RectTransform maskRect; // il Mask che copre lo schermo
+        [SerializeField] private float glitchDuration = 10f;
+        [SerializeField] private Events_CTRLV.VoidEventChannelSO killPlayerEvent;
 
         private float glitchTimer = 0f;
         private bool isGlitching = false;
+
+        private Vector3 initialScale;
+
+        private void Awake()
+        {
+            if(maskRect != null)
+                initialScale = maskRect.localScale;
+        }
 
         private void Update()
         {
@@ -21,7 +29,6 @@ namespace Events_CTRLV
 
             UpdateGlitchVisual(progress);
 
-            // Trigger death when glitching comes to max
             if (progress >= 1f)
             {
                 isGlitching = false;
@@ -29,7 +36,6 @@ namespace Events_CTRLV
             }
         }
 
-        // Start glitching
         public void StartGlitch()
         {
             if (isGlitching) return;
@@ -37,30 +43,29 @@ namespace Events_CTRLV
             glitchTimer = 0f;
             isGlitching = true;
 
-            if (screenGlitchEffect) screenGlitchEffect.SetActive(true);
+            if(maskRect != null)
+                maskRect.gameObject.SetActive(true);
+
             Debug.Log("Glitch Started");
         }
 
-        // End glitching
         public void ResolveGlitch()
         {
             isGlitching = false;
             glitchTimer = 0f;
 
-            if (screenGlitchEffect) screenGlitchEffect.SetActive(false);
+            if(maskRect != null)
+                maskRect.gameObject.SetActive(false);
+
             Debug.Log("Glitch Resolved");
         }
 
-        // Aggiorna l'effetto visivo in base alla progressione (0 = nulla, 1 = schermo coperto)
         private void UpdateGlitchVisual(float progress)
         {
-            if (screenGlitchEffect == null) return;
+            if(maskRect == null) return;
 
-            // Questo è un esempio semplice: scala il canvas/immagine del glitch
-            screenGlitchEffect.transform.localScale = Vector3.one * progress;
-
-            // Se vuoi un shader, puoi passare progress come parametro
-            // screenGlitchEffect.GetComponent<Renderer>().material.SetFloat("_GlitchAmount", progress);
+            // From borders (scale 1) to center (scale 0)
+            maskRect.localScale = initialScale * (1f - progress);
         }
     }
 }
