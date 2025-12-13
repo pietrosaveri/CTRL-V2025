@@ -20,7 +20,7 @@ namespace Enemy
         [SerializeField] private BugAttachedHandler bugHandler;
 
         [Header("Event Channel (Optional)")]
-        [SerializeField] private VoidEventChannelSO removeBugEvent;
+        [SerializeField] private Events_CTRLV.VoidEventChannelSO removeBugEvent;
 
         private int counter = 0;
         private float timeCounter = 0f;
@@ -63,8 +63,9 @@ namespace Enemy
                 {
                     Debug.Log("Bug fixed");
                     ResetCounter();
-                    playerAbilities.enabled = true;
-                    bugHandler?.DetachBug();
+                    /*playerAbilities.enabled = true;
+                    bugHandler?.DetachBug();*/
+                    removeBugEvent?.RaiseEvent();
                 }
             }
         }
