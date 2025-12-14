@@ -7,12 +7,16 @@ namespace Events_CTRLV
         private Vector3 initialPosition;
         private SpriteRenderer sr;
         private Collider2D[] colliders;
+        private Color originalColor;
 
         void Awake()
         {
             initialPosition = transform.position;
             sr = GetComponent<SpriteRenderer>();
-            colliders = GetComponents<Collider2D>(); // Get every collider
+            colliders = GetComponents<Collider2D>(); // Get every collider (trigger and not trigger)
+            
+            if (sr)
+                originalColor = sr.color;
         }
 
         public void HideEntity(GameObject go)
@@ -24,7 +28,9 @@ namespace Events_CTRLV
                 int enemyLayer  = LayerMask.NameToLayer("Enemy");
 
                 Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, true);
-
+                
+                // Set semi-transparent
+                SetOpacity(0.5f);
                 return;
             }
 
@@ -44,6 +50,8 @@ namespace Events_CTRLV
 
                 Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, false);
 
+                // Set default opacity
+                SetOpacity(1f);
                 return;
             }
 
@@ -63,6 +71,8 @@ namespace Events_CTRLV
 
                 Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, false);
 
+                // Set default opacity
+                SetOpacity(1f);
                 return;
             }
 
@@ -77,5 +87,15 @@ namespace Events_CTRLV
             // call method above
             ShowEntity(go);
         }
+        
+        private void SetOpacity(float alpha)
+        {
+            if (!sr) return;
+
+            Color c = sr.color;
+            c.a = alpha;
+            sr.color = c;
+        }
+
     }
 }
