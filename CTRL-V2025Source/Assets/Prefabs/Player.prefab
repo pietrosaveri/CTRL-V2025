@@ -160,15 +160,15 @@ GameObject:
   - component: {fileID: 7392948970867704245}
   - component: {fileID: -5885048157783050471}
   - component: {fileID: 4327560855619172802}
-  - component: {fileID: 2613919234166929343}
   - component: {fileID: 2680657478998868650}
   - component: {fileID: 366074875089439077}
   - component: {fileID: 3862358843835376564}
   - component: {fileID: 2326219311310296015}
   - component: {fileID: 1080614293318931503}
-  - component: {fileID: 8763332606530425052}
   - component: {fileID: 4358183672858241228}
   - component: {fileID: 5968822219557062778}
+  - component: {fileID: 7170479480254056998}
+  - component: {fileID: 8657002607042959741}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -429,12 +429,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42cd75fc29d09f3b69aa9e9e6dddf16a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerAbilities: {fileID: 4585781665682239449}
   clickCount: 50
   resetTime: 0.5
   isResetInstant: 0
-  bugHandler: {fileID: 964520713713648682}
-  removeBugEvent: {fileID: 11400000, guid: 9a4c42614156cd0429d844fc73892f42, type: 2}
+  onBugRemoved: {fileID: 11400000, guid: 175b4f2a3525f9643ba83ceda6629d0a, type: 2}
 --- !u!114 &964520713713648682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -515,46 +513,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &2613919234166929343
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544650614272011804}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c34100dafa89bb14186388f5701e770e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  eventChannel: {fileID: 11400000, guid: 71e281867257c8944846464675724446, type: 2}
-  response:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 964520713713648682}
-        m_TargetAssemblyTypeName: Events.BugAttachedHandler, Assembly-CSharp
-        m_MethodName: AttachBug
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 4255207835463836841}
-        m_TargetAssemblyTypeName: Events.PlayerBlockAbilitiesHandler, Assembly-CSharp
-        m_MethodName: BlockAbilities
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &2680657478998868650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -596,7 +554,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Event: {fileID: 11400000, guid: 19c2840ced9bec04ea4032cf3d349abe, type: 2}
-  target: {fileID: 1126567271179266962, guid: 984ab51dfce6f754eaf32a8793a6b792, type: 3}
   Response:
     m_PersistentCalls:
       m_Calls:
@@ -658,46 +615,6 @@ MonoBehaviour:
   maskRect: {fileID: 8125193898175664226}
   glitchDuration: 10
   killPlayerEvent: {fileID: 11400000, guid: eeaf7bfb9aeaa394ebf7faa1f38f1b9b, type: 2}
---- !u!114 &8763332606530425052
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544650614272011804}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c34100dafa89bb14186388f5701e770e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  eventChannel: {fileID: 11400000, guid: 9a4c42614156cd0429d844fc73892f42, type: 2}
-  response:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 964520713713648682}
-        m_TargetAssemblyTypeName: Events_CTRLV.BugAttachedHandler, Assembly-CSharp
-        m_MethodName: DetachBug
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 4585781665682239449}
-        m_TargetAssemblyTypeName: ActionController.Scripts.PlayerAbilities, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
 --- !u!114 &4358183672858241228
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -711,7 +628,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Event: {fileID: 11400000, guid: cd04f251402e6de4990b6e0049d42dbd, type: 2}
-  target: {fileID: 8368260802882026802, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
   Response:
     m_PersistentCalls:
       m_Calls:
@@ -740,7 +656,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Event: {fileID: 11400000, guid: 50b60592fb6fa074fa953258a589cde3, type: 2}
-  target: {fileID: 8368260802882026802, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
   Response:
     m_PersistentCalls:
       m_Calls:
@@ -755,6 +670,98 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &7170479480254056998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b538bf41ce6bb7b41a4b1776aa7c19a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Event: {fileID: 11400000, guid: b8aae26bee43f864ba84317d0d78905f, type: 2}
+  Response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 964520713713648682}
+        m_TargetAssemblyTypeName: Events_CTRLV.BugAttachedHandler, Assembly-CSharp
+        m_MethodName: AttachBug
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4255207835463836841}
+        m_TargetAssemblyTypeName: Events_CTRLV.PlayerBlockAbilitiesHandler, Assembly-CSharp
+        m_MethodName: BlockAbilities
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2686902288365220215}
+        m_TargetAssemblyTypeName: Enemy.PlayerRemoveBug, Assembly-CSharp
+        m_MethodName: SetCurrentBug
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &8657002607042959741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b538bf41ce6bb7b41a4b1776aa7c19a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Event: {fileID: 11400000, guid: 175b4f2a3525f9643ba83ceda6629d0a, type: 2}
+  Response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 964520713713648682}
+        m_TargetAssemblyTypeName: Events_CTRLV.BugAttachedHandler, Assembly-CSharp
+        m_MethodName: DetachBug
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4585781665682239449}
+        m_TargetAssemblyTypeName: ActionController.Scripts.PlayerAbilities, Assembly-CSharp
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!1 &2381648100390614439
 GameObject:
