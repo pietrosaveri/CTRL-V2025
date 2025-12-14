@@ -8,9 +8,6 @@ namespace Events_CTRLV
         [Tooltip("Event to register with.")]
         [SerializeField] private GameObjectEventChannelSO Event;
 
-        [Tooltip("The GameObject this listener reacts to.")]
-        [SerializeField] private GameObject target;
-
         [Tooltip("Response to invoke when the event is raised.")]
         public UnityEvent<GameObject> Response;
 
@@ -28,7 +25,6 @@ namespace Events_CTRLV
 
         private void OnEventRaised(GameObject go)
         {
-            if (go != target) return; // Ignore if target is not correct
             Response?.Invoke(go);
         }
     }
