@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Enemy
 {
     [RequireComponent(typeof(EnemyController))]
-    public class EnemyFlyingMovement : MonoBehaviour
+    public class EnemyFlyingMovement : MovementBehavior
     {
         [SerializeField] private Transform pointA;
         [SerializeField] private Transform pointB;
@@ -14,7 +14,7 @@ namespace Enemy
         private void Awake()
         {
             target = pointB.position;
-
+            
             if (TryGetComponent<Rigidbody2D>(out var rb))
             {
                 rb.gravityScale = 0;
@@ -22,15 +22,14 @@ namespace Enemy
             }
         }
 
-        public void Patrol()
+        public override void Patrol()
         {
             Move(target);
-
             if (Vector3.Distance(transform.position, target) < 0.1f)
                 target = target == pointA.position ? pointB.position : pointA.position;
         }
 
-        public void MoveTowards(Vector2 targetPosition)
+        public override void MoveTowards(Vector2 targetPosition)
         {
             Move(targetPosition);
         }
