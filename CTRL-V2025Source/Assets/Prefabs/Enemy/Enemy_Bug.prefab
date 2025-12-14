@@ -121,7 +121,7 @@ GameObject:
   - component: {fileID: 5545267590410375893}
   - component: {fileID: 8764271805395228732}
   - component: {fileID: 1573099918837895660}
-  m_Layer: 12
+  m_Layer: 13
   m_Name: Bug
   m_TagString: Destroyable
   m_Icon: {fileID: 0}
@@ -541,7 +541,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7407056249959538787}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Enemy_Bug
   m_TagString: Untagged
   m_Icon: {fileID: 0}
