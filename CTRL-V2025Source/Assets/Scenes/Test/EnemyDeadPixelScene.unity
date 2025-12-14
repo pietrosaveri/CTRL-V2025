@@ -541,11 +541,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1 &819498735 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4164018495989340388, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
-  m_PrefabInstance: {fileID: 6640887478248614880}
-  m_PrefabAsset: {fileID: 0}
 --- !u!20 &867027207 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 3778211458540690968, guid: 84ef58b8d91fe534bbd36ddc3b04b79e, type: 3}
@@ -795,17 +790,12 @@ Transform:
   - {fileID: 2071383204}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1150884694 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4164018495989340388, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
-  m_PrefabInstance: {fileID: 1679822556}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1150884703 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3825734208334486935, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
   m_PrefabInstance: {fileID: 1679822556}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1150884694}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 561e60650866fdb4bae0ada74a30e4de, type: 3}
@@ -916,7 +906,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3825734208334486935, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
   m_PrefabInstance: {fileID: 6640887478248614880}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 819498735}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 561e60650866fdb4bae0ada74a30e4de, type: 3}
@@ -1404,6 +1394,18 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 986085120017157542, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 986085120017157542, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 986085120017157542, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2634381779609095804, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -1416,14 +1418,34 @@ PrefabInstance:
       propertyPath: m_CollisionDetection
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3834912319405929169, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3834912319405929169, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3834912319405929169, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4164018495989340388, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4971807762904333704, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4971807762904333704, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
       value: 
-      objectReference: {fileID: 1150884694}
+      objectReference: {fileID: 0}
+    - target: {fileID: 4971807762904333704, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5559490507242576410, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.92
@@ -1499,6 +1521,18 @@ PrefabInstance:
     - target: {fileID: 7707972179702908751, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7752891267632199639, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7752891267632199639, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7752891267632199639, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8368260802882026802, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_Name
@@ -2055,6 +2089,18 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 986085120017157542, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 986085120017157542, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 986085120017157542, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2063900185399466515, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -2072,6 +2118,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3834912319405929169, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3834912319405929169, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1177623492}
@@ -2079,14 +2129,30 @@ PrefabInstance:
       propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ShowEntity
       objectReference: {fileID: 0}
+    - target: {fileID: 3834912319405929169, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3834912319405929169, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4164018495989340388, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4971807762904333704, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4971807762904333704, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
       value: 
-      objectReference: {fileID: 819498735}
+      objectReference: {fileID: 0}
+    - target: {fileID: 4971807762904333704, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5788395157065581889, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -2156,12 +2222,28 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7752891267632199639, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7752891267632199639, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1177623492}
     - target: {fileID: 7752891267632199639, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: HideEntity
+      objectReference: {fileID: 0}
+    - target: {fileID: 7752891267632199639, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Events_CTRLV.EntityResetHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7752891267632199639, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7752891267632199639, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+      propertyPath: Response.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8368260802882026802, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_Name

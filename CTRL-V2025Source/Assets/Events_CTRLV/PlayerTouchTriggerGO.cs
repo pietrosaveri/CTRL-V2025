@@ -15,7 +15,7 @@ namespace Events_CTRLV
         {
             if (collision.CompareTag("Player"))
             {
-                playerTouchedEventGO?.RaiseEvent(gameObject);
+                playerTouchedEventGO?.RaiseEvent(transform.parent.gameObject);
             }
         }
     }

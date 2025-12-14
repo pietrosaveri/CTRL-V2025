@@ -493,10 +493,10 @@ MonoBehaviour:
       - m_Target: {fileID: 1813803784425604972}
         m_TargetAssemblyTypeName: Events_CTRLV.EntityResetHandler, Assembly-CSharp
         m_MethodName: HideEntity
-        m_Mode: 2
+        m_Mode: 0
         m_Arguments:
-          m_ObjectArgument: {fileID: 4164018495989340388}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -521,10 +521,10 @@ MonoBehaviour:
       - m_Target: {fileID: 1813803784425604972}
         m_TargetAssemblyTypeName: Events_CTRLV.EntityResetHandler, Assembly-CSharp
         m_MethodName: ResetEntity
-        m_Mode: 2
+        m_Mode: 0
         m_Arguments:
-          m_ObjectArgument: {fileID: 4164018495989340388}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -712,10 +712,10 @@ MonoBehaviour:
       - m_Target: {fileID: 2063900185399466515}
         m_TargetAssemblyTypeName: Events_CTRLV.EntityResetHandler, Assembly-CSharp
         m_MethodName: ShowEntity
-        m_Mode: 2
+        m_Mode: 0
         m_Arguments:
-          m_ObjectArgument: {fileID: 6446677846412984816}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -740,10 +740,10 @@ MonoBehaviour:
       - m_Target: {fileID: 2063900185399466515}
         m_TargetAssemblyTypeName: Events_CTRLV.EntityResetHandler, Assembly-CSharp
         m_MethodName: HideEntity
-        m_Mode: 2
+        m_Mode: 0
         m_Arguments:
-          m_ObjectArgument: {fileID: 6446677846412984816}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
