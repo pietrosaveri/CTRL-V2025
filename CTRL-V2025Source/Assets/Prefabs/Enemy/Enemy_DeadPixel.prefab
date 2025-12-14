@@ -216,13 +216,13 @@ GameObject:
   - component: {fileID: 5775923136300289892}
   - component: {fileID: 1644099844995141854}
   - component: {fileID: 3825734208334486935}
-  - component: {fileID: 3619035757043314785}
   - component: {fileID: 3528671270618829502}
   - component: {fileID: 6319153945198347367}
   - component: {fileID: 1935048547499574497}
-  - component: {fileID: 6572969692968536193}
-  - component: {fileID: 613343864731822619}
   - component: {fileID: 1813803784425604972}
+  - component: {fileID: 6719132960481131837}
+  - component: {fileID: 4971807762904333704}
+  - component: {fileID: 986085120017157542}
   m_Layer: 0
   m_Name: DeadPixel
   m_TagString: Untagged
@@ -330,19 +330,6 @@ MonoBehaviour:
   pointA: {fileID: 4883052224200240309}
   pointB: {fileID: 8597193822076885025}
   speed: 2
---- !u!114 &3619035757043314785
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4164018495989340388}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 50e399cf8de4a144c8d3226dd982ba1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerTouchedEvent: {fileID: 11400000, guid: 5060153c379dd96418d6e542eb9759ba, type: 2}
 --- !u!50 &3528671270618829502
 Rigidbody2D:
   serializedVersion: 5
@@ -462,62 +449,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1, y: 1.1}
   m_EdgeRadius: 0
---- !u!114 &6572969692968536193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4164018495989340388}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c34100dafa89bb14186388f5701e770e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  eventChannel: {fileID: 11400000, guid: 5060153c379dd96418d6e542eb9759ba, type: 2}
-  response:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1813803784425604972}
-        m_TargetAssemblyTypeName: Events_CTRLV.EntityResetHandler, Assembly-CSharp
-        m_MethodName: HideEntity
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &613343864731822619
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4164018495989340388}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c34100dafa89bb14186388f5701e770e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  eventChannel: {fileID: 11400000, guid: b97e8e3ece89ce04e893ed5d9a4508a1, type: 2}
-  response:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1813803784425604972}
-        m_TargetAssemblyTypeName: Events_CTRLV.EntityResetHandler, Assembly-CSharp
-        m_MethodName: ResetEntity
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
 --- !u!114 &1813803784425604972
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -530,6 +461,75 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe5cc92cf42725b4fa3b0d2683c2b904, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &6719132960481131837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4164018495989340388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4d66922a3b237e4ca4fe7e678a4e0e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerTouchedEventGO: {fileID: 11400000, guid: cd04f251402e6de4990b6e0049d42dbd, type: 2}
+--- !u!114 &4971807762904333704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4164018495989340388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b538bf41ce6bb7b41a4b1776aa7c19a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Event: {fileID: 11400000, guid: cd04f251402e6de4990b6e0049d42dbd, type: 2}
+  Response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1813803784425604972}
+        m_TargetAssemblyTypeName: Events_CTRLV.EntityResetHandler, Assembly-CSharp
+        m_MethodName: HideEntity
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 4164018495989340388}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &986085120017157542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4164018495989340388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b538bf41ce6bb7b41a4b1776aa7c19a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Event: {fileID: 11400000, guid: 50b60592fb6fa074fa953258a589cde3, type: 2}
+  Response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1813803784425604972}
+        m_TargetAssemblyTypeName: Events_CTRLV.EntityResetHandler, Assembly-CSharp
+        m_MethodName: ResetEntity
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 4164018495989340388}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6446677846412984816
 GameObject:
   m_ObjectHideFlags: 0
@@ -541,10 +541,10 @@ GameObject:
   - component: {fileID: 5559490507242576410}
   - component: {fileID: 5788395157065581889}
   - component: {fileID: 6022809034843785674}
-  - component: {fileID: 6617371005960949672}
   - component: {fileID: 2063900185399466515}
-  - component: {fileID: 5875956867191078420}
-  - component: {fileID: 2112499742637117307}
+  - component: {fileID: 5918461088042843544}
+  - component: {fileID: 3834912319405929169}
+  - component: {fileID: 7752891267632199639}
   m_Layer: 0
   m_Name: PurificationPoint
   m_TagString: Untagged
@@ -668,19 +668,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &6617371005960949672
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6446677846412984816}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 50e399cf8de4a144c8d3226dd982ba1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerTouchedEvent: {fileID: 11400000, guid: b97e8e3ece89ce04e893ed5d9a4508a1, type: 2}
 --- !u!114 &2063900185399466515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -693,7 +680,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe5cc92cf42725b4fa3b0d2683c2b904, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5875956867191078420
+--- !u!114 &5918461088042843544
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -702,26 +689,39 @@ MonoBehaviour:
   m_GameObject: {fileID: 6446677846412984816}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c34100dafa89bb14186388f5701e770e, type: 3}
+  m_Script: {fileID: 11500000, guid: b4d66922a3b237e4ca4fe7e678a4e0e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  eventChannel: {fileID: 11400000, guid: 5060153c379dd96418d6e542eb9759ba, type: 2}
-  response:
+  playerTouchedEventGO: {fileID: 11400000, guid: 50b60592fb6fa074fa953258a589cde3, type: 2}
+--- !u!114 &3834912319405929169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6446677846412984816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b538bf41ce6bb7b41a4b1776aa7c19a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Event: {fileID: 11400000, guid: cd04f251402e6de4990b6e0049d42dbd, type: 2}
+  Response:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2063900185399466515}
         m_TargetAssemblyTypeName: Events_CTRLV.EntityResetHandler, Assembly-CSharp
         m_MethodName: ShowEntity
-        m_Mode: 1
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 6446677846412984816}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &2112499742637117307
+--- !u!114 &7752891267632199639
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -730,20 +730,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 6446677846412984816}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c34100dafa89bb14186388f5701e770e, type: 3}
+  m_Script: {fileID: 11500000, guid: b538bf41ce6bb7b41a4b1776aa7c19a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  eventChannel: {fileID: 11400000, guid: b97e8e3ece89ce04e893ed5d9a4508a1, type: 2}
-  response:
+  Event: {fileID: 11400000, guid: 50b60592fb6fa074fa953258a589cde3, type: 2}
+  Response:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2063900185399466515}
         m_TargetAssemblyTypeName: Events_CTRLV.EntityResetHandler, Assembly-CSharp
         m_MethodName: HideEntity
-        m_Mode: 1
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 6446677846412984816}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 

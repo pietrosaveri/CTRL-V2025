@@ -163,12 +163,12 @@ GameObject:
   - component: {fileID: 2613919234166929343}
   - component: {fileID: 2680657478998868650}
   - component: {fileID: 366074875089439077}
-  - component: {fileID: 1361912223069764765}
   - component: {fileID: 3862358843835376564}
   - component: {fileID: 2326219311310296015}
   - component: {fileID: 1080614293318931503}
-  - component: {fileID: 4414374746176853136}
   - component: {fileID: 8763332606530425052}
+  - component: {fileID: 4358183672858241228}
+  - component: {fileID: 5968822219557062778}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -612,34 +612,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1361912223069764765
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544650614272011804}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c34100dafa89bb14186388f5701e770e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  eventChannel: {fileID: 11400000, guid: 5060153c379dd96418d6e542eb9759ba, type: 2}
-  response:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1080614293318931503}
-        m_TargetAssemblyTypeName: Events_CTRLV.GlitchHandler, Assembly-CSharp
-        m_MethodName: StartGlitch
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &3862358843835376564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -686,34 +658,6 @@ MonoBehaviour:
   maskRect: {fileID: 8125193898175664226}
   glitchDuration: 10
   killPlayerEvent: {fileID: 11400000, guid: eeaf7bfb9aeaa394ebf7faa1f38f1b9b, type: 2}
---- !u!114 &4414374746176853136
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544650614272011804}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c34100dafa89bb14186388f5701e770e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  eventChannel: {fileID: 11400000, guid: b97e8e3ece89ce04e893ed5d9a4508a1, type: 2}
-  response:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1080614293318931503}
-        m_TargetAssemblyTypeName: Events_CTRLV.GlitchHandler, Assembly-CSharp
-        m_MethodName: ResolveGlitch
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &8763332606530425052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -753,6 +697,64 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+--- !u!114 &4358183672858241228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b538bf41ce6bb7b41a4b1776aa7c19a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Event: {fileID: 11400000, guid: cd04f251402e6de4990b6e0049d42dbd, type: 2}
+  target: {fileID: 8368260802882026802, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+  Response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1080614293318931503}
+        m_TargetAssemblyTypeName: Events_CTRLV.GlitchHandler, Assembly-CSharp
+        m_MethodName: StartGlitch
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &5968822219557062778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b538bf41ce6bb7b41a4b1776aa7c19a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Event: {fileID: 11400000, guid: 50b60592fb6fa074fa953258a589cde3, type: 2}
+  target: {fileID: 8368260802882026802, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+  Response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1080614293318931503}
+        m_TargetAssemblyTypeName: Events_CTRLV.GlitchHandler, Assembly-CSharp
+        m_MethodName: ResolveGlitch
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &2381648100390614439
 GameObject:
