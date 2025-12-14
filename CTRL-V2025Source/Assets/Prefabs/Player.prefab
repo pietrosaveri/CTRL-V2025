@@ -429,7 +429,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42cd75fc29d09f3b69aa9e9e6dddf16a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clickCount: 50
+  clickCount: 20
   resetTime: 0.5
   isResetInstant: 0
   onBugRemoved: {fileID: 11400000, guid: 175b4f2a3525f9643ba83ceda6629d0a, type: 2}
