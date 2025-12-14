@@ -6,32 +6,36 @@ namespace Events_CTRLV
     {
         private Vector3 initialPosition;
         private SpriteRenderer sr;
-        private Collider2D col;
+        private Collider2D[] colliders;
 
         void Awake()
         {
             initialPosition = transform.position;
             sr = GetComponent<SpriteRenderer>();
-            col = GetComponent<Collider2D>();
+            colliders = GetComponents<Collider2D>(); // 👈 TUTTI
         }
 
         public void HideEntity(GameObject go)
         {
-            if (go != this.gameObject) return;
+            if (go != transform.parent.gameObject) return;
+
             if (sr) sr.enabled = false;
-            if (col) col.enabled = false;
+            foreach (var c in colliders)
+                if (c) c.enabled = false;
         }
 
         public void ShowEntity(GameObject go)
         {
-            if (go != this.gameObject) return;
+            if (go != transform.parent.gameObject) return;
+
             if (sr) sr.enabled = true;
-            if (col) col.enabled = true;
+            foreach (var c in colliders)
+                if (c) c.enabled = true;
         }
 
         public void ResetEntity(GameObject go)
         {
-            if (go != this.gameObject) return;
+            if (go != transform.parent.gameObject) return;
 
             transform.position = initialPosition;
 
