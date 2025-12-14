@@ -223,7 +223,7 @@ GameObject:
   - component: {fileID: 6719132960481131837}
   - component: {fileID: 4971807762904333704}
   - component: {fileID: 986085120017157542}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: DeadPixel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
