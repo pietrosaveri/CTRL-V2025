@@ -846,6 +846,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4d3b9d45b5befa6c92dbd245847246b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  speechBubbleSprite: {fileID: 0}
   text: This is another test
   displayMode: 0
   triggerRadius: 2
@@ -1352,7 +1353,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Box red
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -1382,13 +1384,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4d3b9d45b5befa6c92dbd245847246b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  speechBubbleSprite: {fileID: 0}
   text: This is a test
   displayMode: 1
   triggerRadius: 2
   playerLayer:
     serializedVersion: 2
     m_Bits: 8
-  typingSpeed: 0.5
+  typingSpeed: 0.02
 --- !u!1 &2016817496
 GameObject:
   m_ObjectHideFlags: 0

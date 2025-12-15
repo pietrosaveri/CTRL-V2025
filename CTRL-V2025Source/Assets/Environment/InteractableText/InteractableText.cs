@@ -12,6 +12,9 @@ namespace Environment.InteractableText
             Instant,
             Typewriter
         }
+        
+        [Header("Visuals")]
+        public Sprite speechBubbleSprite; // Assign your 9-slice bubble sprite in Inspector
 
         [Header("Text")]
         [TextArea(2, 5)]
@@ -23,7 +26,7 @@ namespace Environment.InteractableText
         public LayerMask playerLayer;
 
         [Header("Typing")]
-        public float typingSpeed = 0.04f;
+        public float typingSpeed = 0.02f;
 
         private Canvas canvas;
         private TMP_Text tmpText;
@@ -54,12 +57,12 @@ namespace Environment.InteractableText
         {
             GameObject canvasGO = new GameObject("TextCanvas");
             canvasGO.transform.SetParent(transform);
-            canvasGO.transform.localPosition = Vector3.up * 1.5f;
+            canvasGO.transform.localPosition = Vector3.up * 1.8f; // Slightly above object
+            canvasGO.transform.localScale = Vector3.one * 0.01f;  // World-space scaling
 
             canvas = canvasGO.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvas.scaleFactor = 1f;
-            canvasGO.transform.localScale = Vector3.one * 0.01f;
 
             CanvasScaler scaler = canvasGO.AddComponent<CanvasScaler>();
             scaler.dynamicPixelsPerUnit = 10;
@@ -69,7 +72,16 @@ namespace Environment.InteractableText
             bgGO.transform.SetParent(canvasGO.transform, false);
 
             Image bg = bgGO.AddComponent<Image>();
-            bg.color = new Color(0, 0, 0, 0.7f);
+            if (speechBubbleSprite != null)
+            {
+                bg.sprite = speechBubbleSprite;
+                bg.type = Image.Type.Sliced; // Essential for 9-slice scaling
+                bg.color = Color.white;      // Use white to keep sprite colors intact
+            }
+            else
+            {
+                bg.color = new Color(0, 0, 0, 0.7f); // fallback if no sprite
+            }
 
             // Layout + padding
             VerticalLayoutGroup layout = bgGO.AddComponent<VerticalLayoutGroup>();
@@ -90,14 +102,14 @@ namespace Environment.InteractableText
 
             tmpText = textGO.AddComponent<TextMeshProUGUI>();
             tmpText.fontSize = 36;
-            tmpText.color = Color.white;
+            tmpText.color = Color.white; // Usually black text over white bubble
             tmpText.alignment = TextAlignmentOptions.Center;
             tmpText.enableWordWrapping = true;
             tmpText.text = "";
 
-            // Optional: limit width so long text wraps nicely
+            // Limit width so long text wraps nicely
             RectTransform textRT = textGO.GetComponent<RectTransform>();
-            textRT.sizeDelta = new Vector2(400, 0);
+            textRT.sizeDelta = new Vector2(250, 0); // adjust max width as needed
         }
 
         public void ShowText()
