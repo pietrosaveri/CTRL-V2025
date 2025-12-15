@@ -179,7 +179,7 @@ namespace UI.Scripts
 
             // Collider
             if (dummyObj.TryGetComponent<Collider2D>(out var col))
-                col.isTrigger = true;
+                Destroy(col);
 
             dummyObj.layer = LayerMask.NameToLayer("Undoable");
             dummyObj.transform.position = realObj.transform.position;
