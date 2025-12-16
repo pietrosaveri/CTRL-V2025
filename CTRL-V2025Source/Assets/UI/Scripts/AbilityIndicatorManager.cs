@@ -10,14 +10,8 @@ namespace UI.Scripts
         [SerializeField] private PlayerAbilities playerAbilities;
         [SerializeField] private RamSystem.Ability ability;
         [SerializeField] private PlayerRemoveBug removeBug;
-
-        [SerializeField] private Color availableColor = new Color(255, 255, 255, 255);
-        [SerializeField] private Color unavailableColor = new Color(255, 0, 0, 255);
-
         [SerializeField] private Image enabledImage;
         [SerializeField] private Image disabledImage;
-
-        [SerializeField] private float fillSpeed = 6f;
 
         private void Start()
         {
@@ -30,60 +24,28 @@ namespace UI.Scripts
 
         private void Update()
         {
-            // Shows or hides the element based on whether the current ability is enabled for this level
+            // Show / hide entire indicator based on level availability
             if (CanUseAbility())
                 Show();
             else
                 Hide();
 
-            
+            // If abilities are globally enabled
             if (playerAbilities.enabled)
             {
-                // Abilities usable
-                enabledImage.color = availableColor;
-                disabledImage.color = availableColor;
-                
                 bool canPerform = playerAbilities.CanPerform(ability);
 
-                // Target values
-                float enabledTarget = canPerform ? 1f : 0f;
-                float disabledTarget = canPerform ? 0f : 1f;
-
-                // Smooth animation
-                enabledImage.fillAmount = Mathf.Lerp(
-                    enabledImage.fillAmount,
-                    enabledTarget,
-                    Time.deltaTime * fillSpeed
-                );
-
-                disabledImage.fillAmount = Mathf.Lerp(
-                    disabledImage.fillAmount,
-                    disabledTarget,
-                    Time.deltaTime * fillSpeed
-                );
+                enabledImage.gameObject.SetActive(canPerform);
+                disabledImage.gameObject.SetActive(!canPerform);
             }
             else
             {
-                // Abilities blocked (e.g. a Bug)
-                enabledImage.color = unavailableColor;
-                disabledImage.color = unavailableColor;
-
-                var spamProgress = removeBug.GetProgress();
-                
-                // Smooth animation
-                enabledImage.fillAmount = Mathf.Lerp(
-                    enabledImage.fillAmount,
-                    1 - spamProgress,
-                    Time.deltaTime * fillSpeed
-                );
-
-                disabledImage.fillAmount = Mathf.Lerp(
-                    disabledImage.fillAmount,
-                    spamProgress,
-                    Time.deltaTime * fillSpeed
-                );
+                // Abilities blocked (e.g. Bug state)
+                enabledImage.gameObject.SetActive(false);
+                disabledImage.gameObject.SetActive(true);
             }
         }
+
 
         private bool CanUseAbility()
         {
