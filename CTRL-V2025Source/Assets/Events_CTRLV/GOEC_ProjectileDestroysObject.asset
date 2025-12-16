@@ -9,6 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 619b6a827420aca43a9610cd2e18c1ce, type: 3}
-  m_Name: EC_RemoveBug
+  m_Script: {fileID: 11500000, guid: 9ae95514ad95c224db823377f168e8a4, type: 3}
+  m_Name: GOEC_ProjectileDestroysObject
   m_EditorClassIdentifier: 
