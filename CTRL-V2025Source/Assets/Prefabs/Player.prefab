@@ -169,6 +169,7 @@ GameObject:
   - component: {fileID: 5968822219557062778}
   - component: {fileID: 7170479480254056998}
   - component: {fileID: 8657002607042959741}
+  - component: {fileID: 6689047159197359644}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -762,6 +763,34 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+--- !u!114 &6689047159197359644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b538bf41ce6bb7b41a4b1776aa7c19a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Event: {fileID: 11400000, guid: bfe43e9a8f649484fa1b7ceb33adb3c1, type: 2}
+  Response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5193704532476807892}
+        m_TargetAssemblyTypeName: ActionController.Scripts.ClipboardSystem, Assembly-CSharp
+        m_MethodName: AddToUndoStack
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &2381648100390614439
 GameObject:
