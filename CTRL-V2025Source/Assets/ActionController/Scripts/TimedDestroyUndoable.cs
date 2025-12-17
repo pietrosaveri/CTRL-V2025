@@ -5,13 +5,34 @@ public class TimedDestroyUndoable : MonoBehaviour
 {
     private Coroutine destroyCoroutine;
     private float duration;
+    
+        private Animator animator;
+    
+        private static readonly int StartConsume = Animator.StringToHash("StartConsume");
+        private static readonly int StopConsume  = Animator.StringToHash("StopConsume");
 
-    public void StartTimer(float time)
+          private void Awake()
+          {
+              animator = GetComponentInChildren<Animator>();
+          }
+  
+        
+public void StartTimer(float time)
+{
+    duration = time;
+
+    // fermiamo solo la coroutine, NON l'animazione
+    if (destroyCoroutine != null)
     {
-        duration = time;
-        StopTimer();
-        destroyCoroutine = StartCoroutine(DestroyRoutine());
+        StopCoroutine(destroyCoroutine);
+        destroyCoroutine = null;
     }
+
+    if (animator)
+        animator.SetTrigger(StartConsume);
+
+    destroyCoroutine = StartCoroutine(DestroyRoutine());
+}
 
     public void ResetTimer()
     {
@@ -30,6 +51,9 @@ public class TimedDestroyUndoable : MonoBehaviour
             StopCoroutine(destroyCoroutine);
             destroyCoroutine = null;
         }
+        
+        if (animator) 
+            animator.SetTrigger(StopConsume);
     }
 
     private IEnumerator DestroyRoutine()
