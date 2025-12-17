@@ -46,7 +46,9 @@ public class PreviewEffect : MonoBehaviour
 
         _auraRenderer = _auraObject.GetComponent<SpriteRenderer>();
         if (_auraRenderer == null) _auraRenderer = _auraObject.AddComponent<SpriteRenderer>();
-        _auraRenderer.sprite = _mainRenderer.sprite;
+        
+        UpdateSprite(); // Use the new method
+        
         _auraRenderer.color = auraColor;
         _auraRenderer.sortingLayerID = _mainRenderer.sortingLayerID;
         _auraRenderer.sortingOrder = _mainRenderer.sortingOrder + auraSortingOffset;
@@ -55,10 +57,31 @@ public class PreviewEffect : MonoBehaviour
         _auraObject.SetActive(false);
     }
 
+    void LateUpdate()
+    {
+        // Continuously sync the sprite from the main renderer
+        if (_mainRenderer != null && _auraRenderer != null)
+        {
+            if (_auraRenderer.sprite != _mainRenderer.sprite)
+            {
+                UpdateSprite();
+            }
+        }
+    }
+
     void OnDestroy()
     {
         if (_auraObject != null)
             Destroy(_auraObject);
+    }
+
+    // Update the aura sprite from the main renderer
+    private void UpdateSprite()
+    {
+        if (_mainRenderer != null && _auraRenderer != null)
+        {
+            _auraRenderer.sprite = _mainRenderer.sprite;
+        }
     }
 
     // Optional API for dynamic control
