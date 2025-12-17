@@ -3,36 +3,45 @@ using System.Collections;
 
 public class TimedDestroyUndoable : MonoBehaviour
 {
+    [SerializeField] private Material hologramMaterial;
+
+    private SpriteRenderer spriteRenderer;
+    private Material runtimeMat;
+
     private Coroutine destroyCoroutine;
     private float duration;
-    
-        private Animator animator;
-    
-        private static readonly int StartConsume = Animator.StringToHash("StartConsume");
-        private static readonly int StopConsume  = Animator.StringToHash("StopConsume");
 
-          private void Awake()
-          {
-              animator = GetComponentInChildren<Animator>();
-          }
-  
-        
-public void StartTimer(float time)
-{
-    duration = time;
-
-    // fermiamo solo la coroutine, NON l'animazione
-    if (destroyCoroutine != null)
+    private void Awake()
     {
-        StopCoroutine(destroyCoroutine);
-        destroyCoroutine = null;
+        hologramMaterial = new Material(Resources.Load<Material>("Holographic"));
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
-    if (animator)
-        animator.SetTrigger(StartConsume);
+    // 🔹 CHIAMALA OGNI VOLTA CHE FAI PASTE / UNDO
+    private void ApplyHologram()
+    {
+        if (spriteRenderer == null || hologramMaterial == null)
+            return;
 
-    destroyCoroutine = StartCoroutine(DestroyRoutine());
-}
+        // Materiale unico per questa istanza
+        runtimeMat = Instantiate(hologramMaterial);
+        spriteRenderer.material = runtimeMat;
+
+        // Reset parametri shader
+        runtimeMat.SetFloat("_Alpha", 1f);
+    }
+
+    public void StartTimer(float time)
+    {
+        duration = time;
+
+        ApplyHologram(); // 👈 FONDAMENTALE
+
+        if (destroyCoroutine != null)
+            StopCoroutine(destroyCoroutine);
+
+        destroyCoroutine = StartCoroutine(DestroyRoutine());
+    }
 
     public void ResetTimer()
     {
@@ -41,24 +50,31 @@ public void StartTimer(float time)
 
     public void CancelDestroy()
     {
-        StopTimer();
-    }
-
-    private void StopTimer()
-    {
         if (destroyCoroutine != null)
         {
             StopCoroutine(destroyCoroutine);
             destroyCoroutine = null;
         }
-        
-        if (animator) 
-            animator.SetTrigger(StopConsume);
+
+        if (runtimeMat != null)
+            runtimeMat.SetFloat("_Alpha", 1f);
     }
 
     private IEnumerator DestroyRoutine()
     {
-        yield return new WaitForSeconds(duration);
+        float t = 0f;
+
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            float alpha = 1f - (t / duration);
+
+            if (runtimeMat != null)
+                runtimeMat.SetFloat("_Alpha", alpha);
+
+            yield return null;
+        }
+
         Destroy(gameObject);
     }
 }
