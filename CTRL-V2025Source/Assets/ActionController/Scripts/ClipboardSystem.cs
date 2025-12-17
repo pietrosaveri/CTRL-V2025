@@ -294,7 +294,6 @@ namespace ActionController.Scripts
             else if (undoData.actionType == UndoData.ActionType.Restored)
             {
                 undoData.obj.SetActive(!undoData.obj.activeInHierarchy);
-                undoData.obj.GetComponent<BoxCollider2D>().isTrigger = true;
             }
             
             // Add Undo cost to RAM
