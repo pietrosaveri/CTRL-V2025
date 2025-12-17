@@ -6,7 +6,7 @@ Shader "Custom/SpriteHologram"
         _Color ("Tint Color", Color) = (0,1,1,1)
         _Alpha ("Alpha", Range(0,1)) = 1
         _NoiseTex ("Noise Texture", 2D) = "white" {}
-        _NoiseStrength ("Noise Strength", Range(0,0.3)) = 0.1
+        _NoiseStrength ("Noise Strength", Range(0,0.3)) = 0.3
     }
     SubShader
     {
