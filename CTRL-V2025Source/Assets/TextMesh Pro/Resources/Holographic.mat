@@ -46,8 +46,19 @@ Material:
     m_Ints: []
     m_Floats:
     - _Alpha: 1
+    - _Brightness: 1.2
+    - _ColorBlend: 0
+    - _DistortionAmount: 0.015
+    - _EdgeGlow: 0.8
+    - _EdgeThickness: 0.15
     - _EnableExternalAlpha: 0
+    - _FlickerAmount: 0.15
+    - _FlickerSpeed: 8
+    - _GlitchSpeed: 3
     - _NoiseStrength: 0.3
+    - _ScanlineFrequency: 200
+    - _ScanlineIntensity: 0.3
+    - _ScanlineSpeed: 1
     - _ZWrite: 0
     m_Colors:
     - _Color: {r: 0.3480331, g: 0.6934234, b: 0.745283, a: 1}
