@@ -39,22 +39,45 @@ namespace GameSettings
         }
 
         // Dictionary to store key bindings
-        private readonly Dictionary<PlayerAction, KeyCode> defaultBindings = new Dictionary<PlayerAction, KeyCode>()
-        {
-            { PlayerAction.Jump, KeyCode.Space },
-            { PlayerAction.Ctrl, KeyCode.LeftControl },
-            { PlayerAction.CtrlAlternative, KeyCode.LeftCommand },
-            { PlayerAction.MoveRight, KeyCode.RightArrow },
-            { PlayerAction.MoveLeft, KeyCode.LeftArrow },
-            { PlayerAction.LookUp, KeyCode.UpArrow },
-            { PlayerAction.LookDown, KeyCode.DownArrow },
-            { PlayerAction.Copy, KeyCode.C },
-            { PlayerAction.Paste, KeyCode.V },
-            { PlayerAction.Cut, KeyCode.X },
-            { PlayerAction.Undo, KeyCode.Z },
-            { PlayerAction.FixBug, KeyCode.F },
-            { PlayerAction.Reset, KeyCode.R }
-        };
+        private readonly Dictionary<PlayerAction, KeyCode> defaultBindings =
+#if UNITY_WEBGL
+            // Web version's default Key Bindings
+            new Dictionary<PlayerAction, KeyCode>()
+            {
+                { PlayerAction.Jump, KeyCode.Space },
+                { PlayerAction.Ctrl, KeyCode.LeftShift },
+                { PlayerAction.CtrlAlternative, KeyCode.RightShift },
+                { PlayerAction.MoveRight, KeyCode.RightArrow },
+                { PlayerAction.MoveLeft, KeyCode.LeftArrow },
+                { PlayerAction.LookUp, KeyCode.UpArrow },
+                { PlayerAction.LookDown, KeyCode.DownArrow },
+                { PlayerAction.Copy, KeyCode.C },
+                { PlayerAction.Paste, KeyCode.V },
+                { PlayerAction.Cut, KeyCode.X },
+                { PlayerAction.Undo, KeyCode.Z },
+                { PlayerAction.FixBug, KeyCode.F },
+                { PlayerAction.Reset, KeyCode.R }
+            };
+#else
+            // Other versions' default Key Bindings
+            new Dictionary<PlayerAction, KeyCode>()
+            {
+                { PlayerAction.Jump, KeyCode.Space },
+                { PlayerAction.Ctrl, KeyCode.LeftControl },
+                { PlayerAction.CtrlAlternative, KeyCode.LeftCommand },
+                { PlayerAction.MoveRight, KeyCode.RightArrow },
+                { PlayerAction.MoveLeft, KeyCode.LeftArrow },
+                { PlayerAction.LookUp, KeyCode.UpArrow },
+                { PlayerAction.LookDown, KeyCode.DownArrow },
+                { PlayerAction.Copy, KeyCode.C },
+                { PlayerAction.Paste, KeyCode.V },
+                { PlayerAction.Cut, KeyCode.X },
+                { PlayerAction.Undo, KeyCode.Z },
+                { PlayerAction.FixBug, KeyCode.F },
+                { PlayerAction.Reset, KeyCode.R }
+            };
+#endif
+
 
         private Dictionary<PlayerAction, KeyCode> keyBindings;
 
