@@ -1,3 +1,4 @@
+using ActionController.Scripts;
 using GameSettings;
 using UnityEngine;
 
@@ -8,6 +9,14 @@ namespace UI.Scripts
     {
         private CanvasGroup canvasGroup;
 
+        [SerializeField] private PlayerAbilities playerAbilities;
+
+        private void Start()
+        {
+            if (!playerAbilities)
+                playerAbilities = FindFirstObjectByType<PlayerAbilities>();
+        }
+        
         private void Awake()
         {
             canvasGroup = GetComponent<CanvasGroup>();
@@ -15,9 +24,7 @@ namespace UI.Scripts
 
         private void Update()
         {
-            bool isCtrlHeld =
-                Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Ctrl)) ||
-                Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.CtrlAlternative));
+            bool isCtrlHeld = playerAbilities.ShowCtrlOverlay;
 
             canvasGroup.alpha = isCtrlHeld ? 1f : 0f;
         }

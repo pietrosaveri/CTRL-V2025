@@ -42,9 +42,8 @@ namespace UI.Scripts
         private void Update()
         {
             if (PauseManager.IsPaused) return;
-            
-            bool ctrlHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Ctrl)) 
-                            || Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.CtrlAlternative));
+
+            bool ctrlHeld = playerAbilities.ShowCtrlOverlay;
 
             if (
                 playerAbilities && 

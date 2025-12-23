@@ -29,6 +29,8 @@ namespace TarodevController
         private LayerMask _raycastMask; // Avoid collisions with these layers
         
         [SerializeField] private PauseManager pauseManager;
+
+        [SerializeField] private PlayerAbilities playerAbilities;
         // *********************************************************************************************************************
         
         #region Interface
@@ -48,6 +50,9 @@ namespace TarodevController
 
             if (!pauseManager)
                 pauseManager = FindFirstObjectByType<PauseManager>();
+            
+            if (!playerAbilities)
+                playerAbilities = FindFirstObjectByType<PlayerAbilities>();
         }
 
         private void Awake()
