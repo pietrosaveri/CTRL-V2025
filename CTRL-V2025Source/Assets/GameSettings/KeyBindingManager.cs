@@ -37,6 +37,9 @@ namespace GameSettings
                 return _instance;
             }
         }
+        
+        // A boolean flag indicating whether the CTRL/CMD/SHIFT button is set to TOGGLE MODE
+        public bool isCtrlToggle = false;
 
         // Dictionary to store key bindings
         private readonly Dictionary<PlayerAction, KeyCode> defaultBindings =
