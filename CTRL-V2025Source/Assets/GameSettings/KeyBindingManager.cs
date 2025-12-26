@@ -43,6 +43,9 @@ namespace GameSettings
         
         // A boolean flag indicating whether the UP movement button should trigger JUMP
         public bool jumpWithUp = false;
+        
+        // A boolean showing if the Meta button is Shift or Ctrl (true if Shift)
+        public bool isShiftSetAsMeta { get; private set; }
 
         // Dictionary to store key bindings
         private readonly Dictionary<PlayerAction, KeyCode> defaultBindings =
@@ -98,6 +101,8 @@ namespace GameSettings
                 keyBindings = new Dictionary<PlayerAction, KeyCode>(defaultBindings);
 
                 LoadKeyBindings();
+
+                isShiftSetAsMeta = keyBindings[PlayerAction.Ctrl] == KeyCode.LeftControl;
             }
             else if (_instance != this)
             {
@@ -159,6 +164,57 @@ namespace GameSettings
             foreach (var kvp in keyBindings)
                 PlayerPrefs.SetString(kvp.Key + "Key", kvp.Value.ToString());
             PlayerPrefs.Save();
+        }
+
+        /// An enum of all possible presets for movement controls
+        public enum MovementPresets
+        {
+            WASD, IJKL, arrows
+        }
+
+        /// Sets the movement controls to the ones
+        /// associated to the mode passed as parameter
+        public void SetMovementMode(MovementPresets preset)
+        {
+            switch (preset)
+            {
+                case MovementPresets.WASD:
+                    keyBindings[PlayerAction.LookUp] = KeyCode.W;
+                    keyBindings[PlayerAction.MoveLeft] = KeyCode.A;
+                    keyBindings[PlayerAction.LookDown] = KeyCode.S;
+                    keyBindings[PlayerAction.MoveRight] = KeyCode.D;
+                    break;
+                case MovementPresets.IJKL:
+                    keyBindings[PlayerAction.LookUp] = KeyCode.I;
+                    keyBindings[PlayerAction.MoveLeft] = KeyCode.J;
+                    keyBindings[PlayerAction.LookDown] = KeyCode.K;
+                    keyBindings[PlayerAction.MoveRight] = KeyCode.L;
+                    break;
+                case MovementPresets.arrows:
+                    keyBindings[PlayerAction.LookUp] = KeyCode.UpArrow;
+                    keyBindings[PlayerAction.MoveLeft] = KeyCode.LeftArrow;
+                    keyBindings[PlayerAction.LookDown] = KeyCode.DownArrow;
+                    keyBindings[PlayerAction.MoveRight] = KeyCode.RightArrow;
+                    break;
+            }
+        }
+        
+        // Sets Shift (L and R) as Meta buttons instead of CTRL and CMD
+        public void SetShiftAsMetaButton()
+        {
+            keyBindings[PlayerAction.Ctrl] = KeyCode.LeftShift;
+            keyBindings[PlayerAction.CtrlAlternative] = KeyCode.RightShift;
+
+            isShiftSetAsMeta = true;
+        }
+        
+        // Sets Ctrl and Cmd as the Meta buttons
+        public void SetCtrlCmdAsMetaButton()
+        {
+            keyBindings[PlayerAction.Ctrl] = KeyCode.LeftControl;
+            keyBindings[PlayerAction.CtrlAlternative] = KeyCode.LeftCommand;
+
+            isShiftSetAsMeta = false;
         }
     }
 }
