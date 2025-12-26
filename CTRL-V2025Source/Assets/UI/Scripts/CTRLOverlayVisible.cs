@@ -1,32 +1,45 @@
 using ActionController.Scripts;
-using GameSettings;
 using UnityEngine;
 
 namespace UI.Scripts
 {
-    [RequireComponent(typeof(CanvasGroup))]
     public class CTRLOverlayVisible : MonoBehaviour
     {
-        private CanvasGroup canvasGroup;
+        [SerializeField] private ScreenOverlayFade overlayFade;
+        private PlayerAbilities playerAbilities;
 
-        [SerializeField] private PlayerAbilities playerAbilities;
+        private bool isVisible;
+
+        private void Awake()
+        {
+            if (!overlayFade)
+                overlayFade = GetComponentInChildren<ScreenOverlayFade>();
+        }
 
         private void Start()
         {
             if (!playerAbilities)
                 playerAbilities = FindFirstObjectByType<PlayerAbilities>();
-        }
-        
-        private void Awake()
-        {
-            canvasGroup = GetComponent<CanvasGroup>();
+
+            isVisible = false;
         }
 
         private void Update()
         {
-            bool isCtrlHeld = playerAbilities.ShowCtrlOverlay;
+            if (!playerAbilities || !overlayFade)
+                return;
 
-            canvasGroup.alpha = isCtrlHeld ? 1f : 0f;
+            bool shouldBeVisible = playerAbilities.ShowCtrlOverlay;
+
+            if (shouldBeVisible == isVisible)
+                return;
+
+            if (shouldBeVisible)
+                overlayFade.FadeIn();
+            else
+                overlayFade.FadeOut();
+
+            isVisible = shouldBeVisible;
         }
     }
 }
