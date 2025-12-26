@@ -40,6 +40,9 @@ namespace GameSettings
         
         // A boolean flag indicating whether the CTRL/CMD/SHIFT button is set to TOGGLE MODE
         public bool isCtrlToggle = false;
+        
+        // A boolean flag indicating whether the UP movement button should trigger JUMP
+        public bool jumpWithUp = false;
 
         // Dictionary to store key bindings
         private readonly Dictionary<PlayerAction, KeyCode> defaultBindings =
