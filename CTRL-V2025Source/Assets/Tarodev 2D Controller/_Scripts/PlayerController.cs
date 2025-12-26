@@ -79,6 +79,42 @@ namespace TarodevController
             _time += Time.deltaTime;
             GatherInput();
         }
+        
+        private float _prevVerticalAxis; // make sure this is defined at class level
+        
+        private (bool jumpDown, bool jumpHeld) GetJumpInput()
+        {
+            bool jumpDown = false;
+            bool jumpHeld = false;
+
+            if (!KeyBindingsManager.Instance.jumpWithUp)
+            {
+                jumpDown = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump));
+                jumpHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump));
+            }
+            else
+            {
+                float verticalAxis = Input.GetAxisRaw("Vertical");
+
+                jumpDown = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)) 
+                           || Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.LookUp));
+
+                jumpHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)) 
+                           || Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.LookUp));
+
+                const float axisThreshold = 0.5f;
+                bool jumpAxisDown = verticalAxis > axisThreshold && _prevVerticalAxis <= axisThreshold;
+                bool jumpAxisHeld = verticalAxis > axisThreshold;
+
+                jumpDown = jumpDown || jumpAxisDown;
+                jumpHeld = jumpHeld || jumpAxisHeld;
+
+                _prevVerticalAxis = verticalAxis;
+            }
+
+            return (jumpDown, jumpHeld);
+        }
+
 
         private Vector2 getMovementInput()
         {
@@ -117,9 +153,13 @@ namespace TarodevController
         {
             _frameInput = new FrameInput
             {
-                JumpDown = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)),
-                JumpHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)),
-
+                //JumpDown = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)),
+                //JumpHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)),
+                
+                // *** CUSTOM JUMP HANDLING ***
+                JumpDown = GetJumpInput().jumpDown,
+                JumpHeld = GetJumpInput().jumpHeld,
+                
                 // *** CUSTOM MOVEMENT HANDLING ***
                 Move = getMovementInput()
                 
