@@ -6,6 +6,9 @@ namespace Events_CTRLV
 {
     public class PlayerDeathHandler : MonoBehaviour
     {
+        [Header("Additive GameOver Scene Name")]
+        [SerializeField] private string gameOverSceneName = "GameOverUI";
+
         private void Start()
         {
             // Restore position if a checkpoint is active
@@ -18,13 +21,16 @@ namespace Events_CTRLV
         public void TriggerDeath()
         {
             Debug.Log("Player death triggered.");
-            RestartLevel();
+            ShowGameOverUI();
         }
 
-        private void RestartLevel()
+        private void ShowGameOverUI()
         {
-            Scene currentScene = SceneManager.GetActiveScene();
-            SceneManager.LoadScene(currentScene.name);
+            // Freeze the game
+            Time.timeScale = 0f;
+
+            // Load the additive GameOver scene
+            SceneManager.LoadScene(gameOverSceneName, LoadSceneMode.Additive);
         }
     }
 }
