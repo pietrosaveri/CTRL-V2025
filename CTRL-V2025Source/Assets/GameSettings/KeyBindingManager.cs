@@ -46,6 +46,9 @@ namespace GameSettings
         
         // A boolean showing if the Meta button is Shift or Ctrl (true if Shift)
         public bool isShiftSetAsMeta { get; private set; }
+        
+        // The current Movement preset used
+        public MovementPresets currentMovementPreset { get; private set; }
 
         // Dictionary to store key bindings
         private readonly Dictionary<PlayerAction, KeyCode> defaultBindings =
@@ -103,6 +106,13 @@ namespace GameSettings
                 LoadKeyBindings();
 
                 isShiftSetAsMeta = keyBindings[PlayerAction.Ctrl] == KeyCode.LeftShift;
+                
+                switch (keyBindings[PlayerAction.LookUp])
+                {
+                    case KeyCode.W: currentMovementPreset = MovementPresets.WASD; break;
+                    case KeyCode.I: currentMovementPreset = MovementPresets.IJKL; break;
+                    case KeyCode.UpArrow: currentMovementPreset = MovementPresets.arrows; break;
+                } 
             }
             else if (_instance != this)
             {
@@ -183,18 +193,21 @@ namespace GameSettings
                     keyBindings[PlayerAction.MoveLeft] = KeyCode.A;
                     keyBindings[PlayerAction.LookDown] = KeyCode.S;
                     keyBindings[PlayerAction.MoveRight] = KeyCode.D;
+                    currentMovementPreset = MovementPresets.WASD;
                     break;
                 case MovementPresets.IJKL:
                     keyBindings[PlayerAction.LookUp] = KeyCode.I;
                     keyBindings[PlayerAction.MoveLeft] = KeyCode.J;
                     keyBindings[PlayerAction.LookDown] = KeyCode.K;
                     keyBindings[PlayerAction.MoveRight] = KeyCode.L;
+                    currentMovementPreset = MovementPresets.IJKL;
                     break;
                 case MovementPresets.arrows:
                     keyBindings[PlayerAction.LookUp] = KeyCode.UpArrow;
                     keyBindings[PlayerAction.MoveLeft] = KeyCode.LeftArrow;
                     keyBindings[PlayerAction.LookDown] = KeyCode.DownArrow;
                     keyBindings[PlayerAction.MoveRight] = KeyCode.RightArrow;
+                    currentMovementPreset = MovementPresets.arrows;
                     break;
             }
         }
