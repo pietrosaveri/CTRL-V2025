@@ -102,7 +102,7 @@ namespace GameSettings
 
                 LoadKeyBindings();
 
-                isShiftSetAsMeta = keyBindings[PlayerAction.Ctrl] == KeyCode.LeftControl;
+                isShiftSetAsMeta = keyBindings[PlayerAction.Ctrl] == KeyCode.LeftShift;
             }
             else if (_instance != this)
             {
