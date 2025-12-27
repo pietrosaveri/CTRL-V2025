@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/UI/TitleScreen.unity
     guid: 1c36e4289923e321f86dd9bef9257987
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/UI/ControlsSettingsScene.unity
     guid: 25b0f54659952db5e9cc2c055e03f2ea
   - enabled: 1
@@ -44,6 +44,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/SkeletonMenuSystem-20251201/SkeletonMenuSystem-20251201/Assets/GameManagement/DataManager/SpreadSheetManager/Scenes/GoogleFormTestScene.unity
     guid: c282676ac2f1e4e36bbe473d15de12ab
+  - enabled: 1
+    path: Assets/Scenes/UI/GameOverScene.unity
+    guid: 7c157e80c8745391e8ebb0cc85e57e0f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
