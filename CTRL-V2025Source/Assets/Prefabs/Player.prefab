@@ -211,6 +211,7 @@ MonoBehaviour:
   _frameVelocity: {x: 0, y: 0}
   ramSystem: {fileID: 7581463029409313518}
   pauseManager: {fileID: 0}
+  playerAbilities: {fileID: 0}
 --- !u!114 &4585781665682239449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -405,6 +406,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ee0e84744031b418c107f436e5834c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gameOverSceneName: GameOverScene
 --- !u!114 &4255207835463836841
 MonoBehaviour:
   m_ObjectHideFlags: 0
