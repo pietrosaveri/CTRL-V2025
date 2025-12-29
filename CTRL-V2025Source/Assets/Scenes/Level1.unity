@@ -224,6 +224,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 291590521958853438, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_Name
+      value: ConnectorClipRam
+      objectReference: {fileID: 0}
     - target: {fileID: 2445827698326091558, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: removeBug
       value: 
