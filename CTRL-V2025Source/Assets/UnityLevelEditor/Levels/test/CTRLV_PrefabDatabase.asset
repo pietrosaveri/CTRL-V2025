@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb452366c29c4c9994ae7355653b8e3, type: 3}
+  m_Name: CTRLV_PrefabDatabase
+  m_EditorClassIdentifier: 
+  entries:
+  - id: Player
+    prefab: {fileID: 1544650614272011804, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+    category: Uncategorized
+    description: 
+  - id: Enemy_Bug
+    prefab: {fileID: 7252953935993271985, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
+    category: Enemy
+    description: 
+  - id: Enemy_DeadPixel
+    prefab: {fileID: 8368260802882026802, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
+    category: Enemy
+    description: 
+  - id: Enemy_Virus
+    prefab: {fileID: 4843684046361629384, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
+    category: Enemy
+    description: 
+  - id: ListEnemy
+    prefab: {fileID: 783298691651426485, guid: c03114ed2106255469a0c37d7c32e7e4, type: 3}
+    category: Enemy
+    description: 
+  - id: Projectile
+    prefab: {fileID: 198850249897869463, guid: 7775099be98208643858c52693364248, type: 3}
+    category: Enemy
+    description: 
+  - id: Trojan
+    prefab: {fileID: 9075513307197966011, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+    category: Enemy
+    description: 
+  - id: Capacitor
+    prefab: {fileID: 1846386428669835502, guid: edfc3e066e89b4025a0319b2b2ac1939, type: 3}
+    category: Environment
+    description: 
+  - id: Checkpoint
+    prefab: {fileID: 5096025982264872401, guid: 4145cef54080d4d499d5b60df5384d28, type: 3}
+    category: Environment
+    description: 
+  - id: FallingPlatform
+    prefab: {fileID: 1126567271179266962, guid: 984ab51dfce6f754eaf32a8793a6b792, type: 3}
+    category: Environment
+    description: 
+  - id: Fan
+    prefab: {fileID: 1581901416420225495, guid: 110213649f233e3479e501318af55a29, type: 3}
+    category: Environment
+    description: 
+  - id: FinishLevel
+    prefab: {fileID: 1377810349818181260, guid: 92527a5e0fa91dad2a5194803c52e0fc, type: 3}
+    category: Environment
+    description: 
+  - id: Firewall
+    prefab: {fileID: 7738793560647911074, guid: b8e012e5326c6448194ed56d670a507f, type: 3}
+    category: Environment
+    description: 
+  - id: Laser
+    prefab: {fileID: 3686032724085774327, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
+    category: Environment
+    description: 
+  - id: NoPasteZone
+    prefab: {fileID: 2800047136216791656, guid: f0c11f1ae91adc045a7f3f1b02e24d00, type: 3}
+    category: Environment
+    description: 
+  - id: ResetClipboardWall
+    prefab: {fileID: 7738793560647911074, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
+    category: Environment
+    description: 
+  - id: Spikes
+    prefab: {fileID: 906799964024590513, guid: 53397654da2c24068923174b9303181a, type: 3}
+    category: Environment
+    description: 
+  - id: Rope
+    prefab: {fileID: 9024092945261118714, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
+    category: Environment
+    description: 
+  - id: Explosion
+    prefab: {fileID: 6851198333491374096, guid: 2da199b900787a8468b9dcc5b59c8abb, type: 3}
+    category: Effects
+    description: 
+  - id: BoxBlue
+    prefab: {fileID: 1026458861188689841, guid: d7c5e70f0eb742e4cacbb11830d43352, type: 3}
+    category: Props
+    description: 
+  - id: BoxRed
+    prefab: {fileID: 8870726140969613938, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+    category: Props
+    description: 
+  - id: MainCinecamera
+    prefab: {fileID: 8624616023005042801, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+    category: Camera
+    description: 
+  - id: MainCamera
+    prefab: {fileID: 3355909901134392797, guid: 84ef58b8d91fe534bbd36ddc3b04b79e, type: 3}
+    category: Camera
+    description: 
+  - id: BackgroundTilemap
+    prefab: {fileID: 6784601295624687790, guid: 5c4c1101f2bfbbb45a0f4d752cd4c389, type: 3}
+    category: Tilemap
+    description: 
+  - id: LevelTilemap
+    prefab: {fileID: 5489744114919159451, guid: e9259b745cc3b4c469ff4e51ca893d43, type: 3}
+    category: Tilemap
+    description: 

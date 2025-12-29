@@ -1,0 +1,16 @@
+{
+    "name": "UnityLevelEditor",
+    "rootNamespace": "UnityLevelEditor",
+    "references": [
+        "Unity.2D.Tilemap.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

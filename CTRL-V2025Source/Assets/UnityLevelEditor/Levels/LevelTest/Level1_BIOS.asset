@@ -1,0 +1,1222 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 045b0dd265d484032bebaffa7db4ecec, type: 3}
+  m_Name: Level1_BIOS
+  m_EditorClassIdentifier: 
+  levelId: level_01_bios
+  levelName: 'Level 1: BIOS - System Boot'
+  description: "Welcome to CTRL-V! Navigate through the BIOS boot sequence.\n\nLearn
+    the basics:\n\u2022 Movement and jumping\n\u2022 CTRL-C (Copy) - Copy objects
+    to your clipboard\n\u2022 CTRL-V (Paste) - Place copied objects\n\u2022 Use Ropes
+    to climb\n\u2022 Use Fans to boost upward\n\u2022 Avoid Bugs (they disable your
+    abilities!)\n\u2022 Avoid Viruses (instant death!)"
+  playerSpawn:
+    hasCustomSpawn: 1
+    spawnPosition: {x: -12, y: 3, z: 0}
+    spawnRotation: {x: 0, y: 0, z: 0}
+    facingRight: 1
+    playerTag: Player
+    playerObjectName: Player
+  cameraConfig:
+    useBounds: 1
+    boundsMin: {x: -18, y: -15}
+    boundsMax: {x: 830, y: 40}
+    setOrthographicSize: 0
+    orthographicSize: 14.28
+    initialPosition: {x: 0, y: 0, z: 0}
+    followPlayer: 1
+    cameraTag: MainCamera
+    confinerObjectName: Camera Confiner
+    confinerOffset: {x: 0, y: 0}
+  tilemapLayers:
+  - tilemapId: Ground
+    displayName: Ground
+    sortingLayerName: Default
+    sortingOrder: 0
+    tiles: []
+  - tilemapId: Background
+    displayName: Background
+    sortingLayerName: Background
+    sortingOrder: -10
+    tiles: []
+  platforms:
+  - startPosition: {x: -15, y: 0}
+    width: 25
+    height: 3
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 12, y: 0}
+    width: 10
+    height: 3
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 25, y: 0}
+    width: 12
+    height: 3
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 38, y: 2}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 48, y: 4}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 55, y: 2}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 58, y: 0}
+    width: 8
+    height: 3
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 65, y: 0}
+    width: 25
+    height: 3
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 92, y: 0}
+    width: 15
+    height: 3
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 110, y: 2}
+    width: 12
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 125, y: 0}
+    width: 12
+    height: 3
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 128, y: 4}
+    width: 6
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 136, y: 7}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 145, y: 4}
+    width: 12
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 158, y: 4}
+    width: 12
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 180, y: 4}
+    width: 12
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 195, y: 4}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 212, y: 4}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 222, y: 4}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 230, y: 10}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 235, y: 15}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 245, y: 12}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 255, y: 8}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 260, y: 4}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 272, y: 4}
+    width: 12
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 280, y: 12}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 292, y: 10}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 302, y: 14}
+    width: 6
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 315, y: 18}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 330, y: 22}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 342, y: 20}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 355, y: 10}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 362, y: 6}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 372, y: 4}
+    width: 15
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 382, y: 14}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 395, y: 12}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 408, y: 20}
+    width: 6
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 420, y: 26}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 435, y: 18}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 445, y: 14}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 465, y: 8}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 468, y: 4}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 480, y: 4}
+    width: 30
+    height: 3
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 512, y: 4}
+    width: 15
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 530, y: 6}
+    width: 12
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 545, y: 4}
+    width: 12
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 555, y: 4}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 568, y: 4}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 578, y: 12}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 582, y: 6}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 595, y: 4}
+    width: 25
+    height: 3
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 622, y: 4}
+    width: 12
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 638, y: 6}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 652, y: 4}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 658, y: 8}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 668, y: 4}
+    width: 12
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 680, y: 4}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 692, y: 18}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 705, y: 10}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 712, y: 4}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 725, y: 4}
+    width: 15
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 752, y: 4}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 762, y: 12}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 780, y: 18}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 792, y: 16}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 805, y: 22}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 815, y: 18}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 828, y: 14}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 840, y: 10}
+    width: 10
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 855, y: 18}
+    width: 8
+    height: 2
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  - startPosition: {x: 868, y: 8}
+    width: 20
+    height: 3
+    tileId: boot_tile
+    topTileId: 
+    sideTileId: 
+    useVariedTiles: 0
+    category: Ground
+  prefabObjects:
+  - prefabId: Checkpoint
+    position: {x: -12, y: 2, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Start
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 50, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Movement_Mid
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 68, y: 2, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Copy_Start
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 78, y: 2, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Copy_Intro_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 82, y: 2, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Copy_Intro_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 95, y: 2, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Copy_Practice_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxRed
+    position: {x: 100, y: 2, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Copy_Practice_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 115, y: 4, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Copy_Practice_03
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 118, y: 4, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Copy_Mid
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxRed
+    position: {x: 130, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Copy_High_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 140, y: 9, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Copy_High_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 152, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Copy_End
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 160, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Paste_Start
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 165, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Paste_Source_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxRed
+    position: {x: 198, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Paste_Source_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 215, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Paste_Mid1
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 225, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Paste_Vertical_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 240, y: 17, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Paste_Mid2
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxRed
+    position: {x: 248, y: 14, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Paste_Challenge_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 265, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Paste_End
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 275, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Rope_Start
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Rope
+    position: {x: 282, y: 16, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Rope_Intro_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Rope
+    position: {x: 298, y: 18, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Rope_Chain_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Rope
+    position: {x: 310, y: 22, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Rope_Chain_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 318, y: 20, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Rope_Mid
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Rope
+    position: {x: 325, y: 26, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Rope_Chain_03
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 345, y: 22, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_RopeCombo_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Rope
+    position: {x: 358, y: 28, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Rope_Combo_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 365, y: 8, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Rope_End
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 375, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Fan_Start
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Fan
+    position: {x: 385, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Fan_Intro_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Fan
+    position: {x: 400, y: 14, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Fan_Chain_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Fan
+    position: {x: 412, y: 22, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Fan_Chain_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 410, y: 22, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Fan_Mid
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Fan
+    position: {x: 428, y: 28, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Fan_Chain_03
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 448, y: 16, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_FanCombo_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Fan
+    position: {x: 452, y: 16, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Fan_Combo_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Rope
+    position: {x: 462, y: 28, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Rope_FanCombo_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 472, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Fan_End
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 483, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Bug_Start
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Bug
+    position: {x: 498, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Bug_Intro_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Bug
+    position: {x: 520, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Bug_Patrol_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Bug
+    position: {x: 538, y: 8, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Bug_Patrol_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 535, y: 8, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Bug_Mid
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 515, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Bug_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxRed
+    position: {x: 533, y: 8, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Bug_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 558, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_BugCombo_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Bug
+    position: {x: 565, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Bug_Guard_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Fan
+    position: {x: 572, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Fan_BugGuard_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Bug
+    position: {x: 570, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Bug_Guard_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Rope
+    position: {x: 585, y: 18, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Rope_BugSection_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 585, y: 8, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Bug_End
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 598, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Virus_Start
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Virus
+    position: {x: 612, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Virus_Intro_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 605, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_VirusJump_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Virus
+    position: {x: 630, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Virus_Gauntlet_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Virus
+    position: {x: 645, y: 8, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Virus_Gauntlet_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 640, y: 8, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Virus_Mid
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxRed
+    position: {x: 660, y: 10, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_VirusEscape_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Fan
+    position: {x: 683, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Fan_VirusTrap_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Virus
+    position: {x: 688, y: 14, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Virus_FanTrap_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Rope
+    position: {x: 700, y: 24, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Rope_VirusSection_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Bug
+    position: {x: 710, y: 12, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Bug_VirusCombo_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Virus
+    position: {x: 708, y: 12, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Virus_BugCombo_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 718, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Virus_End
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 728, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Final_Start
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 735, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Final_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Bug
+    position: {x: 740, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Bug_Final_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Fan
+    position: {x: 758, y: 6, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Fan_Final_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxRed
+    position: {x: 765, y: 14, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Final_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Virus
+    position: {x: 770, y: 14, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Virus_Final_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Rope
+    position: {x: 778, y: 22, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Rope_Final_01
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 785, y: 20, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Final_Mid1
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Bug
+    position: {x: 795, y: 18, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Bug_Final_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Fan
+    position: {x: 800, y: 18, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Fan_Final_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Virus
+    position: {x: 810, y: 24, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Virus_Final_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxBlue
+    position: {x: 818, y: 20, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Final_03
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Rope
+    position: {x: 825, y: 26, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Rope_Final_02
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 820, y: 20, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_Final_Mid2
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Fan
+    position: {x: 845, y: 12, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Fan_Final_03
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Bug
+    position: {x: 850, y: 12, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Bug_Final_03
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: BoxRed
+    position: {x: 858, y: 20, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Box_Final_04
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Enemy_Virus
+    position: {x: 862, y: 20, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Virus_Final_03
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Rope
+    position: {x: 870, y: 26, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: Rope_Final_03
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: Checkpoint
+    position: {x: 875, y: 10, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: CP_PreFinish
+    activeOnSpawn: 1
+    customParameters: []
+  - prefabId: FinishLevel
+    position: {x: 882, y: 10, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    instanceName: LevelEnd
+    activeOnSpawn: 1
+    customParameters: []
