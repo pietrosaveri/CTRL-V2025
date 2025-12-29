@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 10143d9b192fc2d4c9b8202cd7137e50
+labels:
+- Terrain
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -855,5 +857,5 @@ TextureImporter:
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
-  assetBundleName: 
+  assetBundleName: filesys
   assetBundleVariant: 
