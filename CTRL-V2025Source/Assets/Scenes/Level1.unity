@@ -224,10 +224,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 291590521958853438, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
-      propertyPath: m_Name
-      value: ConnectorClipRam
-      objectReference: {fileID: 0}
     - target: {fileID: 2445827698326091558, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: removeBug
       value: 
@@ -347,10 +343,6 @@ PrefabInstance:
     - target: {fileID: 5750008697308467913, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5985623329012881350, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -75.099976
       objectReference: {fileID: 0}
     - target: {fileID: 7351983377678887673, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: clipboard
