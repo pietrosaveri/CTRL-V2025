@@ -1,8 +1,8 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-4286148967157729131
+--- !u!114 &11400000
 MonoBehaviour:
-  m_ObjectHideFlags: 8
+  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
-  m_Name: Boot (Override)
+  m_Name: FileSys
   m_EditorClassIdentifier: 
-  m_DefaultSprite: {fileID: -1639760372055109456, guid: 10143d9b192fc2d4c9b8202cd7137e50, type: 3}
+  m_DefaultSprite: {fileID: -2241300882062069919, guid: ed9b607cb80da1e469e3fdf0433d5bb3, type: 3}
   m_DefaultGameObject: {fileID: 0}
   m_DefaultColliderType: 1
   m_TilingRules:
   - m_Id: 0
     m_Sprites:
-    - {fileID: -1639760372055109456, guid: 10143d9b192fc2d4c9b8202cd7137e50, type: 3}
+    - {fileID: -2241300882062069919, guid: ed9b607cb80da1e469e3fdf0433d5bb3, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
@@ -35,7 +35,7 @@ MonoBehaviour:
     m_RuleTransform: 0
   - m_Id: 1
     m_Sprites:
-    - {fileID: -5252427835651112911, guid: 10143d9b192fc2d4c9b8202cd7137e50, type: 3}
+    - {fileID: -1870888291, guid: ed9b607cb80da1e469e3fdf0433d5bb3, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
@@ -52,7 +52,7 @@ MonoBehaviour:
     m_RuleTransform: 0
   - m_Id: 2
     m_Sprites:
-    - {fileID: 1729609455, guid: 10143d9b192fc2d4c9b8202cd7137e50, type: 3}
+    - {fileID: -654162565, guid: ed9b607cb80da1e469e3fdf0433d5bb3, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     m_RuleTransform: 0
   - m_Id: 3
     m_Sprites:
-    - {fileID: 998531479, guid: 10143d9b192fc2d4c9b8202cd7137e50, type: 3}
+    - {fileID: -500483492, guid: ed9b607cb80da1e469e3fdf0433d5bb3, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
@@ -586,27 +586,3 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0}
     - {x: -1, y: -1, z: 0}
     m_RuleTransform: 0
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c779848d9dd029409ca676b49e10a18, type: 3}
-  m_Name: FileSys
-  m_EditorClassIdentifier: 
-  m_Tile: {fileID: 11400000, guid: 6bc4b84e51f33134da2fcb53ad605d6d, type: 2}
-  m_Sprites:
-  - m_OriginalSprite: {fileID: -2241300882062069919, guid: ed9b607cb80da1e469e3fdf0433d5bb3, type: 3}
-    m_OverrideSprite: {fileID: -1639760372055109456, guid: 10143d9b192fc2d4c9b8202cd7137e50, type: 3}
-  - m_OriginalSprite: {fileID: -1870888291, guid: ed9b607cb80da1e469e3fdf0433d5bb3, type: 3}
-    m_OverrideSprite: {fileID: -5252427835651112911, guid: 10143d9b192fc2d4c9b8202cd7137e50, type: 3}
-  - m_OriginalSprite: {fileID: -654162565, guid: ed9b607cb80da1e469e3fdf0433d5bb3, type: 3}
-    m_OverrideSprite: {fileID: 1729609455, guid: 10143d9b192fc2d4c9b8202cd7137e50, type: 3}
-  - m_OriginalSprite: {fileID: -500483492, guid: ed9b607cb80da1e469e3fdf0433d5bb3, type: 3}
-    m_OverrideSprite: {fileID: 998531479, guid: 10143d9b192fc2d4c9b8202cd7137e50, type: 3}
-  m_GameObjects: []
-  m_InstanceTile: {fileID: -4286148967157729131}
