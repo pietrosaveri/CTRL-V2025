@@ -18,6 +18,15 @@ namespace Events_CTRLV
             if (sr)
                 originalColor = sr.color;
         }
+        
+        void OnEnable()
+        {
+            int player = LayerMask.NameToLayer("Player");
+            int myLayer = transform.parent.gameObject.layer;
+
+            Physics2D.IgnoreLayerCollision(player, myLayer, false);
+        }
+
 
         public void HideEntity(GameObject go)
         {
