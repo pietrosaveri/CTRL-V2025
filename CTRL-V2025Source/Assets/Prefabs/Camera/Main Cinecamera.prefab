@@ -697,3 +697,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   peekAmount: 200
   peekSpeed: 1000
+  holdDelay: 0.75
+  returnSpeed: 2000
