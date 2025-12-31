@@ -95744,15 +95744,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -57.85592
+      value: -58.606884
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.2209241
+      value: 0.79953074
       objectReference: {fileID: 0}
-    - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
-      propertyPath: orthographic size
-      value: 8.4375
+    - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.437977
       objectReference: {fileID: 0}
     - target: {fileID: 4111984767364543762, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: boundsCollider
@@ -95764,7 +95764,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Lens.OrthographicSize
-      value: 10.2
+      value: 8.4375
       objectReference: {fileID: 0}
     - target: {fileID: 5746727810737505289, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: Target.TrackingTarget
@@ -95777,6 +95777,10 @@ PrefabInstance:
     - target: {fileID: 6045821847537971006, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6819662840768322162, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: CameraDistance
+      value: 8.4375
       objectReference: {fileID: 0}
     - target: {fileID: 6903854648315463957, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_Size.x
@@ -95852,7 +95856,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.2700009
+      value: -1.9750004
+      objectReference: {fileID: 0}
+    - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.437977
+      objectReference: {fileID: 0}
+    - target: {fileID: 9172577783971525170, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6903854648315463957, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
