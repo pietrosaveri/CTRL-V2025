@@ -8,29 +8,42 @@ public class CameraPeek : MonoBehaviour
     [Header("Peek Settings")]
     [SerializeField] private float peekAmount = 2f;
     [SerializeField] private float peekSpeed = 5f;
-    [Tooltip("Time (seconds) the button must be held before the peek starts")]
-    [SerializeField] private float holdDelay = 0.3f;
-    [Tooltip("Return speed when releasing the peek")]
     [SerializeField] private float returnSpeed = 20f;
+    [SerializeField] private float holdDelay = 0.3f;
 
     private CinemachineCamera cam;
     private CinemachinePositionComposer positionComposer;
 
     private float restingOffsetY;
     private float targetOffsetY;
-    private float holdTimer = 0f;
 
-    // Store original damping to restore later
+    private float holdTimer;
+
     private Vector3 originalDamping;
+    private bool peekDampingActive;
+
+    private float _prevVerticalAxis;
+
+    private enum PeekState
+    {
+        Idle,
+        Holding,
+        Peeking,
+        Returning
+    }
+
+    private PeekState state = PeekState.Idle;
 
     void Awake()
     {
         cam = GetComponent<CinemachineCamera>();
-        positionComposer = cam.GetCinemachineComponent(CinemachineCore.Stage.Body) as CinemachinePositionComposer;
+        positionComposer = cam.GetCinemachineComponent(
+            CinemachineCore.Stage.Body
+        ) as CinemachinePositionComposer;
 
         if (positionComposer == null)
         {
-            Debug.LogError("CameraPeek requires PositionComposer on the camera body.");
+            Debug.LogError("CameraPeek requires PositionComposer.");
             enabled = false;
             return;
         }
@@ -38,79 +51,139 @@ public class CameraPeek : MonoBehaviour
         restingOffsetY = positionComposer.TargetOffset.y;
         targetOffsetY = restingOffsetY;
 
-        // Store the original damping
         originalDamping = positionComposer.Damping;
     }
 
     void LateUpdate()
     {
         Vector2 input = GetMovementInput();
-        float verticalInput = input.y;
-        float horizontalInput = input.x;
+        float vertical = input.y;
+        float horizontal = input.x;
 
-        bool isHoldingVertical = Mathf.Abs(verticalInput) > 0.01f;
-        bool isMovingHorizontally = Mathf.Abs(horizontalInput) > 0.01f;
+        bool holdingVertical = Mathf.Abs(vertical) > 0.01f;
+        bool movingHorizontally = Mathf.Abs(horizontal) > 0.01f;
+        bool jumping = IsJumping();
 
-        bool isJumping = IsJumping();
-        
-        // Cancel peek conditions (horizontal movement OR vertical released OR jumping)
-        bool cancelPeek = !isHoldingVertical || isMovingHorizontally || isJumping;
+        bool cancelPeek = !holdingVertical || movingHorizontally || jumping;
 
-        if (cancelPeek)
+        // ─────────────────────────────
+        // STATE MACHINE
+        // ─────────────────────────────
+
+        switch (state)
         {
-            // Start returning immediately
-            holdTimer = 0f;
-            targetOffsetY = restingOffsetY;
+            case PeekState.Idle:
+                if (holdingVertical && !cancelPeek)
+                {
+                    state = PeekState.Holding;
+                    holdTimer = 0f;
+                }
+                break;
 
-            // Zero damping for instant return
-            positionComposer.Damping = new Vector3(originalDamping.x, 0f, originalDamping.z);
+            case PeekState.Holding:
+                if (cancelPeek)
+                {
+                    state = PeekState.Returning;
+                }
+                else
+                {
+                    holdTimer += Time.deltaTime;
+                    if (holdTimer >= holdDelay)
+                    {
+                        state = PeekState.Peeking;
+                        EnablePeekDamping();
+                    }
+                }
+                break;
+
+            case PeekState.Peeking:
+                if (cancelPeek)
+                {
+                    state = PeekState.Returning;
+                }
+                break;
+
+            case PeekState.Returning:
+                if (Mathf.Abs(positionComposer.TargetOffset.y - restingOffsetY) < 0.001f)
+                {
+                    state = PeekState.Idle;
+                    DisablePeekDamping();
+                }
+                break;
         }
-        else
-        {
-            // Increment hold timer
-            holdTimer += Time.deltaTime;
 
-            // Only peek if delay exceeded
-            if (holdTimer >= holdDelay)
-                targetOffsetY = restingOffsetY + Mathf.Sign(verticalInput) * peekAmount;
-            else
+        // ─────────────────────────────
+        // TARGET OFFSET
+        // ─────────────────────────────
+
+        switch (state)
+        {
+            case PeekState.Peeking:
+                targetOffsetY = restingOffsetY + Mathf.Sign(vertical) * peekAmount;
+                break;
+
+            default:
                 targetOffsetY = restingOffsetY;
-
-            // Peeking active → zero Y damping
-            if (targetOffsetY != restingOffsetY)
-                positionComposer.Damping = new Vector3(originalDamping.x, 0f, originalDamping.z);
-            else
-                positionComposer.Damping = originalDamping;
+                break;
         }
 
-        // MoveTowards guarantees constant speed
+        // ─────────────────────────────
+        // MOVE CAMERA
+        // ─────────────────────────────
+
+        float speed = (state == PeekState.Peeking) ? peekSpeed : returnSpeed;
+
         Vector3 offset = positionComposer.TargetOffset;
-        float speed = (targetOffsetY == restingOffsetY) ? returnSpeed : peekSpeed;
         offset.y = Mathf.MoveTowards(offset.y, targetOffsetY, speed * Time.deltaTime);
         positionComposer.TargetOffset = offset;
     }
 
+    // ─────────────────────────────
+    // DAMPING CONTROL
+    // ─────────────────────────────
+
+    private void EnablePeekDamping()
+    {
+        if (peekDampingActive)
+            return;
+
+        peekDampingActive = true;
+        positionComposer.Damping = new Vector3(
+            originalDamping.x,
+            0f,
+            originalDamping.z
+        );
+    }
+
+    private void DisablePeekDamping()
+    {
+        if (!peekDampingActive)
+            return;
+
+        peekDampingActive = false;
+        positionComposer.Damping = originalDamping;
+    }
+
+    // ─────────────────────────────
+    // INPUT
+    // ─────────────────────────────
 
     private Vector2 GetMovementInput()
     {
         float x = Input.GetAxisRaw("Horizontal");
         float y = Input.GetAxisRaw("Vertical");
 
-        var keyBindingsManager = KeyBindingsManager.Instance;
+        var keys = KeyBindingsManager.Instance;
 
-        // Horizontal
-        if (Input.GetKey(keyBindingsManager.GetKey(PlayerAction.MoveRight))) x += 1f;
-        if (Input.GetKey(keyBindingsManager.GetKey(PlayerAction.MoveLeft)))  x -= 1f;
+        if (Input.GetKey(keys.GetKey(PlayerAction.MoveRight))) x += 1f;
+        if (Input.GetKey(keys.GetKey(PlayerAction.MoveLeft)))  x -= 1f;
 
-        // Vertical (peek)
-        if (Input.GetKey(keyBindingsManager.GetKey(PlayerAction.LookUp)))    y += 1f;
-        if (Input.GetKey(keyBindingsManager.GetKey(PlayerAction.LookDown)))  y -= 1f;
+        if (Input.GetKey(keys.GetKey(PlayerAction.LookUp)))    y += 1f;
+        if (Input.GetKey(keys.GetKey(PlayerAction.LookDown)))  y -= 1f;
 
         return Vector2.ClampMagnitude(new Vector2(x, y), 1f);
     }
-    
-    private float _prevVerticalAxis; // make sure this is defined at class level
-    
+
     private bool IsJumping()
     {
         bool jumpDown = false;
@@ -134,11 +207,12 @@ public class CameraPeek : MonoBehaviour
                        || Input.GetKey(keyBindings.GetKey(PlayerAction.LookUp));
 
             const float axisThreshold = 0.5f;
-            bool jumpAxisDown = verticalAxis > axisThreshold && _prevVerticalAxis <= axisThreshold;
-            bool jumpAxisHeld = verticalAxis > axisThreshold;
 
-            jumpDown = jumpDown || jumpAxisDown;
-            jumpHeld = jumpHeld || jumpAxisHeld;
+            bool axisDown = verticalAxis > axisThreshold && _prevVerticalAxis <= axisThreshold;
+            bool axisHeld = verticalAxis > axisThreshold;
+
+            jumpDown |= axisDown;
+            jumpHeld |= axisHeld;
 
             _prevVerticalAxis = verticalAxis;
         }
