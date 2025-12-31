@@ -93,6 +93,7 @@ GameObject:
   - component: {fileID: 7209737315427408346}
   - component: {fileID: 4111984767364543762}
   - component: {fileID: 2135117663730451411}
+  - component: {fileID: 7592580298780463869}
   m_Layer: 0
   m_Name: Cinemachine Virtual Camera
   m_TagString: Untagged
@@ -140,7 +141,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 40
-    OrthographicSize: 14.28
+    OrthographicSize: 8.4372
     NearClipPlane: 0.1
     FarClipPlane: 5000
     Dutch: 0
@@ -214,8 +215,8 @@ GameObject:
   - component: {fileID: 133127471280472029}
   - component: {fileID: 1639140467373116807}
   - component: {fileID: 5194136687790879556}
-  - component: {fileID: 6045821847537971006}
   - component: {fileID: 5729395030627762059}
+  - component: {fileID: 9172577783971525170}
   m_Layer: 0
   m_Name: Cinemachine Main Camera
   m_TagString: MainCamera
@@ -231,8 +232,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7949718929567826659}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.7348475, y: -0.8668833, z: -10.000477}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -57.85592, y: 1.2209241, z: -10.000477}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -273,7 +274,7 @@ Camera:
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 16
+  orthographic size: 8.4375
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -373,30 +374,6 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
---- !u!114 &6045821847537971006
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 6071473488268890863, guid: 9e84216c5c3a00b43b7e6b6bb591b874, type: 3}
-  m_PrefabInstance: {fileID: 2487037382071125457}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7949718929567826659}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_ComponentVersion: 1
-  m_AssetsPPU: 32
-  m_RefResolutionX: 960
-  m_RefResolutionY: 540
-  m_CropFrame: 0
-  m_GridSnapping: 0
-  m_FilterMode: 0
-  m_UpscaleRT: 0
-  m_PixelSnapping: 0
-  m_CropFrameX: 0
-  m_CropFrameY: 0
-  m_StretchFill: 0
 --- !u!114 &5729395030627762059
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -502,11 +479,39 @@ PrefabInstance:
       propertyPath: orthographic size
       value: 5.625
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4282719565544466320, guid: 9e84216c5c3a00b43b7e6b6bb591b874, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9172577783971525170}
   m_SourcePrefab: {fileID: 100100000, guid: 9e84216c5c3a00b43b7e6b6bb591b874, type: 3}
+--- !u!114 &9172577783971525170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7949718929567826659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ComponentVersion: 1
+  m_AssetsPPU: 32
+  m_RefResolutionX: 960
+  m_RefResolutionY: 540
+  m_CropFrame: 0
+  m_GridSnapping: 0
+  m_FilterMode: 0
+  m_UpscaleRT: 0
+  m_PixelSnapping: 0
+  m_CropFrameX: 0
+  m_CropFrameY: 0
+  m_StretchFill: 0
 --- !u!1001 &6114158593460114810
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -596,6 +601,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cinemachine Virtual Camera
       objectReference: {fileID: 0}
+    - target: {fileID: 3300931512890527283, guid: 45cbb56e4e77c5e49bd5134fdd6ec8b0, type: 3}
+      propertyPath: Lens.OrthographicSize
+      value: 8.4372
+      objectReference: {fileID: 0}
     - target: {fileID: 7515863699856710212, guid: 45cbb56e4e77c5e49bd5134fdd6ec8b0, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.8249853
@@ -649,6 +658,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3092773060499418222, guid: 45cbb56e4e77c5e49bd5134fdd6ec8b0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2135117663730451411}
+    - targetCorrespondingSourceObject: {fileID: 3092773060499418222, guid: 45cbb56e4e77c5e49bd5134fdd6ec8b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7592580298780463869}
   m_SourcePrefab: {fileID: 100100000, guid: 45cbb56e4e77c5e49bd5134fdd6ec8b0, type: 3}
 --- !u!114 &7209737315427408346
 MonoBehaviour:
@@ -697,5 +709,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   peekAmount: 200
   peekSpeed: 1000
-  holdDelay: 0.75
   returnSpeed: 2000
+  holdDelay: 0.75
+--- !u!114 &7592580298780463869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5904019718216347067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99847da3ce45f60ab9c72176f40749b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoomOutSize: 15
+  zoomSmoothTime: 0.15
+  pixelPerfectCamera: {fileID: 9172577783971525170}

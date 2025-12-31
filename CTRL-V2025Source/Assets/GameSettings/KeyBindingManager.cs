@@ -19,6 +19,7 @@ namespace GameSettings
         Undo,
         FixBug,
         Reset,
+        ShowMap,
     }
     
     public class KeyBindingsManager : MonoBehaviour
@@ -68,7 +69,8 @@ namespace GameSettings
                 { PlayerAction.Cut, KeyCode.X },
                 { PlayerAction.Undo, KeyCode.Z },
                 { PlayerAction.FixBug, KeyCode.F },
-                { PlayerAction.Reset, KeyCode.R }
+                { PlayerAction.Reset, KeyCode.R },
+                { PlayerAction.ShowMap, KeyCode.M }
             };
 #else
             // Other versions' default Key Bindings
@@ -86,7 +88,8 @@ namespace GameSettings
                 { PlayerAction.Cut, KeyCode.X },
                 { PlayerAction.Undo, KeyCode.Z },
                 { PlayerAction.FixBug, KeyCode.F },
-                { PlayerAction.Reset, KeyCode.R }
+                { PlayerAction.Reset, KeyCode.R },
+                { PlayerAction.ShowMap, KeyCode.M }
             };
 #endif
 
