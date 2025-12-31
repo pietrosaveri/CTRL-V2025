@@ -119,11 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!224 &204968971 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5408423895151531597, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-  m_PrefabInstance: {fileID: 977706447}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &219154033
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -581,6 +576,30 @@ PrefabInstance:
       propertyPath: m_ShowMaskGraphic
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 726171100777627937, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 726171100777627937, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 813942277434702977, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 813942277434702977, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 813942277434702977, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 813942277434702977, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 893933324224390497, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: pauseMenuUI
       value: 
@@ -588,11 +607,11 @@ PrefabInstance:
     - target: {fileID: 1080614293318931503, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: maskRect
       value: 
-      objectReference: {fileID: 204968971}
+      objectReference: {fileID: 0}
     - target: {fileID: 1080614293318931503, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: screenGlitchEffect
       value: 
-      objectReference: {fileID: 977706448}
+      objectReference: {fileID: 0}
     - target: {fileID: 1330168009270225874, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: response.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -743,15 +762,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1330168009270225874, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3267839469473565996, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
---- !u!1 &977706448 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3267839469473565996, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
-  m_PrefabInstance: {fileID: 977706447}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1139168697
 GameObject:
   m_ObjectHideFlags: 0
