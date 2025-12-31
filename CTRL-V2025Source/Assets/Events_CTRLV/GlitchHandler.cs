@@ -5,19 +5,19 @@ namespace Events_CTRLV
     public class GlitchHandler : MonoBehaviour
     {
         [Header("Effect references")]
-        [SerializeField] private RectTransform maskRect; // il Mask che copre lo schermo
-        [SerializeField] private float glitchDuration = 10f;
-        [SerializeField] private Events_CTRLV.VoidEventChannelSO killPlayerEvent;
+        [SerializeField] private Material glitchMaterial; // Materiale con GlitchEffectShader
+        [SerializeField] private float glitchDuration = 2f; // durata dell'effetto
+        [SerializeField] private VoidEventChannelSO killPlayerEvent;
 
         private float glitchTimer = 0f;
         private bool isGlitching = false;
 
-        private Vector3 initialScale;
+        private float maxRadius = 1; // distanza massima dal centro agli angoli (0.5*sqrt(2))
 
-        private void Awake()
+        private void Start()
         {
-            if(maskRect != null)
-                initialScale = maskRect.localScale;
+            if (glitchMaterial != null)
+                glitchMaterial.SetFloat("_Progress", 0f);
         }
 
         private void Update()
@@ -43,10 +43,19 @@ namespace Events_CTRLV
             glitchTimer = 0f;
             isGlitching = true;
 
-            if(maskRect != null)
-                maskRect.gameObject.SetActive(true);
+            if (glitchMaterial != null)
+                glitchMaterial.SetFloat("_Progress", 0f);
 
             Debug.Log("Glitch Started");
+        }
+
+        private void UpdateGlitchVisual(float progress)
+        {
+            if (glitchMaterial == null) return;
+
+            // Calcola il radius in base al progresso (da 0 a maxRadius)
+            float radius = Mathf.Lerp(0f, maxRadius, progress);
+            glitchMaterial.SetFloat("_Progress", radius);
         }
 
         public void ResolveGlitch()
@@ -54,18 +63,10 @@ namespace Events_CTRLV
             isGlitching = false;
             glitchTimer = 0f;
 
-            if(maskRect != null)
-                maskRect.gameObject.SetActive(false);
+            if (glitchMaterial != null)
+                glitchMaterial.SetFloat("_Progress", 0f);
 
-            Debug.Log("Glitch Resolved");
-        }
-
-        private void UpdateGlitchVisual(float progress)
-        {
-            if(maskRect == null) return;
-
-            // From borders (scale 1) to center (scale 0)
-            maskRect.localScale = initialScale * (1f - progress);
+            Debug.Log("Glitch Reset");
         }
     }
 }
