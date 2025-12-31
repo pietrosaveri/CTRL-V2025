@@ -92,6 +92,7 @@ GameObject:
   - component: {fileID: 8913430094629793857}
   - component: {fileID: 7209737315427408346}
   - component: {fileID: 4111984767364543762}
+  - component: {fileID: 2135117663730451411}
   m_Layer: 0
   m_Name: Cinemachine Virtual Camera
   m_TagString: Untagged
@@ -645,6 +646,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3092773060499418222, guid: 45cbb56e4e77c5e49bd5134fdd6ec8b0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4111984767364543762}
+    - targetCorrespondingSourceObject: {fileID: 3092773060499418222, guid: 45cbb56e4e77c5e49bd5134fdd6ec8b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2135117663730451411}
   m_SourcePrefab: {fileID: 100100000, guid: 45cbb56e4e77c5e49bd5134fdd6ec8b0, type: 3}
 --- !u!114 &7209737315427408346
 MonoBehaviour:
@@ -679,3 +683,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   boundsCollider: {fileID: 6903854648315463957}
+--- !u!114 &2135117663730451411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5904019718216347067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77b0c839c0af90fc696600a5dee4b9bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  peekAmount: 200
+  peekSpeed: 1000
+  holdDelay: 0.75
+  returnSpeed: 2000
