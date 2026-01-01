@@ -68,8 +68,9 @@ namespace TarodevController
             int resetClipboardLayer = LayerMask.NameToLayer("ResetClipboardWall");
             int enemyDeadPixelLayer = LayerMask.NameToLayer("EnemyDeadPixel");
             int enemyBugLayer = LayerMask.NameToLayer("EnemyBug");
+            int avoidCollisionsLayer = LayerMask.NameToLayer("AvoidCollisions");
             // Exclude collisions (single frame check problem) between player and noPasteLayer & ResetClipboardWall
-            _raycastMask = ~(1 << playerLayer | 1 << noPasteLayer | 1 << resetClipboardLayer | 1 << enemyDeadPixelLayer | 1 << enemyBugLayer);
+            _raycastMask = ~(1 << playerLayer | 1 << noPasteLayer | 1 << resetClipboardLayer | 1 << enemyDeadPixelLayer | 1 << enemyBugLayer | 1 << avoidCollisionsLayer);
             // *********************************************************************************************************************
         }
 

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2362846617571296527}
   - component: {fileID: 3994668891586893312}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Sign
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64,7 +64,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2938025040708037568}
   - component: {fileID: 7705453873551377577}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Sign_Stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -151,7 +151,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5315864575884412548}
   - component: {fileID: 5773322356594660302}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Sign_Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}

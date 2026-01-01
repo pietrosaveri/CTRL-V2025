@@ -44,6 +44,7 @@ namespace Environment.InteractableText
             GameObject trigger = new GameObject("TextTrigger");
             trigger.transform.SetParent(transform);
             trigger.transform.localPosition = Vector3.zero;
+            trigger.layer = gameObject.layer;
 
             CircleCollider2D col = trigger.AddComponent<CircleCollider2D>();
             col.isTrigger = true;
