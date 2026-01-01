@@ -42,6 +42,12 @@ namespace Events_CTRLV
 
             glitchTimer = 0f;
             isGlitching = true;
+            
+            int player = LayerMask.NameToLayer("Player");
+            int deadPixelLayer = LayerMask.NameToLayer("EnemyDeadPixel");
+
+            // Disattiva collider Player <-> DeadPixel
+            Physics2D.IgnoreLayerCollision(player, deadPixelLayer, true);
 
             if (glitchMaterial != null)
                 glitchMaterial.SetFloat("_Progress", 0f);
@@ -62,6 +68,12 @@ namespace Events_CTRLV
         {
             isGlitching = false;
             glitchTimer = 0f;
+            
+            int player = LayerMask.NameToLayer("Player");
+            int deadPixelLayer = LayerMask.NameToLayer("EnemyDeadPixel");
+
+            // Riattiva collider Player <-> DeadPixel
+            Physics2D.IgnoreLayerCollision(player, deadPixelLayer, false);
 
             if (glitchMaterial != null)
                 glitchMaterial.SetFloat("_Progress", 0f);
