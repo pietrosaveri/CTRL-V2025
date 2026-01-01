@@ -10796,9 +10796,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: "You have highlighted a block!\n\nSometimes block are a bit harder to
-        reach, but you \ncan always highlight them by looking in their direction.\nUse
-        the arrow keys or WASD to look in the \ndirection of the block."
+      value: "You can also highlight blocks above you.\nUse your movement keys to
+        scan in its \ndirection."
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12012,7 +12011,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 915518665}
-  - {fileID: 628562589}
   m_Father: {fileID: 871008770}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &133421589
@@ -27936,20 +27934,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: 'That long thing there is a Cable.
-
-
-        You can use it to swing
-        around and reach
-
-        that platform, since you can''t paste in here.
-
+      value: 'Jump on the cable and use it to reach the other side.
 
         Use
-        the arrow keys or WASD to swing, then press
+        your movement keys to swing, then press
 
-        Space to jump when you
-        are ready!'
+        Space to jump when you are
+        ready!'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28484,11 +28475,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2336134043437044139, guid: 53397654da2c24068923174b9303181a, type: 3}
   m_PrefabInstance: {fileID: 310700936}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &324582039 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2362846617571296527, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-  m_PrefabInstance: {fileID: 2098797083}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &326294330
 PrefabInstance:
@@ -29436,20 +29422,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: 'These are Bugs.
+      value: 'These are BUGS.
 
+        If they catch you, you can''t use your abilities!
 
-        They are harmless, but they like to stick
-        on people,
-
-        and it''s very difficult to use your abilities with them
-        crawling
-
-        on you, some say even impossible!
-
-
-        If they catch
-        you, use F a bunch of times to fix them'
+        Use
+        F a bunch of times to fix them'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -29510,10 +29488,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: 'Or you could try a super secret technique,
-
-        reserved for pros
-        only: jump and paste under yourself!'
+      value: Jump and paste under yourself!
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -30158,8 +30133,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: "Very good!\n\nNext lesson: you can copy and paste these \nblocks that
-        you just highlighted!\nTo do so, try playing with Ctrl-C and Ctrl-V"
+      value: 'While holding CTRL:
+
+        - Press C to copy the highlighted block
+
+        -
+        Press V to paste the highlighted block'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -31439,88 +31418,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2336134043437044139, guid: 53397654da2c24068923174b9303181a, type: 3}
   m_PrefabInstance: {fileID: 1959687184}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &628562588
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 131279195}
-    m_Modifications:
-    - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 7.0699997
-      objectReference: {fileID: 0}
-    - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 6387011396582368649, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 9.93
-      objectReference: {fileID: 0}
-    - target: {fileID: 7252953935993271985, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_Name
-      value: Enemy_Bug (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.5683594
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 9.10681
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.1357392
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8980891589453872621, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 11.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8980891589453872621, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.8
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
---- !u!4 &628562589 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-  m_PrefabInstance: {fileID: 628562588}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &633876585 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2336134043437044139, guid: 53397654da2c24068923174b9303181a, type: 3}
@@ -31562,11 +31459,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &644261756 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-  m_PrefabInstance: {fileID: 1301781673}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &646251731
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31786,9 +31678,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: "You can paste copies of the block with Ctrl-V\nto interact with the
-        environment.\nSometimes it can come handy to reach places you \nare can't
-        get to otherwise, or to open new paths.\n\nLet's see what you can do"
+      value: Paste the block somewhere and use it as a platform to jump over this
+        wall
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -32427,11 +32318,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: 'How can you reach the top of that platform?
-
-
-        You could try
-        building a stair out of blocks'
+      value: Try building a stair out of blocks
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -94378,7 +94265,6 @@ Transform:
   m_Children:
   - {fileID: 847589943}
   - {fileID: 2060048527}
-  - {fileID: 1886103876}
   - {fileID: 1634480328}
   - {fileID: 1570650668}
   - {fileID: 1117374244}
@@ -95014,11 +94900,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.07
+      value: 4.644
       objectReference: {fileID: 0}
     - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.75
+      value: -0.755
       objectReference: {fileID: 0}
     - target: {fileID: 7252953935993271985, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_Name
@@ -97229,8 +97115,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: "This right here is a Checkpoint.\nIf anything bad were to happen to
-        you, \nthis can bring you back"
+      value: 'Congratulations!
+
+        You reached a checkpoint!'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -97406,6 +97293,14 @@ PrefabInstance:
     - target: {fileID: 1581901416420225495, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: m_Name
       value: Fan (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4631039866477152279, guid: 110213649f233e3479e501318af55a29, type: 3}
+      propertyPath: m_Size.y
+      value: 18.935478
+      objectReference: {fileID: 0}
+    - target: {fileID: 4631039866477152279, guid: 110213649f233e3479e501318af55a29, type: 3}
+      propertyPath: m_Offset.y
+      value: 9.247742
       objectReference: {fileID: 0}
     - target: {fileID: 4986024051772198708, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: distanceMax
@@ -98805,67 +98700,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8746991134420298566, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
   m_PrefabInstance: {fileID: 1294910627}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1301781673
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1700533175}
-    m_Modifications:
-    - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 15.386893
-      objectReference: {fileID: 0}
-    - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 12.291626
-      objectReference: {fileID: 0}
-    - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.6039269
-      objectReference: {fileID: 0}
-    - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.38552967
-      objectReference: {fileID: 0}
-    - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7738793560647911074, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
-      propertyPath: m_Name
-      value: ResetClipboardWall
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
 --- !u!1001 &1334229161
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -117876,7 +117710,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -11.562653
+      value: -11.98
       objectReference: {fileID: 0}
     - target: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
       propertyPath: m_LocalPosition.y
@@ -134224,7 +134058,6 @@ Transform:
   - {fileID: 205306039}
   - {fileID: 603811083}
   - {fileID: 1038022186}
-  - {fileID: 324582039}
   - {fileID: 992275257}
   - {fileID: 201674286}
   m_Father: {fileID: 848768220}
@@ -134318,11 +134151,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.604
+      value: 4.82
       objectReference: {fileID: 0}
     - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.051
+      value: -0.93
       objectReference: {fileID: 0}
     - target: {fileID: 6387011396582368649, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
       propertyPath: m_LocalPosition.x
@@ -135106,7 +134939,6 @@ Transform:
   - {fileID: 1803483873}
   - {fileID: 380577940}
   - {fileID: 1173821239}
-  - {fileID: 644261756}
   - {fileID: 461155927}
   - {fileID: 1137548755}
   - {fileID: 670585790}
@@ -135861,12 +135693,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: 'This block is different from the others.
+      value: 'This is a copyable block.
 
-        If you press Ctrl,
-        it starts glowing...
-
-        Give it a try!'
+        Hold CTRL while it''s in the scanner
+        to highlight it'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -136882,9 +136712,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: 'There are places where you can''t paste...
-
-        Be careful'
+      value: You can't paste objects over these zones!
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -137972,92 +137800,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 53397654da2c24068923174b9303181a, type: 3}
---- !u!1001 &1886103875
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 853406402}
-    m_Modifications:
-    - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 6.466
-      objectReference: {fileID: 0}
-    - target: {fileID: 3226203526178614760, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.077
-      objectReference: {fileID: 0}
-    - target: {fileID: 6387011396582368649, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 7.335
-      objectReference: {fileID: 0}
-    - target: {fileID: 6387011396582368649, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.841
-      objectReference: {fileID: 0}
-    - target: {fileID: 7252953935993271985, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_Name
-      value: Enemy_Bug (4)
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -9.63
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.19
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.077784345
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8980891589453872621, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 8.063
-      objectReference: {fileID: 0}
-    - target: {fileID: 8980891589453872621, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.021
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
---- !u!4 &1886103876 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7407056249959538787, guid: e74474c7ad817254eb4d0216555ead85, type: 3}
-  m_PrefabInstance: {fileID: 1886103875}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1886653590
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -139830,13 +139572,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: 'You can carry the blocks you copied with you,
+      value: 'These walls will reset your clipboard.
 
-        but not forever!
-
-
-        Pay
-        attention to these walls, they clear your clipboard!'
+        Say goodbye to the
+        object you copied'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -140937,67 +140676,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 53397654da2c24068923174b9303181a, type: 3}
---- !u!1001 &2098797083
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1626001870}
-    m_Modifications:
-    - target: {fileID: 539425561381251983, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: m_Name
-      value: Sign (11)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362846617571296527, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 176.34
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362846617571296527, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -8.996
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362846617571296527, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362846617571296527, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362846617571296527, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362846617571296527, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362846617571296527, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362846617571296527, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362846617571296527, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2362846617571296527, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: text
-      value: This one's harder, isn't it?
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
 --- !u!4 &2101225279 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8746991134420298566, guid: f4a32a8c7edcd1f4cb247a076815756f, type: 3}
