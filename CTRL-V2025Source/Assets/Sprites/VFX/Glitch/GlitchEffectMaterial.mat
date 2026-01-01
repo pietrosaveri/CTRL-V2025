@@ -44,6 +44,8 @@ Material:
     - _EdgeSoftness: 0.02
     - _EnableExternalAlpha: 0
     - _GlitchStrength: 0.02
+    - _GridSize: 32
+    - _Noise: 0.12
     - _Progress: 0
     - _Radius: 0.24197924
     - _ZWrite: 0

@@ -2,15 +2,18 @@ Shader "Unlit/GlitchEffectShader"
 {
     Properties
     {
-        _MainTex("Texture", 2D) = "white" {}
-        _Progress("Wipe Progress", Range(0,1)) = 0
-        _EdgeSoftness("Edge Softness", Range(0,0.1)) = 0.02
+        _MainTex ("Texture", 2D) = "white" {}   // Main texture
+        _Progress ("Progress", Range(0,1)) = 0  // [0,1], 0->min, 1->max
+        _GridSize ("Grid Size", Float) = 32     // Grid size
+        _Noise ("Irregularity", Range(0,0.2)) = 0.12    // Irregularity to not make a circle
     }
+
     SubShader
     {
-        Tags { "RenderType"="Transparent" "Queue"="Overlay" }
+        Tags { "Queue"="Transparent" "RenderType"="Transparent" }
         Blend SrcAlpha OneMinusSrcAlpha
         ZWrite Off
+        Cull Off
 
         Pass
         {
@@ -33,9 +36,10 @@ Shader "Unlit/GlitchEffectShader"
 
             sampler2D _MainTex;
             float _Progress;
-            float _EdgeSoftness;
+            float _GridSize;
+            float _Noise;
 
-            v2f vert(appdata v)
+            v2f vert (appdata v)
             {
                 v2f o;
                 o.vertex = UnityObjectToClipPos(v.vertex);
@@ -43,23 +47,32 @@ Shader "Unlit/GlitchEffectShader"
                 return o;
             }
 
+            // Irregularity hash
+            float hash(float2 p)
+            {
+                return frac(sin(dot(p, float2(12.9898,78.233))) * 43758.5453);
+            }
+
             fixed4 frag(v2f i) : SV_Target
             {
-                float2 uv = i.uv;
+                float2 blockIndex = floor(i.uv * _GridSize);
+                float2 blockCenter = (blockIndex + 0.5) / _GridSize;
 
-                // distanza dal bordo più vicino
-                float2 d = min(uv, 1.0 - uv);
-                float dist = min(d.x, d.y);
+                float dist = distance(blockCenter, float2(0.5,0.5));
+                float normalizedDist = 1.0 - saturate(dist / 0.707);
 
-                // calcola radius dai bordi verso il centro
-                float radius = _Progress * 0.5; // 0->0.5
+                // discrete dtep using ceil, not floor
+                float discreteDist = ceil(normalizedDist * _GridSize) / _GridSize;
 
-                // smoothstep per bordo morbido
-                float mask = smoothstep(radius, radius - _EdgeSoftness, dist);
+                // noise only if progress > 0, no blocks shown at the start
+                float effectiveNoise = (_Progress > 0) ? hash(blockIndex*100)*_Noise : 0.0;
 
-                fixed4 col = tex2D(_MainTex, uv);
+                float threshold = saturate(discreteDist + effectiveNoise);
+
+                float mask = step(threshold, _Progress);
+
+                fixed4 col = tex2D(_MainTex, i.uv);
                 col.a *= mask;
-
                 return col;
             }
             ENDCG

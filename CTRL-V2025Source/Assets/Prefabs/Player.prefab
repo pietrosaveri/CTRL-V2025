@@ -692,7 +692,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   glitchMaterial: {fileID: 2100000, guid: 0abb8e69bd558a241900700d64392fbf, type: 2}
-  glitchDuration: 10
+  glitchDuration: 15
   killPlayerEvent: {fileID: 11400000, guid: eeaf7bfb9aeaa394ebf7faa1f38f1b9b, type: 2}
 --- !u!114 &4358183672858241228
 MonoBehaviour:
