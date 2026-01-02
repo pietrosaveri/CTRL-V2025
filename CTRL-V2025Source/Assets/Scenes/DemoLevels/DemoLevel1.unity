@@ -167,6 +167,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1622963776}
+    - target: {fileID: 5558995084215058091, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5750008697308467913, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -135582,6 +135586,10 @@ PrefabInstance:
       propertyPath: overlayFade
       value: 
       objectReference: {fileID: 1792494080}
+    - target: {fileID: 726171100777627937, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -67.05
@@ -135626,10 +135634,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2102895121584415359, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1622963776}
+    - target: {fileID: 2102895121584415359, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2102895121584415359, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2102895121584415359, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -2072076455
+      objectReference: {fileID: 0}
     - target: {fileID: 2326219311310296015, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: pauseMenuUI
       value: 
       objectReference: {fileID: 1095674438}
+    - target: {fileID: 2673320176702338904, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4585781665682239449, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: canCut
       value: 0
@@ -135642,6 +135670,10 @@ PrefabInstance:
       propertyPath: pauseMenuUI
       value: 
       objectReference: {fileID: 1095674438}
+    - target: {fileID: 6581267351674081330, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
