@@ -11,8 +11,11 @@ namespace TarodevController
     {
         [Header("References")] [SerializeField]
         private Animator _anim;
+        [SerializeField]
+        private Animator _animArm;
 
         [SerializeField] private SpriteRenderer _sprite;
+        [SerializeField] private SpriteRenderer _spriteArm;
 
         [Header("Settings")] [SerializeField, Range(1f, 3f)]
         private float _maxIdleSpeed = 2;
@@ -68,17 +71,20 @@ namespace TarodevController
             HandleCharacterTilt();
             
             _anim.SetFloat(SpeedX, Math.Abs(_player._frameVelocity.x));
+            _animArm.SetFloat(SpeedX, Math.Abs(_player._frameVelocity.x));
         }
 
         private void HandleSpriteFlip()
         {
             if (_player.FrameInput.x != 0) _sprite.flipX = _player.FrameInput.x < 0;
+            if (_player.FrameInput.x != 0) _spriteArm.flipX = _player.FrameInput.x < 0;
         }
 
         private void HandleIdleSpeed()
         {
             var inputStrength = Mathf.Abs(_player.FrameInput.x);
             _anim.SetFloat(IdleSpeedKey, Mathf.Lerp(1, _maxIdleSpeed, inputStrength));
+            _animArm.SetFloat(IdleSpeedKey, Mathf.Lerp(1, _maxIdleSpeed, inputStrength));
             _moveParticles.transform.localScale = Vector3.MoveTowards(_moveParticles.transform.localScale, Vector3.one * inputStrength, 2 * Time.deltaTime);
         }
 
@@ -86,12 +92,16 @@ namespace TarodevController
         {
             var runningTilt = _grounded ? Quaternion.Euler(0, 0, _maxTilt * _player.FrameInput.x) : Quaternion.identity;
             _anim.transform.up = Vector3.RotateTowards(_anim.transform.up, runningTilt * Vector2.up, _tiltSpeed * Time.deltaTime, 0f);
+            _animArm.transform.up = Vector3.RotateTowards(_animArm.transform.up, runningTilt * Vector2.up, _tiltSpeed * Time.deltaTime, 0f);
         }
 
         private void OnJumped()
         {
             _anim.SetTrigger(JumpKey);
+            _animArm.SetTrigger(JumpKey);
+            
             _anim.ResetTrigger(GroundedKey);
+            _animArm.ResetTrigger(GroundedKey);
 
 
             if (_grounded) // Avoid coyote
@@ -112,6 +122,7 @@ namespace TarodevController
                 SetColor(_landParticles);
 
                 _anim.SetTrigger(GroundedKey);
+                _animArm.SetTrigger(GroundedKey);
                 _source.PlayOneShot(_footsteps[Random.Range(0, _footsteps.Length)]);
                 _moveParticles.Play();
 
