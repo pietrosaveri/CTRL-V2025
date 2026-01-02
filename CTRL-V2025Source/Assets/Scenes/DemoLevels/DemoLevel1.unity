@@ -135630,6 +135630,14 @@ PrefabInstance:
       propertyPath: pauseMenuUI
       value: 
       objectReference: {fileID: 1095674438}
+    - target: {fileID: 4585781665682239449, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: canCut
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4585781665682239449, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: canUndo
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5992156036657090157, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: pauseMenuUI
       value: 
