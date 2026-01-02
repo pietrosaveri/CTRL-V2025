@@ -24,16 +24,17 @@ namespace Events_CTRLV
             // Disable collisions with other enemies (same type)
             if (go != transform.parent.gameObject)
             {
-                if (go.layer == LayerMask.NameToLayer("EnemyBug"))
+                if (go.layer == LayerMask.NameToLayer("EnemyDeadPixel") ||
+                    go.layer == LayerMask.NameToLayer("EnemyBug"))
                 {
                     int playerLayer = LayerMask.NameToLayer("Player");
                     int targetLayer = go.layer;
 
                     Physics2D.IgnoreLayerCollision(playerLayer, targetLayer, true);
+
+                    // Set semi-transparent
+                    SetOpacity(0.5f);
                 }
-                
-                // Set semi-transparent
-                SetOpacity(0.5f);
 
                 return;
             }
@@ -49,17 +50,17 @@ namespace Events_CTRLV
             // Enable collisions with other enemies (same type)
             if (go != transform.parent.gameObject)
             {
-                if (go.layer == LayerMask.NameToLayer("EnemyBug"))
+                if (go.layer == LayerMask.NameToLayer("EnemyDeadPixel") ||
+                    go.layer == LayerMask.NameToLayer("EnemyBug"))
                 {
                     int playerLayer = LayerMask.NameToLayer("Player");
                     int targetLayer = go.layer;
 
                     Physics2D.IgnoreLayerCollision(playerLayer, targetLayer, false);
-                    
+
+                    // Set default opacity
+                    SetOpacity(1f);
                 }
-                
-                // Set default opacity
-                SetOpacity(1f);
 
                 return;
             }
@@ -75,18 +76,18 @@ namespace Events_CTRLV
             // Enable collisions with other enemies (same type)
             if (go != transform.parent.gameObject)
             {
-                if (go.layer == LayerMask.NameToLayer("EnemyBug"))
+                if (go.layer == LayerMask.NameToLayer("EnemyDeadPixel") ||
+                    go.layer == LayerMask.NameToLayer("EnemyBug"))
                 {
                     int playerLayer = LayerMask.NameToLayer("Player");
                     int targetLayer = go.layer;
 
                     Physics2D.IgnoreLayerCollision(playerLayer, targetLayer, false);
-                    
+
+                    // Set default opacity
+                    SetOpacity(1f);
                 }
 
-                // Set default opacity
-                SetOpacity(1f);
-                
                 return;
             }
 

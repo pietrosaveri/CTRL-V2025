@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Environment
 {
@@ -7,27 +6,12 @@ namespace Environment
     {
         public static Vector3 LastCheckpointPosition;
         public static bool IsCheckpointActive = false;
-        private static string lastSceneName = "";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatic()
         {
             IsCheckpointActive = false;
             LastCheckpointPosition = Vector3.zero;
-            lastSceneName = "";
-        }
-
-        private void Awake()
-        {
-            // Reset checkpoint data when entering a new scene
-            string currentSceneName = SceneManager.GetActiveScene().name;
-            if (lastSceneName != currentSceneName)
-            {
-                IsCheckpointActive = false;
-                LastCheckpointPosition = Vector3.zero;
-                lastSceneName = currentSceneName;
-                Debug.Log($"Checkpoint data reset for new scene: {currentSceneName}");
-            }
         }
 
         private void OnTriggerEnter2D(Collider2D other)

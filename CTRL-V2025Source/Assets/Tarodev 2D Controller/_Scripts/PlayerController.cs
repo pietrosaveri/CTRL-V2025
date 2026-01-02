@@ -29,8 +29,6 @@ namespace TarodevController
         private LayerMask _raycastMask; // Avoid collisions with these layers
         
         [SerializeField] private PauseManager pauseManager;
-
-        [SerializeField] private PlayerAbilities playerAbilities;
         // *********************************************************************************************************************
         
         #region Interface
@@ -50,9 +48,6 @@ namespace TarodevController
 
             if (!pauseManager)
                 pauseManager = FindFirstObjectByType<PauseManager>();
-            
-            if (!playerAbilities)
-                playerAbilities = FindFirstObjectByType<PlayerAbilities>();
         }
 
         private void Awake()
@@ -68,9 +63,8 @@ namespace TarodevController
             int resetClipboardLayer = LayerMask.NameToLayer("ResetClipboardWall");
             int enemyDeadPixelLayer = LayerMask.NameToLayer("EnemyDeadPixel");
             int enemyBugLayer = LayerMask.NameToLayer("EnemyBug");
-            int avoidCollisionsLayer = LayerMask.NameToLayer("AvoidCollisions");
             // Exclude collisions (single frame check problem) between player and noPasteLayer & ResetClipboardWall
-            _raycastMask = ~(1 << playerLayer | 1 << noPasteLayer | 1 << resetClipboardLayer | 1 << enemyDeadPixelLayer | 1 << enemyBugLayer | 1 << avoidCollisionsLayer);
+            _raycastMask = ~(1 << playerLayer | 1 << noPasteLayer | 1 << resetClipboardLayer | 1 << enemyDeadPixelLayer | 1 << enemyBugLayer);
             // *********************************************************************************************************************
         }
 
@@ -80,42 +74,6 @@ namespace TarodevController
             _time += Time.deltaTime;
             GatherInput();
         }
-        
-        private float _prevVerticalAxis; // make sure this is defined at class level
-        
-        private (bool jumpDown, bool jumpHeld) GetJumpInput()
-        {
-            bool jumpDown = false;
-            bool jumpHeld = false;
-
-            if (!KeyBindingsManager.Instance.jumpWithUp)
-            {
-                jumpDown = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump));
-                jumpHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump));
-            }
-            else
-            {
-                float verticalAxis = Input.GetAxisRaw("Vertical");
-
-                jumpDown = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)) 
-                           || Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.LookUp));
-
-                jumpHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)) 
-                           || Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.LookUp));
-
-                const float axisThreshold = 0.5f;
-                bool jumpAxisDown = verticalAxis > axisThreshold && _prevVerticalAxis <= axisThreshold;
-                bool jumpAxisHeld = verticalAxis > axisThreshold;
-
-                jumpDown = jumpDown || jumpAxisDown;
-                jumpHeld = jumpHeld || jumpAxisHeld;
-
-                _prevVerticalAxis = verticalAxis;
-            }
-
-            return (jumpDown, jumpHeld);
-        }
-
 
         private Vector2 getMovementInput()
         {
@@ -154,13 +112,9 @@ namespace TarodevController
         {
             _frameInput = new FrameInput
             {
-                //JumpDown = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)),
-                //JumpHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)),
-                
-                // *** CUSTOM JUMP HANDLING ***
-                JumpDown = GetJumpInput().jumpDown,
-                JumpHeld = GetJumpInput().jumpHeld,
-                
+                JumpDown = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)),
+                JumpHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)),
+
                 // *** CUSTOM MOVEMENT HANDLING ***
                 Move = getMovementInput()
                 

@@ -5,19 +5,19 @@ namespace Events_CTRLV
     public class GlitchHandler : MonoBehaviour
     {
         [Header("Effect references")]
-        [SerializeField] private Material glitchMaterial; // Materiale con GlitchEffectShader
-        [SerializeField] private float glitchDuration = 2f; // durata dell'effetto
-        [SerializeField] private VoidEventChannelSO killPlayerEvent;
+        [SerializeField] private RectTransform maskRect; // il Mask che copre lo schermo
+        [SerializeField] private float glitchDuration = 10f;
+        [SerializeField] private Events_CTRLV.VoidEventChannelSO killPlayerEvent;
 
         private float glitchTimer = 0f;
         private bool isGlitching = false;
 
-        private float maxRadius = 1; // distanza massima dal centro agli angoli (0.5*sqrt(2))
+        private Vector3 initialScale;
 
-        private void Start()
+        private void Awake()
         {
-            if (glitchMaterial != null)
-                glitchMaterial.SetFloat("_Progress", 0f);
+            if(maskRect != null)
+                initialScale = maskRect.localScale;
         }
 
         private void Update()
@@ -42,43 +42,30 @@ namespace Events_CTRLV
 
             glitchTimer = 0f;
             isGlitching = true;
-            
-            int player = LayerMask.NameToLayer("Player");
-            int deadPixelLayer = LayerMask.NameToLayer("EnemyDeadPixel");
 
-            // Disattiva collider Player <-> DeadPixel
-            Physics2D.IgnoreLayerCollision(player, deadPixelLayer, true);
-
-            if (glitchMaterial != null)
-                glitchMaterial.SetFloat("_Progress", 0f);
+            if(maskRect != null)
+                maskRect.gameObject.SetActive(true);
 
             Debug.Log("Glitch Started");
-        }
-
-        private void UpdateGlitchVisual(float progress)
-        {
-            if (glitchMaterial == null) return;
-
-            // Calcola il radius in base al progresso (da 0 a maxRadius)
-            float radius = Mathf.Lerp(0f, maxRadius, progress);
-            glitchMaterial.SetFloat("_Progress", radius);
         }
 
         public void ResolveGlitch()
         {
             isGlitching = false;
             glitchTimer = 0f;
-            
-            int player = LayerMask.NameToLayer("Player");
-            int deadPixelLayer = LayerMask.NameToLayer("EnemyDeadPixel");
 
-            // Riattiva collider Player <-> DeadPixel
-            Physics2D.IgnoreLayerCollision(player, deadPixelLayer, false);
+            if(maskRect != null)
+                maskRect.gameObject.SetActive(false);
 
-            if (glitchMaterial != null)
-                glitchMaterial.SetFloat("_Progress", 0f);
+            Debug.Log("Glitch Resolved");
+        }
 
-            Debug.Log("Glitch Reset");
+        private void UpdateGlitchVisual(float progress)
+        {
+            if(maskRect == null) return;
+
+            // From borders (scale 1) to center (scale 0)
+            maskRect.localScale = initialScale * (1f - progress);
         }
     }
 }

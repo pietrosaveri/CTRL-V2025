@@ -38,69 +38,43 @@ namespace ActionController.Scripts
             else gameObject.GetComponent<PlayerController>().enabled = true;
             CheckPlayerInputs();
         }
-        
-        // Reads the Player's input just like Tarodev's PlayerController
-        // (+ our custom keybindings)
-        private Vector2 GetMovementInput()
-        {
-            float x = Input.GetAxisRaw("Horizontal");
-            float y = Input.GetAxisRaw("Vertical");
 
-            var kb = KeyBindingsManager.Instance;
-
-            if (Input.GetKey(kb.GetKey(PlayerAction.MoveRight)))
-                x += 1f;
-
-            if (Input.GetKey(kb.GetKey(PlayerAction.MoveLeft)))
-                x -= 1f;
-
-            if (Input.GetKey(kb.GetKey(PlayerAction.LookUp)))
-                y += 1f;
-
-            if (Input.GetKey(kb.GetKey(PlayerAction.LookDown)))
-                y -= 1f;
-
-            return Vector2.ClampMagnitude(new Vector2(x, y), 1f);
-        }
-        
         private void CheckPlayerInputs()
         {
-            if (!attached) return;
-
-            Vector2 move = GetMovementInput();
-
-            // ---------------- SWING LEFT / RIGHT ----------------
-            if (move.x < -0.01f)
+            if (Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.MoveLeft)))
             {
-                _playerDirection = -1;
-                playerRb.AddForce(Vector2.left * swingForce, ForceMode2D.Force);
-            }
-            else if (move.x > 0.01f)
-            {
-                _playerDirection = 1;
-                playerRb.AddForce(Vector2.right * swingForce, ForceMode2D.Force);
+                if (attached)
+                {
+                    _playerDirection = -1;
+                    playerRb.AddRelativeForce(Vector3.left * swingForce);
+                }
             }
 
-            // ---------------- CLIMB UP / DOWN ----------------
-            if (move.y > 0.5f)
+            if (Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.MoveRight)))
+            {
+                if (attached)
+                {
+                    _playerDirection = 1;
+                    playerRb.AddRelativeForce(Vector3.right * swingForce);
+                }
+            }
+
+            if (Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.LookUp)))
             {
                 Slide(1);
             }
-            else if (move.y < -0.5f)
+
+            if (Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.LookDown)))
             {
                 Slide(-1);
             }
 
-            // ---------------- JUMP OFF ROPE ----------------
-            if (Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)))
+            if (Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Jump)) && attached)
             {
                 if (Time.time - attachedAtTime >= timeToEnableJump)
                 {
                     Detach();
-                    cachedVelocity += new Vector2(
-                        jumpBoostFromRope * _playerDirection,
-                        jumpBoostFromRope
-                    );
+                    cachedVelocity += new Vector2(jumpBoostFromRope * _playerDirection, jumpBoostFromRope);
                 }
             }
         }

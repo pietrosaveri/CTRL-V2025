@@ -36,17 +36,6 @@ namespace ActionController.Scripts
 
         // Targets
         public GameObject CopyTarget { get; private set; }
-        
-        // Tracks whether the CTRL-based overlay/feature is active
-        private bool _showCtrlOverlay;
-        public bool ShowCtrlOverlay => _showCtrlOverlay;
-
-        // Tracks toggle state if toggle mode is enabled
-        private bool _ctrlToggleActive;
-
-        // Optional: cache previous frame for detecting key down
-        private bool _prevCtrlState;
-
 
         private void Awake()
         {
@@ -64,52 +53,34 @@ namespace ActionController.Scripts
         // Checks input
         private void Update()
         {
-            var keyBindingsManager = KeyBindingsManager.Instance;
-            KeyCode ctrlKey = keyBindingsManager.GetKey(PlayerAction.Ctrl);
-            KeyCode altCtrlKey = keyBindingsManager.GetKey(PlayerAction.CtrlAlternative);
+            // Requires a prolonged press.
+            bool ctrlHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Ctrl)) 
+                            || Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.CtrlAlternative));
 
-            // -------------------------------
-            // CTRL overlay handling (toggle or continuous)
-            // -------------------------------
-            if (keyBindingsManager.isCtrlToggle)
-            {
-                // Only toggle on key press (GetKeyDown) for either key
-                if (Input.GetKeyDown(ctrlKey) || Input.GetKeyDown(altCtrlKey))
-                {
-                    _ctrlToggleActive = !_ctrlToggleActive; // flip toggle state
-                }
-
-                // Overlay follows the toggle state
-                _showCtrlOverlay = _ctrlToggleActive;
-            }
-            else
-            {
-                // Continuous mode: overlay active while either key is held
-                _showCtrlOverlay = Input.GetKey(ctrlKey) || Input.GetKey(altCtrlKey);
-            }
-
-            // -------------------------------
-            // CTRL abilities
-            // -------------------------------
-            if (_showCtrlOverlay)
-            {
-                // Update copy target & paste preview
-                CopyTarget = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
-                clipboardSystem.UpdatePastePosition(transform.position, _lookDirection, detectSettings);
-
-                // Detect secondary keys for actions
-                if (canCopy && Input.GetKeyDown(keyBindingsManager.GetKey(PlayerAction.Copy))) TryCopy();
-                if (canPaste && Input.GetKeyDown(keyBindingsManager.GetKey(PlayerAction.Paste))) TryPaste();
-                if (canCut && Input.GetKeyDown(keyBindingsManager.GetKey(PlayerAction.Cut))) TryCut();
-                if (canUndo && Input.GetKeyDown(keyBindingsManager.GetKey(PlayerAction.Undo))) TryUndo();
-            }
-
-            // -------------------------------
-            // Update look direction
-            // -------------------------------
+            bool copy = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Copy));
+            bool paste = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Paste));
+            bool cut = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Cut));
+            bool undo = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Undo));
+            
+            // Look direction
             Vector2 inputDir = playerController.FrameInput; 
             if (inputDir != Vector2.zero)
                 _lookDirection = inputDir.normalized;
+
+            if (ctrlHeld)
+            {
+                // Update copy target
+                CopyTarget = DetectUtils.FindCopyableInView(transform.position, _lookDirection, detectSettings);
+                // Update paste preview position
+                clipboardSystem.UpdatePastePosition(transform.position, _lookDirection, detectSettings);
+
+                // 2nd key
+                if (canCopy && copy) TryCopy();
+                if (canPaste && paste) TryPaste();
+                if (canCut && cut) TryCut();
+                if (canUndo && undo) TryUndo();
+            }
+
         }
 
         // Handles Copy Ability (CTRL-C)

@@ -90,7 +90,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   overlayImage: {fileID: 891277899016959127}
   fadeDuration: 0.25
-  enabledOpacity: 0.75
+  enabledOpacity: 0.5
   disabledOpacity: 0
 --- !u!1 &9072042760529210054
 GameObject:
@@ -104,8 +104,6 @@ GameObject:
   - component: {fileID: 5558995084215058091}
   - component: {fileID: 2897648217095823462}
   - component: {fileID: 1831402541936666056}
-  - component: {fileID: 7870153566405281194}
-  - component: {fileID: 8281148959003225289}
   m_Layer: 5
   m_Name: CTRL Overlay
   m_TagString: Untagged
@@ -196,28 +194,3 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!225 &7870153566405281194
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9072042760529210054}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
---- !u!114 &8281148959003225289
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9072042760529210054}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8feb0254e9989e375867fccc44349a23, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  overlayFade: {fileID: 4155701843665584640}

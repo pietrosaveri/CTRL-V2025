@@ -42,8 +42,9 @@ namespace UI.Scripts
         private void Update()
         {
             if (PauseManager.IsPaused) return;
-
-            bool ctrlHeld = playerAbilities.ShowCtrlOverlay;
+            
+            bool ctrlHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Ctrl)) 
+                            || Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.CtrlAlternative));
 
             if (
                 playerAbilities && 
@@ -65,10 +66,23 @@ namespace UI.Scripts
                     if (_currentTarget) 
                         HighlightTarget(_currentTarget, true);
                 }
-                
+
+                // Show the overlay (if not already shown)
+                if (!_overlayVisible)
+                {
+                    overlayFade.FadeIn();
+                    _overlayVisible = true;
+                }
             }
             else
             {
+                // Hide the overlay (if not already hidden)
+                if (_overlayVisible)
+                {
+                    overlayFade.FadeOut();
+                    _overlayVisible = false;
+                }
+
                 if (_currentTarget)
                 {
                     HighlightTarget(_currentTarget, false);

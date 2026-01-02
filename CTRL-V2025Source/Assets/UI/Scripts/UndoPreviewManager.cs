@@ -33,17 +33,6 @@ namespace UI.Scripts
         private void Update()
         {
             if (PauseManager.IsPaused) return;
-                
-            // If playerAbilities is missing or disabled, hide all undo previews
-            if (playerAbilities == null || !playerAbilities.enabled)
-            {
-                if (previewsActive)
-                {
-                    DeleteDummies();
-                    previewsActive = false;
-                }
-                return;
-            }
             
             bool ctrlHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Ctrl)) 
                             || Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.CtrlAlternative));

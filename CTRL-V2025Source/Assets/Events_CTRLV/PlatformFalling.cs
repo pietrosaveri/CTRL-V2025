@@ -6,7 +6,7 @@ namespace Events_CTRLV
     public class PlatformFalling : MonoBehaviour
     {
         [SerializeField] [Range(0, 10)] private float secondUntilFall = 5f;
-        [SerializeField] private Events_CTRLV.GameObjectEventChannelSO platformFallingEvent;
+        [SerializeField] private GameObjectEventChannelSO platformFallingEvent;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
