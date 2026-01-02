@@ -167,10 +167,6 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1622963776}
-    - target: {fileID: 5558995084215058091, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
-      propertyPath: m_RenderMode
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5750008697308467913, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -250,10 +246,6 @@ PrefabInstance:
     - target: {fileID: 5750008697308467913, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5985623329012881350, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -75.099976
       objectReference: {fileID: 0}
     - target: {fileID: 7351983377678887673, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: clipboard
