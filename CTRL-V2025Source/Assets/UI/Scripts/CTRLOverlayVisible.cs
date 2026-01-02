@@ -29,7 +29,7 @@ namespace UI.Scripts
             if (!playerAbilities || !overlayFade)
                 return;
 
-            bool shouldBeVisible = playerAbilities.ShowCtrlOverlay;
+            bool shouldBeVisible = playerAbilities.enabled && playerAbilities.ShowCtrlOverlay;
 
             if (shouldBeVisible == isVisible)
                 return;
