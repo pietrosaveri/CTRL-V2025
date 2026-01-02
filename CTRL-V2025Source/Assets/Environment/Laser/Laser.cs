@@ -16,16 +16,19 @@ namespace Environment.Laser
         [Header("Laser Settings")]
         [SerializeField] private float maxLength = 20f;
         [SerializeField] private float growSpeed = 30f;
-        [SerializeField] private float laserWidth = 1f; // larghezza/altezza del quadrato
+        [SerializeField] private float laserWidth = 1f; // width/height of the square
         [SerializeField] private LaserDirection direction = LaserDirection.Right;
 
         [Header("Timing")]
-        [SerializeField] private float holdTime = 0.6f;    // tempo ON
-        [SerializeField] private float offTime = 1.2f;     // tempo OFF
-        [SerializeField] private float initialDelay = 0f;  // ritardo iniziale
+        [SerializeField] private float holdTime = 0.6f;    // ON time
+        [SerializeField] private float offTime = 1.2f;     // OFF time
+        [SerializeField] private float initialDelay = 0f;  // initial delay
 
         [Header("Collision")]
-        [SerializeField] private LayerMask solidMask; // layer dei muri / blocchi piazzabili
+        [SerializeField] private LayerMask solidMask; // layer of walls / placeable blocks
+
+        [Header("Animation")]
+        [SerializeField] private Animator animator; // optional animator for laser animations
 
         private Transform body;
         private BoxCollider2D col;
@@ -33,7 +36,7 @@ namespace Environment.Laser
 
         void Awake()
         {
-            // il primo figlio deve essere il LaserBody
+            // the first child must be the LaserBody
             body = transform.GetChild(0);
             col = body.GetComponent<BoxCollider2D>();
             sr = body.GetComponent<SpriteRenderer>();
@@ -49,7 +52,7 @@ namespace Environment.Laser
 
         IEnumerator LaserLoop()
         {
-            // applica ritardo iniziale
+            // apply initial delay
             if (initialDelay > 0f)
                 yield return new WaitForSeconds(initialDelay);
 
@@ -62,24 +65,30 @@ namespace Environment.Laser
 
         IEnumerator FireLaser()
         {
+            // ---- ANIMATION: CHARGE ----
+            SetTriggerSafe("Charge");
+
             float currentLength = 0f;
             float timer = 0f;
 
             col.enabled = true;
             sr.enabled = true;
 
+            // ---- ANIMATION: FIRE ----
+            SetTriggerSafe("Fire");
+
             while (timer < holdTime)
             {
                 timer += Time.deltaTime;
 
-                // Calcola targetLength usando due raycast ai bordi del laser
+                // Calculate targetLength using two raycasts at the laser edges
                 Vector2 dirVector = DirectionToVector(direction);
                 Vector2 perpOffset;
 
                 if (direction == LaserDirection.Right || direction == LaserDirection.Left)
-                    perpOffset = new Vector2(0f, laserWidth / 2f); // verticale
+                    perpOffset = new Vector2(0f, laserWidth / 2f); // vertical
                 else
-                    perpOffset = new Vector2(laserWidth / 2f, 0f); // orizzontale
+                    perpOffset = new Vector2(laserWidth / 2f, 0f); // horizontal
 
                 Vector2 origin1 = (Vector2)transform.position + perpOffset;
                 Vector2 origin2 = (Vector2)transform.position - perpOffset;
@@ -91,10 +100,14 @@ namespace Environment.Laser
                 if (hit1) targetLength = Mathf.Min(targetLength, hit1.distance);
                 if (hit2) targetLength = Mathf.Min(targetLength, hit2.distance);
 
-                // Cresce gradualmente
-                currentLength = Mathf.MoveTowards(currentLength, targetLength, growSpeed * Time.deltaTime);
+                // Gradually grow the laser
+                currentLength = Mathf.MoveTowards(
+                    currentLength,
+                    targetLength,
+                    growSpeed * Time.deltaTime
+                );
 
-                // Aggiorna sprite e collider
+                // Update sprite and collider
                 UpdateLaser(currentLength);
 
                 yield return null;
@@ -102,10 +115,14 @@ namespace Environment.Laser
 
             col.enabled = false;
             sr.enabled = false;
+
+            // ---- ANIMATION: IDLE ----
+            SetTriggerSafe("Idle");
         }
 
         void UpdateLaser(float currentLength)
         {
+            // Adjust laser sprite and collider based on direction
             switch (direction)
             {
                 case LaserDirection.Right:
@@ -135,11 +152,27 @@ namespace Environment.Laser
             switch (dir)
             {
                 case LaserDirection.Right: return Vector2.right;
-                case LaserDirection.Left: return Vector2.left;
-                case LaserDirection.Up: return Vector2.up;
-                case LaserDirection.Down: return Vector2.down;
-                default: return Vector2.right;
+                case LaserDirection.Left:  return Vector2.left;
+                case LaserDirection.Up:    return Vector2.up;
+                case LaserDirection.Down:  return Vector2.down;
+                default:                   return Vector2.right;
             }
+        }
+
+        // =================================
+        // Animator safe trigger wrapper
+        // =================================
+        private void SetTriggerSafe(string triggerName)
+        {
+            if (animator == null)
+                return;
+
+            // reset all triggers to avoid conflicts
+            animator.ResetTrigger("Idle");
+            animator.ResetTrigger("Charge");
+            animator.ResetTrigger("Fire");
+
+            animator.SetTrigger(triggerName);
         }
     }
 }
