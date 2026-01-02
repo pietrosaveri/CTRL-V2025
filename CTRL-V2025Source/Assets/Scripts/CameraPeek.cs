@@ -1,10 +1,13 @@
 using GameSettings;
+using TarodevController;
 using UnityEngine;
 using Unity.Cinemachine;
 
 [RequireComponent(typeof(CinemachineCamera))]
 public class CameraPeek : MonoBehaviour
 {
+    [SerializeField] private PlayerController player;
+    
     [Header("Peek Settings")]
     [SerializeField] private float peekAmount = 2f;
     [SerializeField] private float peekSpeed = 5f;
@@ -33,6 +36,12 @@ public class CameraPeek : MonoBehaviour
     }
 
     private PeekState state = PeekState.Idle;
+
+    void Start()
+    {
+        if (!player)
+            player = FindFirstObjectByType<PlayerController>();
+    }
 
     void Awake()
     {
@@ -63,8 +72,9 @@ public class CameraPeek : MonoBehaviour
         bool holdingVertical = Mathf.Abs(vertical) > 0.01f;
         bool movingHorizontally = Mathf.Abs(horizontal) > 0.01f;
         bool jumping = IsJumping();
+        bool isPlayerDisabled = !(player?.enabled ?? true);
 
-        bool cancelPeek = !holdingVertical || movingHorizontally || jumping;
+        bool cancelPeek = !holdingVertical || movingHorizontally || jumping || isPlayerDisabled;
 
         // ─────────────────────────────
         // STATE MACHINE
