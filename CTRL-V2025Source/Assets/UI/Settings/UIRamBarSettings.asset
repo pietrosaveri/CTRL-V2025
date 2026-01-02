@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   incrementSpeed: 20
   decrementSpeed: 10
-  lowBarColor: {r: 0, g: 1, b: 0, a: 1}
-  midLowBarColor: {r: 0.5, g: 1, b: 0, a: 1}
-  midHighBarColor: {r: 0.8, g: 0.8, b: 0, a: 1}
-  highBarColor: {r: 1, g: 0.5, b: 0, a: 1}
-  criticalBarColor: {r: 1, g: 0, b: 0, a: 1}
+  lowBarColor: {r: 0, g: 1, b: 0.5019608, a: 1}
+  midLowBarColor: {r: 0.5, g: 1, b: 0.5019608, a: 1}
+  midHighBarColor: {r: 1, g: 1, b: 0.5019608, a: 1}
+  highBarColor: {r: 1, g: 0.5, b: 0.5019608, a: 1}
+  criticalBarColor: {r: 1, g: 0, b: 0.5019608, a: 1}
