@@ -5,7 +5,7 @@ namespace Events_CTRLV
     public class BugAttachedHandler : MonoBehaviour
     {
         [SerializeField] private GameObject parasiteSprite;
-
+        
         public void AttachBug()
         {
             if (parasiteSprite != null)

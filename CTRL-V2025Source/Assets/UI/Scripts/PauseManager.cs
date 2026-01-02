@@ -25,11 +25,13 @@ namespace UI.Scripts
 
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            Time.timeScale = 1f;
-            IsPaused = false;
-            _blockEscExit = false;
+            if (mode == LoadSceneMode.Single)
+            {
+                Time.timeScale = 1f;
+                IsPaused = false;
+                _blockEscExit = false;
+            }
         }
-
 
         void Update()
         {

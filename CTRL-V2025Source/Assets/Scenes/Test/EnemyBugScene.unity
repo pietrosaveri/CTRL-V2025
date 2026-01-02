@@ -537,15 +537,15 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 3778211458540690968, guid: 84ef58b8d91fe534bbd36ddc3b04b79e, type: 3}
   m_PrefabInstance: {fileID: 219154033}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &939394547 stripped
+--- !u!114 &939394548 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 891277899016959127, guid: b924a2c13f6108b408395a26c699d7b2, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4155701843665584640, guid: b924a2c13f6108b408395a26c699d7b2, type: 3}
   m_PrefabInstance: {fileID: 1557482655382864576}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: c39f284bc6f06814b91f18fd3b854080, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &977706447
@@ -559,7 +559,7 @@ PrefabInstance:
     - target: {fileID: -2757065733624797016, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: overlayFade
       value: 
-      objectReference: {fileID: 2105861848}
+      objectReference: {fileID: 939394548}
     - target: {fileID: 893933324224390497, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: pauseMenuUI
       value: 
@@ -608,6 +608,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2326219311310296015, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: pauseMenuUI
+      value: 
+      objectReference: {fileID: 1740375925}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1551,27 +1555,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6349184655134401566, guid: d7c5e70f0eb742e4cacbb11830d43352, type: 3}
   m_PrefabInstance: {fileID: 2071383203}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2105861843 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9072042760529210054, guid: b924a2c13f6108b408395a26c699d7b2, type: 3}
-  m_PrefabInstance: {fileID: 1557482655382864576}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2105861848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2105861843}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c39f284bc6f06814b91f18fd3b854080, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  overlayImage: {fileID: 939394547}
-  fadeDuration: 0.125
-  enabledOpacity: 0.5
-  disabledOpacity: 0
 --- !u!1001 &1557482655382864576
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1580,10 +1563,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4155701843665584640, guid: b924a2c13f6108b408395a26c699d7b2, type: 3}
-      propertyPath: fadeDuration
-      value: 0.125
-      objectReference: {fileID: 0}
     - target: {fileID: 4383904028161249232, guid: b924a2c13f6108b408395a26c699d7b2, type: 3}
       propertyPath: m_Layer
       value: 1
@@ -1691,10 +1670,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 9072042760529210054, guid: b924a2c13f6108b408395a26c699d7b2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2105861848}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b924a2c13f6108b408395a26c699d7b2, type: 3}
 --- !u!1001 &4696424430036439369
 PrefabInstance:

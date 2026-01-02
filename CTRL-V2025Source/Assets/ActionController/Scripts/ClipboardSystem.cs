@@ -259,7 +259,12 @@ namespace ActionController.Scripts
 
             // Add Paste cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Paste);
-            StartCoroutine(DestroyPastedObject(clone));
+            
+            var timed = clone.GetComponent<TimedDestroyUndoable>();
+            if (timed == null)
+                timed = clone.AddComponent<TimedDestroyUndoable>();
+            
+            timed.StartTimer(_timeBeforeBlockDelete);
         }
 
         // Undo
@@ -294,6 +299,10 @@ namespace ActionController.Scripts
             else if (undoData.actionType == UndoData.ActionType.Restored)
             {
                 undoData.obj.SetActive(!undoData.obj.activeInHierarchy);
+                
+                var timed = undoData.obj.GetComponent<TimedDestroyUndoable>();
+                if (timed != null)
+                    timed.ResetTimer();
             }
             
             // Add Undo cost to RAM
@@ -317,10 +326,14 @@ namespace ActionController.Scripts
 
         public void AddToUndoStack(GameObject undoneGo)
         {
+            var timed = undoneGo.GetComponent<TimedDestroyUndoable>();
+            if (timed != null)
+                timed.CancelDestroy(); 
+            
             _undoSequence.Push(new UndoData(undoneGo, UndoData.ActionType.Restored));
         }
 
-        IEnumerator DestroyPastedObject(GameObject go)
+        /*IEnumerator DestroyPastedObject(GameObject go)
         {
             float duration = _timeBeforeBlockDelete;
             float elapsed = 0f;
@@ -360,7 +373,7 @@ namespace ActionController.Scripts
             }
 
             Destroy(go);
-        }
+        }*/
 
         public void Reset()
         {

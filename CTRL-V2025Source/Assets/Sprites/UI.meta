@@ -1,6 +1,10 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:CTRL-V2025Source/Assets/Sprites/UI.meta
 guid: 1f4aa5c4b28fe304ebb6e186eef20032
 folderAsset: yes
+========
+guid: deb371a7431298044949144c2e7d57ba
+>>>>>>>> main:CTRL-V2025Source/Assets/Scenes/Test/LaserScene.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 

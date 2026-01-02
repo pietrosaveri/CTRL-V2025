@@ -12,6 +12,7 @@ namespace Enemy
 
         [Header("Events")]
         [SerializeField] private Events_CTRLV.VoidEventChannelSO playerDeathEvent;
+        [SerializeField] private Events_CTRLV.GameObjectEventChannelSO objectDestroyedEvent;
 
         public void Initialize(Vector2 direction, float speed)
         {
@@ -30,7 +31,6 @@ namespace Enemy
             // Hit player
             if (collision.gameObject.CompareTag("Player"))
             {
-                // 🔥 Usa l'evento, non il PlayerDeathHandler
                 playerDeathEvent?.RaiseEvent();
                 Destroy(gameObject);
                 return;
@@ -39,7 +39,8 @@ namespace Enemy
             // Destroy objects in destroyLayer
             if ((destroyLayer & (1 << collision.gameObject.layer)) != 0)
             {
-                Destroy(collision.gameObject);
+                collision.gameObject.SetActive(false);
+                objectDestroyedEvent?.RaiseEvent(collision.gameObject);
                 Destroy(gameObject);
                 return;
             }
