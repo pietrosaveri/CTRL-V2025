@@ -42,6 +42,14 @@ namespace UI.Scripts
         private void Update()
         {
             if (PauseManager.IsPaused) return;
+            
+            // If playerAbilities is missing or disabled, hide preview and return
+            if (playerAbilities == null || !playerAbilities.enabled)
+            {
+                HidePreview();
+                _lastCopiedObject = null;
+                return;
+            }
 
             bool ctrlHeld = playerAbilities.ShowCtrlOverlay;
 
