@@ -195,11 +195,11 @@ namespace ActionController.Scripts
         {
             // Detection radius: cyan circle
             Gizmos.color = Color.cyan;
-            Gizmos.DrawWireSphere(transform.position, detectSettings.viewDistance);
+            Gizmos.DrawWireSphere(transform.position + new Vector3(0f, detectSettings.detectionVerticalOffset, 0f), detectSettings.viewDistance);
 
             // View cone: yellow cone
             Gizmos.color = new Color(1f, 1f, 0f, 0.25f); // semi-transparent yellow
-            DrawViewCone(transform.position, _lookDirection, detectSettings.viewAngle, detectSettings.viewDistance);
+            DrawViewCone(transform.position + new Vector3(0f, detectSettings.detectionVerticalOffset, 0f), _lookDirection, detectSettings.viewAngle, detectSettings.viewDistance);
         }
 
         // Draw cone

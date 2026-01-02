@@ -11,6 +11,9 @@ public static class DetectUtils
     public static GameObject FindCopyableInView(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
     {
         if (settings == null) return null;
+        
+        // Apply vertical offset
+        origin.y += settings.detectionVerticalOffset;
 
         //Collider2D[] hits = Physics2D.OverlapCircleAll(origin, settings.viewDistance, settings.copyableMask);
         Collider2D[] hits = Physics2D.OverlapCircleAll(origin, settings.viewDistance);
