@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7737672956558750427}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ListEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46,7 +46,7 @@ GameObject:
   - component: {fileID: 6221894943193215751}
   - component: {fileID: 2839256080504280851}
   - component: {fileID: 3096936170006595034}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: List
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -224,7 +224,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1351896879727252251}
   - component: {fileID: 6740571245895766382}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
