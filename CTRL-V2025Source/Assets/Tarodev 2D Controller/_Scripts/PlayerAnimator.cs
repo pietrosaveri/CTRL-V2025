@@ -16,6 +16,7 @@ namespace TarodevController
 
         [SerializeField] private SpriteRenderer _sprite;
         [SerializeField] private SpriteRenderer _spriteArm;
+        [SerializeField] private SpriteRenderer _deviceArm;
 
         [Header("Settings")] [SerializeField, Range(1f, 3f)]
         private float _maxIdleSpeed = 2;
@@ -70,6 +71,8 @@ namespace TarodevController
 
             HandleCharacterTilt();
             
+            HandleArmVisibility();
+            
             _anim.SetFloat(SpeedX, Math.Abs(_player._frameVelocity.x));
             _animArm.SetFloat(SpeedX, Math.Abs(_player._frameVelocity.x));
         }
@@ -78,6 +81,7 @@ namespace TarodevController
         {
             if (_player.FrameInput.x != 0) _sprite.flipX = _player.FrameInput.x < 0;
             if (_player.FrameInput.x != 0) _spriteArm.flipX = _player.FrameInput.x < 0;
+            if (_player.FrameInput.x != 0) _deviceArm.flipX = _player.FrameInput.x < 0;
         }
 
         private void HandleIdleSpeed()
@@ -150,10 +154,19 @@ namespace TarodevController
             var main = ps.main;
             main.startColor = _currentGradient;
         }
+        
+        private void HandleArmVisibility()
+        {
+            bool ctrlHeld = Input.GetKey(KeyCode.LeftControl);
+            _spriteArm.enabled = !ctrlHeld;
+            _deviceArm.enabled = ctrlHeld;
+        }
 
         private static readonly int GroundedKey = Animator.StringToHash("Grounded");
         private static readonly int IdleSpeedKey = Animator.StringToHash("IdleSpeed");
         private static readonly int JumpKey = Animator.StringToHash("Jump");
         private static readonly int SpeedX = Animator.StringToHash("SpeedX");
     }
+    
+    
 }

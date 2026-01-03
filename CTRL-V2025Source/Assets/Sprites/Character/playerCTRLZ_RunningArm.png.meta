@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 78400270f83ade54fb55f68cfc3f2125
+guid: 3aea0e60739da8c43be98786c7662454
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -275,8 +275,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9099faf851355074cb634f8b71d4d78b
-      internalID: -928393669
+      spriteID: 34c7b1c79f89d39409f7b2e679c62c2c
+      internalID: -2061225847
       vertices: []
       indices: 
       edges: []
@@ -297,8 +297,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 70b58c27d130b8d49b060f329ca00c5d
-      internalID: 466306562
+      spriteID: 3a2dc001d495f1345b69e9dafa375967
+      internalID: -2104713884
       vertices: []
       indices: 
       edges: []
@@ -307,7 +307,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 7c8add0166ce7af47b07d8c9cfea7b63
+    spriteID: 8776c9f359eb4f843af44c076245217e
     internalID: 0
     vertices: []
     indices: 
@@ -323,8 +323,8 @@ TextureImporter:
       playerCTRLZ_RunningArm_3: -5186471679661043010
       playerCTRLZ_RunningArm_4: -7494535721876326969
       playerCTRLZ_RunningArm_5: 917634359007400025
-      playerCTRLZ_RunningArm_6: -928393669
-      playerCTRLZ_RunningArm_7: 466306562
+      playerCTRLZ_RunningArm_6: -2061225847
+      playerCTRLZ_RunningArm_7: -2104713884
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
