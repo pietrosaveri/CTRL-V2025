@@ -2474,6 +2474,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Laser (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4873879508914077371, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
+      propertyPath: initialDelay
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6115481553248566117, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
       propertyPath: m_LocalPosition.x
       value: -29.927992
@@ -2602,6 +2606,10 @@ PrefabInstance:
     - target: {fileID: 3686032724085774327, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
       propertyPath: m_Name
       value: Laser (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4873879508914077371, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
+      propertyPath: initialDelay
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6115481553248566117, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2733,6 +2741,10 @@ PrefabInstance:
     - target: {fileID: 3686032724085774327, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
       propertyPath: m_Name
       value: Laser (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4873879508914077371, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
+      propertyPath: initialDelay
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6115481553248566117, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4218,7 +4230,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 7.5859375
+      value: 8.4375
       objectReference: {fileID: 0}
     - target: {fileID: 4111984767364543762, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: boundsCollider
@@ -5407,6 +5419,10 @@ PrefabInstance:
     - target: {fileID: 3686032724085774327, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
       propertyPath: m_Name
       value: Laser (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4873879508914077371, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
+      propertyPath: initialDelay
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6115481553248566117, guid: b7f849fb5994c8d48a00cbc6081f1c28, type: 3}
       propertyPath: m_LocalPosition.x
