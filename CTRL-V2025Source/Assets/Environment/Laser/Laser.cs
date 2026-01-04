@@ -34,12 +34,31 @@ namespace Environment.Laser
         private BoxCollider2D col;
         private SpriteRenderer sr;
 
+        private Transform startPoint;
+
         void Awake()
         {
             // the first child must be the LaserBody
             body = transform.GetChild(0);
             col = body.GetComponent<BoxCollider2D>();
             sr = body.GetComponent<SpriteRenderer>();
+
+            startPoint = transform.GetChild(1).transform;
+            switch (direction)
+            {
+                case LaserDirection.Right:
+                    startPoint.rotation = Quaternion.Euler(0, 0, 270);
+                    break;
+                case LaserDirection.Left:
+                    startPoint.rotation = Quaternion.Euler(0, 0, 90);
+                    break;
+                case LaserDirection.Up:
+                    startPoint.rotation = Quaternion.Euler(0, 0, 0);
+                    break;
+                case LaserDirection.Down:
+                    startPoint.rotation = Quaternion.Euler(0, 0, 180);
+                    break;
+            }
 
             col.enabled = false;
             sr.enabled = false;
