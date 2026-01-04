@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3583650443964994225}
   - component: {fileID: 7520668304997735226}
   - component: {fileID: 4954533703104522708}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Hook
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -96,7 +96,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6265250657229236761}
   - component: {fileID: 3596884034007917099}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Rope
   m_TagString: Untagged
   m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
@@ -137,3 +137,4 @@ MonoBehaviour:
   - {fileID: 6133605571139388884, guid: 7f3e6e7f745d9844cbe209115fb4b150, type: 3}
   - {fileID: 6133605571139388884, guid: 8842562b35cf65744bc5929d64d9a94a, type: 3}
   numLinks: 8
+  ropeFlexibility: 15

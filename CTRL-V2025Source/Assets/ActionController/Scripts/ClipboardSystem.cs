@@ -217,11 +217,11 @@ namespace ActionController.Scripts
                 // blocked = true; // cannot paste here
                 // break;
                 
-                // Simo's version (exception for everything because why not)
+                // Simo's version (to paste over some isTrigger colliders like wind for fans or projectiles and lasers for stopping them)
                 if (
                     !c.isTrigger || 
                     c.GetComponent<NoPasteZone>() != null ||
-                    c.gameObject.layer == LayerMask.NameToLayer("Undoable")
+                    c.gameObject.layer == LayerMask.NameToLayer("NoPasteOver")
                 )
                 {
                     blocked = true; // cannot paste here

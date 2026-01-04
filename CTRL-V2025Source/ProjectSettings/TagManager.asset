@@ -20,7 +20,7 @@ TagManager:
   - Copyable
   - Turret
   - Projectile
-  - Undoable
+  - NoPasteOver
   - NoPasteZone
   - ResetClipboardWall
   - EnemyDeadPixel
