@@ -44,9 +44,8 @@ namespace UI.Scripts
                 }
                 return;
             }
-            
-            bool ctrlHeld = Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.Ctrl)) 
-                            || Input.GetKey(KeyBindingsManager.Instance.GetKey(PlayerAction.CtrlAlternative));
+
+            bool ctrlHeld = playerAbilities.ShowCtrlOverlay;
             bool canUndo = ramSystem.CanPerform(RamSystem.Ability.Undo);
 
             var undoSequence = clipboardSystem.UndoSequence;
@@ -188,9 +187,11 @@ namespace UI.Scripts
                 sr.sortingOrder = sr.sortingOrder - 1;
             }
 
-            // Collider
-            if (dummyObj.TryGetComponent<Collider2D>(out var col))
+            // Colliders
+            var colliders = dummyObj.GetComponents<Collider2D>();
+            foreach (var col in colliders)
                 Destroy(col);
+
 
             dummyObj.layer = LayerMask.NameToLayer("Undoable");
             dummyObj.transform.position = realObj.transform.position;
