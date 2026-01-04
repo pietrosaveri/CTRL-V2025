@@ -612,6 +612,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2326219311310296015, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: pauseMenuUI
+      value: 
+      objectReference: {fileID: 1481490838}
     - target: {fileID: 2520563799983465957, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_Enabled
       value: 1

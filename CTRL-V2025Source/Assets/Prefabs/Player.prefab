@@ -303,7 +303,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerController: {fileID: 0}
-  clipboardSystem: {fileID: 5193704532476807892}
   detectSettings: {fileID: 11400000, guid: 5a7a083fc9d8e0a4ca4792ee45c44d86, type: 2}
   highlightManager: {fileID: -2757065733624797016}
   canCopy: 1
@@ -485,6 +484,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameOverSceneName: GameOverScene
+  alternativeGameOverSceneName: GameOverScene_Realistic
 --- !u!114 &4255207835463836841
 MonoBehaviour:
   m_ObjectHideFlags: 0

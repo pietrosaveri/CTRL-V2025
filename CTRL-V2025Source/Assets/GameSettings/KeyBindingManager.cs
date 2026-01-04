@@ -50,6 +50,9 @@ namespace GameSettings
         
         // The current Movement preset used
         public MovementPresets currentMovementPreset { get; private set; }
+        
+        // WE HAVE NO SETTINGS SO I SAVE THIS HERE
+        public bool useRealisticGameOverScreen = false;
 
         // Dictionary to store key bindings
         private readonly Dictionary<PlayerAction, KeyCode> defaultBindings =

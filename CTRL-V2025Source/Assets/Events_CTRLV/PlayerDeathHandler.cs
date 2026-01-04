@@ -1,4 +1,5 @@
 using Environment;
+using GameSettings;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,6 +9,9 @@ namespace Events_CTRLV
     {
         [Header("Additive GameOver Scene Name")]
         [SerializeField] private string gameOverSceneName = "GameOverUI";
+        
+        [Header("Alternative GameOver Scene Name")]
+        [SerializeField] private string alternativeGameOverSceneName = "AlternativeGameOverUI";
 
         private void Start()
         {
@@ -30,7 +34,12 @@ namespace Events_CTRLV
             Time.timeScale = 0f;
 
             // Load the additive GameOver scene
-            SceneManager.LoadScene(gameOverSceneName, LoadSceneMode.Additive);
+            SceneManager.LoadScene(
+                KeyBindingsManager.Instance.useRealisticGameOverScreen 
+                    ? alternativeGameOverSceneName 
+                    : gameOverSceneName, 
+                LoadSceneMode.Additive
+            );
         }
     }
 }
