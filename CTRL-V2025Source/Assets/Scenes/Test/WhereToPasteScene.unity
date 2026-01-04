@@ -868,6 +868,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 2326219311310296015, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: pauseMenuUI
+      value: 
+      objectReference: {fileID: 1150385493}
     - target: {fileID: 2520563799983465957, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: onPlayerDeath.m_PersistentCalls.m_Calls.Array.size
       value: 1
