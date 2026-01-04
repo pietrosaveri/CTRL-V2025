@@ -21,7 +21,7 @@ namespace UI.Scripts
         public void Toggle(bool value)
         {
             // Update the variable with the toggle state
-            KeyBindingsManager.Instance.jumpWithUp = value;
+            KeyBindingsManager.Instance.SetJumpWithUp(value);
 
             // TODO: Call your singleton/logic here to apply the setting
             Debug.Log("JumpWithUp set to: " + value);
