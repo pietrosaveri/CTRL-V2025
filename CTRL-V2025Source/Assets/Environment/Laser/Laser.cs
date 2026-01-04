@@ -105,9 +105,9 @@ namespace Environment.Laser
                 Vector2 perpOffset;
 
                 if (direction == LaserDirection.Right || direction == LaserDirection.Left)
-                    perpOffset = new Vector2(0f, laserWidth / 2f); // vertical
+                    perpOffset = new Vector2(0f, laserWidth / 2f - 0.01f); // vertical
                 else
-                    perpOffset = new Vector2(laserWidth / 2f, 0f); // horizontal
+                    perpOffset = new Vector2(laserWidth / 2f - 0.01f, 0f); // horizontal
 
                 Vector2 origin1 = (Vector2)transform.position + perpOffset;
                 Vector2 origin2 = (Vector2)transform.position - perpOffset;
