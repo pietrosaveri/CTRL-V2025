@@ -195,11 +195,22 @@ namespace UI.Scripts
             }
 
             // Colliders
+            var hasTriggerCollider = false;
             var colliders = dummyObj.GetComponents<Collider2D>();
             foreach (var col in colliders)
                 if (!col.isTrigger)
                     Destroy(col);
-
+                else
+                    hasTriggerCollider = true;
+            
+            // Add a trigger collider so that it can be found by FindPastePosition
+            if (!hasTriggerCollider)
+            {
+                var collider = dummyObj.AddComponent<BoxCollider2D>();
+                collider.isTrigger = true;
+                collider.usedByComposite = false;
+                collider.enabled = true;
+            }
 
             dummyObj.layer = LayerMask.NameToLayer("Undoable");
             dummyObj.transform.position = realObj.transform.position;
