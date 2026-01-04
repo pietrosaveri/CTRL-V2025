@@ -213,11 +213,15 @@ namespace ActionController.Scripts
             Collider2D[] overlaps = Physics2D.OverlapBoxAll(targetPos, size, 0f);
             foreach (var c in overlaps)
             {
-                if (!c.isTrigger || c.GetComponent<NoPasteZone>() != null)
+                blocked = true; // cannot paste here
+                break;
+                
+                // Old version (ignores Trigger Colliders)
+                /*if (!c.isTrigger || c.GetComponent<NoPasteZone>() != null)
                 {
                     blocked = true; // cannot paste here
                     break;
-                }
+                }*/
             }
             //Debug.Log("size: " + size + " half: " + half + " origin.y: " + origin.y + " targetPos.y: " + targetPos.y);
 
