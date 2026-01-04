@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ActionController.Scripts;
 using ActionController.Settings;
+using Events_CTRLV;
 using GameSettings;
 using UnityEngine;
 
@@ -170,11 +171,17 @@ namespace UI.Scripts
             var dummyObj = Instantiate(realObj);
             dummyObj.name = realObj.name + "_Preview";
 
+            // Special case: Capacitor
             var capacitor = dummyObj.GetComponent<Environment.Capacitor.Capacitor>();
             if (capacitor)
             {
                 capacitor.Disable();
             }
+            
+            // Special case: Falling Platform
+            var fallingPlatform = dummyObj.GetComponent<PlatformFalling>();
+            if (fallingPlatform)
+                Destroy(fallingPlatform);
 
             var explosionRadius = dummyObj.GetComponent<CircleCollider2D>();
             if (explosionRadius)
@@ -190,7 +197,8 @@ namespace UI.Scripts
             // Colliders
             var colliders = dummyObj.GetComponents<Collider2D>();
             foreach (var col in colliders)
-                Destroy(col);
+                if (!col.isTrigger)
+                    Destroy(col);
 
 
             dummyObj.layer = LayerMask.NameToLayer("Undoable");
