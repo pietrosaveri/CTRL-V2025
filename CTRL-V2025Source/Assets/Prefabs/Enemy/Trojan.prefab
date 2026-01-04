@@ -165,7 +165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac6a1c5ee7f0c4b4e8ec18419f74253e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  explosionDelay: 3
+  explosionDelay: 1
   explosionRadius: 5.28
   playerLayer:
     serializedVersion: 2
