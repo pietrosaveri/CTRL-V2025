@@ -43901,6 +43901,10 @@ PrefabInstance:
       propertyPath: pauseMenuUI
       value: 
       objectReference: {fileID: 1501011396}
+    - target: {fileID: 3119055748903561269, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
+      propertyPath: m_Name
+      value: CalloutBubble
+      objectReference: {fileID: 0}
     - target: {fileID: 6483827592881656913, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: pauseManager
       value: 
