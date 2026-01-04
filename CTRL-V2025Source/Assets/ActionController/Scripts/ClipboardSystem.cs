@@ -60,8 +60,9 @@ namespace ActionController.Scripts
     public class ClipboardSystem : MonoBehaviour
     {
         private static ClipboardSystem Instance { get; set; }
-        
+
         [SerializeField] private RamSystem ramSystem;
+        public RamSystem RamSystem => ramSystem;
 
         private GameObject _copiedObject;         // Copied object
         public GameObject CopiedObject => _copiedObject;

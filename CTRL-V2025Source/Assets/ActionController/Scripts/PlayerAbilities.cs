@@ -16,7 +16,7 @@ namespace ActionController.Scripts
         [SerializeField] private PlayerController playerController;
         
         // Actions script
-        [SerializeField] private ClipboardSystem clipboardSystem;
+        [SerializeField] public ClipboardSystem clipboardSystem { get; private set; }
         [SerializeField] private DetectSettings detectSettings;
         [SerializeField] private CopyHighlightManager highlightManager;
         
