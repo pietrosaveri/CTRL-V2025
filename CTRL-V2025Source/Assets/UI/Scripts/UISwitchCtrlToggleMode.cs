@@ -21,7 +21,7 @@ namespace UI.Scripts
         public void Toggle(bool value)
         {
             // Update the variable with the toggle state
-            KeyBindingsManager.Instance.isCtrlToggle = value;
+            KeyBindingsManager.Instance.SetCtrlToggle(value);
 
             // TODO: Call your singleton/logic here to apply the setting
             Debug.Log("Ctrl Toggle Mode set to: " + value);

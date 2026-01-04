@@ -21,7 +21,7 @@ namespace UI.Scripts
         public void Toggle(bool value)
         {
             // Update the variable with the toggle state
-            KeyBindingsManager.Instance.useRealisticGameOverScreen = value;
+            KeyBindingsManager.Instance.SetRealisticGameOver(value);
 
             // TODO: Call your singleton/logic here to apply the setting
             Debug.Log("Game Over Screen set to: " + (value ? "BSOD" : "Standard"));
