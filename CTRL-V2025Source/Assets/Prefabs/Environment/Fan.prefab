@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4986024051772198708}
   - component: {fileID: 5638389704608072859}
   - component: {fileID: 1130947680848662176}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Fan
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -201,7 +201,7 @@ GameObject:
   - component: {fileID: 1661837158330944742}
   - component: {fileID: 5317196569601150357}
   - component: {fileID: 3154624972973324368}
-  m_Layer: 11
+  m_Layer: 9
   m_Name: Particle System
   m_TagString: Untagged
   m_Icon: {fileID: 0}

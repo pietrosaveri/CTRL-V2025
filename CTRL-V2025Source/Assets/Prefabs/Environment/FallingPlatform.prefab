@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6341948050809285409}
   - component: {fileID: 4227122897219649952}
   - component: {fileID: 5236719448047121783}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: FallingPlatform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
