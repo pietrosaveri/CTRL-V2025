@@ -213,15 +213,20 @@ namespace ActionController.Scripts
             Collider2D[] overlaps = Physics2D.OverlapBoxAll(targetPos, size, 0f);
             foreach (var c in overlaps)
             {
-                blocked = true; // cannot paste here
-                break;
+                // Old elegant generalized version (literally no reason to paste on top of something)
+                // blocked = true; // cannot paste here
+                // break;
                 
-                // Old version (ignores Trigger Colliders)
-                /*if (!c.isTrigger || c.GetComponent<NoPasteZone>() != null)
+                // Simo's version (exception for everything because why not)
+                if (
+                    !c.isTrigger || 
+                    c.GetComponent<NoPasteZone>() != null ||
+                    c.gameObject.layer == LayerMask.NameToLayer("Undoable")
+                )
                 {
                     blocked = true; // cannot paste here
                     break;
-                }*/
+                }
             }
             //Debug.Log("size: " + size + " half: " + half + " origin.y: " + origin.y + " targetPos.y: " + targetPos.y);
 
