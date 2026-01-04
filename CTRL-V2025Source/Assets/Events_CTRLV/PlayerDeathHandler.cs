@@ -21,7 +21,21 @@ namespace Events_CTRLV
         public void TriggerDeath()
         {
             Debug.Log("Player death triggered.");
+            
+            // Record death for leaderboard
+            RecordDeathForLeaderboard();
+            
             ShowGameOverUI();
+        }
+        
+        private void RecordDeathForLeaderboard()
+        {
+            // Safely record death if LootLocker integration is present
+            var tracker = LootLockerIntegration.PlayerProgressTracker.Instance;
+            if (tracker != null)
+            {
+                tracker.RecordDeath();
+            }
         }
 
         private void ShowGameOverUI()

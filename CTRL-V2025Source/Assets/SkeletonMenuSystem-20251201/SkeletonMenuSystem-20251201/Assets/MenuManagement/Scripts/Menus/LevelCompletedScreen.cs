@@ -12,6 +12,9 @@ namespace MenuManagement
         public void OnEnable()
         {
             Time.timeScale = 0f;
+            
+            // Record level completion for leaderboard
+            RecordLevelCompletion();
         }
 
         public void OnRestartPressed()
@@ -36,6 +39,24 @@ namespace MenuManagement
         public void OnDisable()
         {
             Time.timeScale = 1f;
+        }
+        
+        private void RecordLevelCompletion()
+        {
+            // Extract level number from current scene
+            string sceneName = SceneManager.GetActiveScene().name;
+            if (sceneName.StartsWith("Level"))
+            {
+                if (int.TryParse(sceneName.Replace("Level", ""), out int levelNumber))
+                {
+                    // Record completion with LootLocker
+                    var tracker = LootLockerIntegration.PlayerProgressTracker.Instance;
+                    if (tracker != null)
+                    {
+                        tracker.SetLevelCompleted(levelNumber);
+                    }
+                }
+            }
         }
 
     }
