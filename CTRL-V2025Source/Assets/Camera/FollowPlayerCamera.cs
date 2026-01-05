@@ -32,25 +32,6 @@ namespace Camera
 
         private float _targetY; // camera's intended Y position
 
-        // Public properties for CameraZone to modify settings
-        public float TopThreshold
-        {
-            get => topThreshold;
-            set => topThreshold = value;
-        }
-
-        public float BottomThreshold
-        {
-            get => bottomThreshold;
-            set => bottomThreshold = value;
-        }
-
-        public float BaseYOffset
-        {
-            get => baseYOffset;
-            set => baseYOffset = value;
-        }
-
         private void Start()
         {
             _targetY = transform.position.y;
