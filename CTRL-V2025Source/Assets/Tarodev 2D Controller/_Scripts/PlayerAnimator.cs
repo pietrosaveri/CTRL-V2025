@@ -26,7 +26,7 @@ namespace TarodevController
         [Header("Scanner Offsets")]
         [SerializeField] private Vector2 _scannerOffsetHorizontalRight = new Vector2(0.329f, 0.673f);
         [SerializeField] private Vector2 _scannerOffsetUp = new Vector2(0.313f, 1.094f);
-        [SerializeField] private Vector2 _scannerOffsetDown = new Vector2(0f, -0.3f);
+        [SerializeField] private Vector2 _scannerOffsetDown = new Vector2(0.213f, 0.543f);
         
         [Header("Device Arm Sprites")]
         [SerializeField] private Sprite _deviceHorizontal;
