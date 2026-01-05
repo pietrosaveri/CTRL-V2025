@@ -144,7 +144,7 @@ namespace ActionController.Scripts
             yield return new WaitForSeconds(0.05f); // short delay is safer than 0.2
 
             attachedTo = null;
-
+            
             var controller = gameObject.GetComponent<PlayerController>();
             controller.enabled = true;
 

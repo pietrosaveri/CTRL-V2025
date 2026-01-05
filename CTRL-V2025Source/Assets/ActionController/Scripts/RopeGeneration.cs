@@ -8,6 +8,7 @@ namespace ActionController.Scripts
     {
         [SerializeField] private Rigidbody2D hook;
         public GameObject[] ropeSegments;
+        [SerializeField] private GameObject finalRopeSegment;
         [SerializeField] private int numLinks = 5;
         [SerializeField] private float ropeFlexibility = 15f;
 
@@ -20,26 +21,43 @@ namespace ActionController.Scripts
         // Update is called once per frame
         private void GenerateRope()
         {
-            //Starting with the hook
             Rigidbody2D prevBody = hook;
-            
-            //Generates a rope with random prefabs until you run out of links
-            for (int i = 0; i < numLinks; i++)
+
+            // Generate all but the last rope segment randomly
+            for (int i = 0; i < numLinks - 1; i++)
             {
                 int index = Random.Range(0, ropeSegments.Length);
-                GameObject newGeneratedSegmented = Instantiate(ropeSegments[index]);
-                newGeneratedSegmented.transform.parent = transform;
-                newGeneratedSegmented.transform.position = transform.position;
-                HingeJoint2D hinge = newGeneratedSegmented.GetComponent<HingeJoint2D>();
+                GameObject segment = Instantiate(ropeSegments[index], transform.position, Quaternion.identity, transform);
+
+                HingeJoint2D hinge = segment.GetComponent<HingeJoint2D>();
                 hinge.connectedBody = prevBody;
-                
+
                 JointAngleLimits2D limits = hinge.limits;
                 limits.max = ropeFlexibility;
                 limits.min = -ropeFlexibility;
                 hinge.limits = limits;
-                
-                prevBody = newGeneratedSegmented.GetComponent<Rigidbody2D>();
+
+                prevBody = segment.GetComponent<Rigidbody2D>();
+            }
+
+            // Generate the final rope segment (specific prefab)
+            if (finalRopeSegment != null)
+            {
+                GameObject finalSegment = Instantiate(finalRopeSegment, transform.position, Quaternion.identity, transform);
+
+                HingeJoint2D hinge = finalSegment.GetComponent<HingeJoint2D>();
+                hinge.connectedBody = prevBody;
+
+                JointAngleLimits2D limits = hinge.limits;
+                limits.max = ropeFlexibility;
+                limits.min = -ropeFlexibility;
+                hinge.limits = limits;
+            }
+            else
+            {
+                Debug.LogWarning("Final rope segment is not assigned!");
             }
         }
+
     }
 }
