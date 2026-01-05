@@ -191,7 +191,7 @@ namespace TarodevController
         
         private void HandleArmVisibility()
         {
-            bool ctrlHeld = _playerAbilities.ShowCtrlOverlay;
+            bool ctrlHeld = _playerAbilities.ShowCtrlOverlay && _playerAbilities.enabled;
 
             _spriteArm.enabled = !ctrlHeld;
             _deviceArm.enabled = ctrlHeld;
@@ -220,7 +220,7 @@ namespace TarodevController
         {
             if (_scannerObject == null) return;
 
-            bool ctrlHeld = _playerAbilities.ShowCtrlOverlay;
+            bool ctrlHeld = _playerAbilities.ShowCtrlOverlay && _playerAbilities.enabled;
             _scannerObject.SetActive(ctrlHeld);
             
             if (!ctrlHeld) return;
