@@ -22,6 +22,14 @@ namespace GameManagement.Audio
         [FormerlySerializedAs("audioManagerSettings")] [SerializeField] private AudioManagerSettingsSO audioManagerSettingsSo;
 
         [SerializeField] private bool useMixer = true;
+
+        [SerializeField] private AudioClip level1Music;
+        [SerializeField] private AudioClip level2Music;
+        [SerializeField] private AudioClip level3Music;
+        [SerializeField] private AudioClip level4Music;
+        
+        [SerializeField] private AudioClip menuMusic;
+        
         
         public void SetMasterVolume(float volume)
         {
@@ -78,31 +86,55 @@ namespace GameManagement.Audio
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (scene.name == "TitleScreen")
+            PlayMusicForScene(scene.name);
+        }
+
+        private void PlayMusicForScene(string sceneName)
+        {
+            AudioClip clip = GetMusicClipForScene(sceneName);
+            if (clip == null) return;
+
+            if (musicSource.clip == clip && musicSource.isPlaying)
+                return;
+
+            musicSource.clip = clip;
+            musicSource.loop = true;
+            musicSource.Play();
+        }
+
+        private AudioClip GetMusicClipForScene(string sceneName)
+        {
+            switch (sceneName)
             {
-                PlayMenuMusicLoop();
-            }
-            else if (scene.name == "Level1" ||
-                     scene.name == "SpeedRun" ||
-                     scene.name == "SandBox")
-            {
-                PlayGameMusicLoop();
+                case "TitleScreen":
+                    return menuMusic;
+
+                case "DemoLevel1":
+                    return level1Music;
+
+                case "DemoLevel2":
+                    return level2Music;
+
+                case "DemoLevel3":
+                    return level3Music;
+
+                case "DemoLevel4":
+                    return level4Music;
+
+                //case "SpeedRun":
+                //case "SandBox":
+                    //return level1Music; // or whichever fits best
+
+                default:
+                    return menuMusic;
             }
         }
 
 
         // Start is called before the first frame update
-        void Start()
+        private void Start()
         {
-            if (SceneManager.GetActiveScene().name == "TitleScreen")
-            {
-                PlayMenuMusicLoop();
-            } else if (SceneManager.GetActiveScene().name == "Level1" ||
-                       SceneManager.GetActiveScene().name == "SpeedRun" ||
-                       SceneManager.GetActiveScene().name == "SandBox")
-            {
-                PlayGameMusicLoop();
-            }
+            PlayMusicForScene(SceneManager.GetActiveScene().name);
         }
 
         public void PlayMenuMusicLoop()

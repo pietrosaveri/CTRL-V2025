@@ -43,6 +43,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -3883568265589493931, guid: 7ac88b950f6184f8e80336b83e71137b, type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -181,6 +182,11 @@ MonoBehaviour:
   soundBankSo: {fileID: 11400000, guid: 82b185c08a4d24e6aa46cb7b62386d93, type: 2}
   audioManagerSettingsSo: {fileID: 11400000, guid: d07fa68ea30194e8f885fcb67ea4f79f, type: 2}
   useMixer: 1
+  level1Music: {fileID: 8300000, guid: edbc418a593e3367a94694468340d127, type: 3}
+  level2Music: {fileID: 8300000, guid: e9b795c7bc01f95969fd9dab1703f702, type: 3}
+  level3Music: {fileID: 8300000, guid: b6a3d479109793affbe2a6e8bfb7f475, type: 3}
+  level4Music: {fileID: 8300000, guid: b1d8f29ae481fe89ab0cd2747cbf19b6, type: 3}
+  menuMusic: {fileID: 8300000, guid: bf4e30ebd16bece5ea389c7735102639, type: 3}
 --- !u!114 &1221826697467957039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,6 +243,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 1821594479182948492, guid: 7ac88b950f6184f8e80336b83e71137b, type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
