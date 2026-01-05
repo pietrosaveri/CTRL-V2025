@@ -17,6 +17,11 @@ namespace TarodevController
         [SerializeField] private SpriteRenderer _sprite;
         [SerializeField] private SpriteRenderer _spriteArm;
         [SerializeField] private SpriteRenderer _deviceArm;
+        
+        [Header("Device Arm Sprites")]
+        [SerializeField] private Sprite _deviceHorizontal;
+        [SerializeField] private Sprite _deviceUp;
+        [SerializeField] private Sprite _deviceDown;
 
         [Header("Settings")] [SerializeField, Range(1f, 3f)]
         private float _maxIdleSpeed = 2;
@@ -36,6 +41,16 @@ namespace TarodevController
         private PlayerController _player;
         private bool _grounded;
         private ParticleSystem.MinMaxGradient _currentGradient;
+
+        
+        private enum ArmAim
+        {
+            Horizontal,
+            Up,
+            Down
+        }
+
+        private ArmAim _armAim;
 
         private void Awake()
         {
@@ -70,6 +85,8 @@ namespace TarodevController
             HandleIdleSpeed();
 
             HandleCharacterTilt();
+            
+            UpdateArmAim();
             
             HandleArmVisibility();
             
@@ -158,9 +175,55 @@ namespace TarodevController
         private void HandleArmVisibility()
         {
             bool ctrlHeld = Input.GetKey(KeyCode.LeftControl);
+
             _spriteArm.enabled = !ctrlHeld;
             _deviceArm.enabled = ctrlHeld;
+
+            if (!ctrlHeld) return;
+
+            switch (_armAim)
+            {
+                case ArmAim.Up:
+                    _deviceArm.sprite = _deviceUp;
+                    break;
+
+                case ArmAim.Down:
+                    _deviceArm.sprite = _deviceDown != null
+                        ? _deviceDown
+                        : _deviceHorizontal;
+                    break;
+
+                default:
+                    _deviceArm.sprite = _deviceHorizontal;
+                    break;
+            }
         }
+
+        
+        private void UpdateArmAim()
+        {
+            // Vertical aim has priority
+            if (_player.FrameInput.y > 0.1f)
+            {
+                _armAim = ArmAim.Up;
+                return;
+            }
+
+            if (_player.FrameInput.y < -0.1f)
+            {
+                _armAim = ArmAim.Down;
+                return;
+            }
+
+            // ONLY switch back to horizontal if vertical input is neutral
+            if (Mathf.Abs(_player.FrameInput.x) > 0.1f)
+            {
+                _armAim = ArmAim.Horizontal;
+            }
+        }
+
+
+
 
         private static readonly int GroundedKey = Animator.StringToHash("Grounded");
         private static readonly int IdleSpeedKey = Animator.StringToHash("IdleSpeed");
