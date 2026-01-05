@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: AudioManagerSoundBank
   m_EditorClassIdentifier: 
   MenuMusicLoop:
-  - {fileID: 8300000, guid: 60b4f9379805e7570bb84b78e3269a21, type: 3}
+  - {fileID: 8300000, guid: bf4e30ebd16bece5ea389c7735102639, type: 3}
   GameMusicLoop:
-  - {fileID: 8300000, guid: f201f8fae0287fabbb5359b59c93644a, type: 3}
+  - {fileID: 8300000, guid: edbc418a593e3367a94694468340d127, type: 3}
+  - {fileID: 8300000, guid: e9b795c7bc01f95969fd9dab1703f702, type: 3}
+  - {fileID: 8300000, guid: b6a3d479109793affbe2a6e8bfb7f475, type: 3}
+  - {fileID: 8300000, guid: b1d8f29ae481fe89ab0cd2747cbf19b6, type: 3}
   FireSfx:
   - {fileID: 8300000, guid: ca0043348877c4429b91027a692e9fca, type: 3}
   - {fileID: 8300000, guid: 449992efeb38a48c699540c1eabb306a, type: 3}
