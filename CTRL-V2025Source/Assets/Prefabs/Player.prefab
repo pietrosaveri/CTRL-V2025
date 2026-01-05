@@ -10950,7 +10950,7 @@ MonoBehaviour:
   _deviceUp: {fileID: -430572844, guid: 16c738ad0ada17d42874fe1de8465ff4, type: 3}
   _deviceDown: {fileID: 1019527342, guid: 16c738ad0ada17d42874fe1de8465ff4, type: 3}
   _maxIdleSpeed: 2
-  _maxTilt: 5
+  _maxTilt: 2
   _tiltSpeed: 20
   _jumpParticles: {fileID: 2969068312619346371}
   _launchParticles: {fileID: 2969068312669941334}
