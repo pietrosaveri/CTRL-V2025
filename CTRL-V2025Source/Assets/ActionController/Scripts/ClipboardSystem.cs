@@ -64,6 +64,10 @@ namespace ActionController.Scripts
         [SerializeField] private RamSystem ramSystem;
         public RamSystem RamSystem => ramSystem;
 
+        [Header("Audio")]
+        [SerializeField] private AudioClip pasteSound;
+        private AudioSource _audioSource;
+
         private GameObject _copiedObject;         // Copied object
         public GameObject CopiedObject => _copiedObject;
         private Vector2 _copiedSize; // Copied object size
@@ -85,6 +89,10 @@ namespace ActionController.Scripts
             }
 
             Instance = this;
+            
+            // Initialize AudioSource
+            _audioSource = gameObject.AddComponent<AudioSource>();
+            _audioSource.playOnAwake = false;
         }
 
         // Copy
@@ -266,6 +274,12 @@ namespace ActionController.Scripts
             // Add to undo stack
             _undoSequence.Push(new UndoData(clone, UndoData.ActionType.Paste));
             Debug.Log($"Pasted {clone.name} at {pasteResult.Value.Position}");
+            
+            // Play paste sound effect
+            if (pasteSound != null && _audioSource != null)
+            {
+                _audioSource.PlayOneShot(pasteSound);
+            }
 
             // Add Paste cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Paste);

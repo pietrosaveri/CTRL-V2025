@@ -275,6 +275,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 573970034364739365, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 573970034364739365, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 573970034364739365, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 573970034364739365, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2445827698326091558, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: removeBug
       value: 
@@ -291,6 +307,22 @@ PrefabInstance:
       propertyPath: playerAbilities
       value: 
       objectReference: {fileID: 659075593}
+    - target: {fileID: 3003397699178081585, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3003397699178081585, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3003397699178081585, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3003397699178081585, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3091228683999929264, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: removeBug
       value: 
@@ -7099,7 +7131,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 8.4375
+      value: 9.260417
       objectReference: {fileID: 0}
     - target: {fileID: 4111984767364543762, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: boundsCollider
@@ -125836,6 +125868,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
+      propertyPath: explosionSound
+      value: 
+      objectReference: {fileID: 8300000, guid: f0ac1e5ffd6404d29bf8c4e7145b2ea9, type: 3}
     - target: {fileID: 1709588428708862098, guid: 6193b9246e4e2427cbd93aa51f30351d, type: 3}
       propertyPath: explosionPrefab
       value: 
