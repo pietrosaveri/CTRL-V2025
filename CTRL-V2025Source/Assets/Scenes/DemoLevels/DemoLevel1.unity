@@ -28341,6 +28341,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1767134491}
     m_Modifications:
+    - target: {fileID: 3596884034007917099, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
+      propertyPath: numLinks
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 4954533703104522708, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: m_ConnectedAnchor.x
       value: 441.528
@@ -31133,7 +31137,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3596884034007917099, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: numLinks
-      value: 10
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4954533703104522708, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: m_ConnectedAnchor.x
@@ -95786,7 +95790,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 10.03125
+      value: 8.4375
       objectReference: {fileID: 0}
     - target: {fileID: 4111984767364543762, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: boundsCollider
@@ -97949,7 +97953,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3596884034007917099, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: numLinks
-      value: 10
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4954533703104522708, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: m_ConnectedAnchor.x
