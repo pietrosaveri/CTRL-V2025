@@ -1,3 +1,4 @@
+using GameManagement.Audio;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UI.Scripts; // needed for SettingsScenePopupManager
@@ -55,6 +56,9 @@ namespace UI.Scripts
             pauseMenuUI.SetActive(false);
             Time.timeScale = 1f;
             IsPaused = false;
+            
+            // Resumes the music
+            AudioManager.Instance.ResumeMusic();
         }
 
         public void Pause()
@@ -62,10 +66,15 @@ namespace UI.Scripts
             Time.timeScale = 0f;
             pauseMenuUI.SetActive(true);
             IsPaused = true;
+            
+            // Pauses the music
+            AudioManager.Instance.PauseMusic();
         }
 
         public void Restart()
         {
+            AudioManager.Instance.ClearManualMusicPause();
+            
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
@@ -90,6 +99,7 @@ namespace UI.Scripts
         {
             Time.timeScale = 1f;
             IsPaused = false;
+            AudioManager.Instance.ClearManualMusicPause();
             SceneManager.LoadScene("TitleScreen");
             //Application.Quit();
         }
