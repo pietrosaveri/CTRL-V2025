@@ -35,7 +35,7 @@ namespace UI.Scripts
 
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (Input.GetKeyDown(KeyCode.Tab))
             {
                 // Esc is blocked ONLY if blockEscExit is true
                 if (_blockEscExit)
