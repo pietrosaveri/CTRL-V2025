@@ -590,6 +590,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ramSystem: {fileID: 7581463029409313518}
+  pasteSound: {fileID: 8300000, guid: 858fc145e165f4d9ebc2fcd6011411ab, type: 3}
   _timeBeforeBlockDelete: 5
 --- !u!114 &-2311132033582877753
 MonoBehaviour:
