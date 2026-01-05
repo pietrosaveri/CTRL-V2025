@@ -47580,8 +47580,8 @@ PolygonCollider2D:
       - {x: 655, y: 29}
       - {x: 655, y: 46}
       - {x: 38.999996, y: 46.000023}
-      - {x: 39, y: 11.999999}
-      - {x: -67.000305, y: 11.999969}
+      - {x: 39, y: 13.999999}
+      - {x: -67.000305, y: 13.999969}
       - {x: -66.99938, y: -5.9996076}
       - {x: 31.999516, y: -5.9999332}
       - {x: 32.000053, y: -14.000105}
@@ -50935,11 +50935,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 269.08994
+      value: -50.11
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 37.010014
+      value: 3.0249996
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.z
@@ -50951,7 +50951,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 10.03125
+      value: 9.260417
       objectReference: {fileID: 0}
     - target: {fileID: 4111984767364543762, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: boundsCollider
@@ -50976,6 +50976,10 @@ PrefabInstance:
     - target: {fileID: 6045821847537971006, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6819662840768322162, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: Damping.y
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6819662840768322162, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: CameraDistance
@@ -51055,11 +51059,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 269.09003
+      value: -50.11
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 37.324997
+      value: 3.0249996
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.z
@@ -113107,11 +113111,11 @@ PrefabInstance:
       objectReference: {fileID: 1792494080}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 270.2
+      value: -49
       objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 35.3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.z
