@@ -167,9 +167,13 @@ namespace ActionController.Scripts
             // --------- CLIMB UP ----------
             if (direction > 0)
             {
-                // Stop if above is null OR above has no RopeSegment (means it's the hook)
-                if (currentSeg.ropeConnectedAbove == null) return;
-                if (!currentSeg.ropeConnectedAbove.GetComponent<RopeSegment>()) return;
+                // If at the top of the rope (above is null or is the hook), detach from rope
+                if (currentSeg.ropeConnectedAbove == null || 
+                    !currentSeg.ropeConnectedAbove.GetComponent<RopeSegment>())
+                {
+                    Detach();
+                    return;
+                }
 
                 newSeg = currentSeg.ropeConnectedAbove;
             }
