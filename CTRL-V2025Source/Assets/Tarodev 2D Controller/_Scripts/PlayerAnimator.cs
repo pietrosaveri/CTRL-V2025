@@ -1,4 +1,5 @@
 using System;
+using ActionController.Scripts;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -9,6 +10,8 @@ namespace TarodevController
     /// </summary>
     public class PlayerAnimator : MonoBehaviour
     {
+        [SerializeField] private PlayerAbilities _playerAbilities;
+        
         [Header("References")] [SerializeField]
         private Animator _anim;
         [SerializeField]
@@ -66,6 +69,8 @@ namespace TarodevController
         {
             _source = GetComponent<AudioSource>();
             _player = GetComponentInParent<PlayerController>();
+
+            _playerAbilities = FindFirstObjectByType<PlayerAbilities>();
         }
 
         private void OnEnable()
@@ -214,8 +219,8 @@ namespace TarodevController
         private void HandleScannerVisibility()
         {
             if (_scannerObject == null) return;
-            
-            bool ctrlHeld = Input.GetKey(KeyCode.LeftControl);
+
+            bool ctrlHeld = _playerAbilities.ShowCtrlOverlay;
             _scannerObject.SetActive(ctrlHeld);
             
             if (!ctrlHeld) return;
