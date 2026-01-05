@@ -18,6 +18,16 @@ namespace TarodevController
         [SerializeField] private SpriteRenderer _spriteArm;
         [SerializeField] private SpriteRenderer _deviceArm;
         
+        [Header("Scanner")]
+        [SerializeField] private GameObject _scannerObject;
+        [SerializeField] private SpriteRenderer _scannerRenderer;
+        [SerializeField] private Animator _scannerAnimator;
+        
+        [Header("Scanner Offsets")]
+        [SerializeField] private Vector2 _scannerOffsetHorizontalRight = new Vector2(0.329f, 0.673f);
+        [SerializeField] private Vector2 _scannerOffsetUp = new Vector2(0.313f, 1.094f);
+        [SerializeField] private Vector2 _scannerOffsetDown = new Vector2(0f, -0.3f);
+        
         [Header("Device Arm Sprites")]
         [SerializeField] private Sprite _deviceHorizontal;
         [SerializeField] private Sprite _deviceUp;
@@ -89,6 +99,8 @@ namespace TarodevController
             UpdateArmAim();
             
             HandleArmVisibility();
+            
+            HandleScannerVisibility();
             
             _anim.SetFloat(SpeedX, Math.Abs(_player._frameVelocity.x));
             _animArm.SetFloat(SpeedX, Math.Abs(_player._frameVelocity.x));
@@ -197,6 +209,70 @@ namespace TarodevController
                     _deviceArm.sprite = _deviceHorizontal;
                     break;
             }
+        }
+
+        private void HandleScannerVisibility()
+        {
+            if (_scannerObject == null) return;
+            
+            bool ctrlHeld = Input.GetKey(KeyCode.LeftControl);
+            _scannerObject.SetActive(ctrlHeld);
+            
+            if (!ctrlHeld) return;
+            
+            // Position and rotate the scanner based on aim direction
+            Vector2 offset;
+            float rotation;
+            bool flipX;
+            
+            bool facingLeft = _sprite.flipX;
+            
+            switch (_armAim)
+            {
+                case ArmAim.Up:
+                    offset = _scannerOffsetUp;
+                    rotation = 90f;
+                    flipX = false;
+                    
+                    // Mirror X offset when facing left
+                    if (facingLeft)
+                    {
+                        offset.x = -offset.x;
+                    }
+                    break;
+                    
+                case ArmAim.Down:
+                    offset = _scannerOffsetDown;
+                    rotation = -90f;
+                    flipX = false;
+                    
+                    // Mirror X offset when facing left
+                    if (facingLeft)
+                    {
+                        offset.x = -offset.x;
+                    }
+                    break;
+                    
+                default: // Horizontal
+                    offset = _scannerOffsetHorizontalRight;
+                    rotation = 0f;
+                    flipX = facingLeft;
+                    
+                    // Mirror offset when facing left
+                    if (facingLeft)
+                    {
+                        offset.x = -offset.x;
+                    }
+                    break;
+            }
+            
+            // Apply position and rotation
+            _scannerObject.transform.localPosition = offset;
+            _scannerObject.transform.localRotation = Quaternion.Euler(0, 0, rotation);
+            _scannerRenderer.flipX = flipX;
+            
+            // Ensure scanner is always behind the body sprite
+            //_scannerRenderer.sortingOrder = _sprite.sortingOrder - 1;
         }
 
         
