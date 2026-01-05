@@ -1,4 +1,5 @@
 using Environment;
+using GameManagement.Audio;
 using GameSettings;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -24,6 +25,9 @@ namespace Events_CTRLV
 
         public void TriggerDeath()
         {
+            // Stops music
+            AudioManager.Instance.StopMusic();
+            
             Debug.Log("Player death triggered.");
             ShowGameOverUI();
         }

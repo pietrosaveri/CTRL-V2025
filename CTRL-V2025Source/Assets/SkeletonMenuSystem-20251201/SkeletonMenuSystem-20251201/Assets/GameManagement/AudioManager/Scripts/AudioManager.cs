@@ -30,6 +30,8 @@ namespace GameManagement.Audio
         
         [SerializeField] private AudioClip menuMusic;
         
+        private bool isManuallyPaused = false;
+        
         
         public void SetMasterVolume(float volume)
         {
@@ -91,8 +93,12 @@ namespace GameManagement.Audio
 
         private void PlayMusicForScene(string sceneName)
         {
+            if (isManuallyPaused)
+                return;
+
             AudioClip clip = GetMusicClipForScene(sceneName);
-            if (clip == null) return;
+            if (clip == null)
+                return;
 
             if (musicSource.clip == clip && musicSource.isPlaying)
                 return;
@@ -180,6 +186,38 @@ namespace GameManagement.Audio
                     break;
             }
             
+        }
+        
+        public void StopMusic()
+        {
+            isManuallyPaused = false;
+            musicSource.Stop();
+            //musicSource.clip = null;
+        }
+        
+        public void PauseMusic()
+        {
+            if (!musicSource.isPlaying)
+                return;
+
+            isManuallyPaused = true;
+            musicSource.Pause();
+        }
+
+        public void ResumeMusic()
+        {
+            if (!isManuallyPaused)
+                return;
+
+            isManuallyPaused = false;
+
+            if (musicSource.clip != null)
+                musicSource.UnPause();
+        }
+
+        public void ClearManualMusicPause()
+        {
+            isManuallyPaused = false;
         }
 
     }
