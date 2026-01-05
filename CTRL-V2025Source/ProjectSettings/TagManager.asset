@@ -50,6 +50,12 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Scanner
+    uniqueID: 2789764353
+    locked: 0
+  - name: Player
+    uniqueID: 2103142947
+    locked: 0
   - name: Firewall
     uniqueID: 3075562243
     locked: 0
