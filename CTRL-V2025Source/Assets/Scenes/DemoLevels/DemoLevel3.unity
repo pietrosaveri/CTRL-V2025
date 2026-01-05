@@ -7126,6 +7126,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6819662840768322162, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: Damping.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6819662840768322162, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: CameraDistance
       value: 8.4375
       objectReference: {fileID: 0}

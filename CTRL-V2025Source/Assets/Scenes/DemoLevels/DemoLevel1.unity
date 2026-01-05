@@ -95638,7 +95638,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 8.4375
+      value: 10.03125
       objectReference: {fileID: 0}
     - target: {fileID: 4111984767364543762, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: boundsCollider
@@ -95663,6 +95663,10 @@ PrefabInstance:
     - target: {fileID: 6045821847537971006, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6819662840768322162, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: Damping.y
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6819662840768322162, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: CameraDistance
