@@ -1,31 +1,10 @@
 fileFormatVersion: 2
-guid: aa1a748f5cae5ea469f79ba74fb900b0
+guid: 5ca591c66d4f20540b5ac5c784e5280b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8874844834464953493
-    second: playerCTRLZ_run_0
-  - first:
-      213: 9010976714677904161
-    second: playerCTRLZ_run_1
-  - first:
-      213: -6900318130210280923
-    second: playerCTRLZ_run_2
-  - first:
-      213: 5321305758361600680
-    second: playerCTRLZ_run_3
-  - first:
-      213: 5680186599024566321
-    second: playerCTRLZ_run_4
-  - first:
-      213: 2200310720728433386
-    second: playerCTRLZ_run_5
-  - first:
-      213: -76358088240132748
-    second: playerCTRLZ_run_6
-  - first:
-      213: 7362819853917186987
-    second: playerCTRLZ_run_7
+      213: -9155275520581837022
+    second: Scanner_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -117,181 +96,194 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: playerCTRLZ_run_0
+      name: Scanner_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 159
+        width: 114
+        height: 159
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22fd3e6bb6de1f080800000000000000
+      internalID: -9155275520581837022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scanner_1
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 159
+        width: 114
+        height: 159
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0666778f789a55248821da91cbe4c7b1
+      internalID: -247892565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scanner_2
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 159
+        width: 114
+        height: 159
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fd964a1505b7b644bd7b9aa7baad7bc
+      internalID: 144247292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scanner_3
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 159
+        width: 114
+        height: 159
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2589657b4aae5ff44bd1eff28f1a228a
+      internalID: -1667952542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scanner_4
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 36
-        height: 48
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 114
+        height: 159
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b6b810dd4a736d480800000000000000
-      internalID: -8874844834464953493
+      spriteID: 82f2dd2ef3d399749988049818f93b9f
+      internalID: -318249685
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: playerCTRLZ_run_1
+      name: Scanner_5
       rect:
         serializedVersion: 2
-        x: 36
+        x: 114
         y: 0
-        width: 36
-        height: 48
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 114
+        height: 159
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 12361bd649b6d0d70800000000000000
-      internalID: 9010976714677904161
+      spriteID: b9ac578e9a87de44daad04247006ac3e
+      internalID: -2089547728
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: playerCTRLZ_run_2
+      name: Scanner_6
       rect:
         serializedVersion: 2
-        x: 72
+        x: 228
         y: 0
-        width: 36
-        height: 48
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 114
+        height: 159
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 52ae0a358352d30a0800000000000000
-      internalID: -6900318130210280923
+      spriteID: 3c5947f999e60a049a64ff8699719d2d
+      internalID: 974146842
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: playerCTRLZ_run_3
+      name: Scanner_7
       rect:
         serializedVersion: 2
-        x: 108
+        x: 342
         y: 0
-        width: 36
-        height: 48
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 114
+        height: 159
+      alignment: 4
+      pivot: {x: 0, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a2426cc46319d940800000000000000
-      internalID: 5321305758361600680
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: playerCTRLZ_run_4
-      rect:
-        serializedVersion: 2
-        x: 144
-        y: 0
-        width: 36
-        height: 48
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1302bcced9314de40800000000000000
-      internalID: 5680186599024566321
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: playerCTRLZ_run_5
-      rect:
-        serializedVersion: 2
-        x: 180
-        y: 0
-        width: 36
-        height: 48
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ae2808851f2198e10800000000000000
-      internalID: 2200310720728433386
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: playerCTRLZ_run_6
-      rect:
-        serializedVersion: 2
-        x: 216
-        y: 0
-        width: 36
-        height: 48
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 47d08ba29b8b0fef0800000000000000
-      internalID: -76358088240132748
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: playerCTRLZ_run_7
-      rect:
-        serializedVersion: 2
-        x: 252
-        y: 0
-        width: 36
-        height: 48
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bab6de1b5adfd2660800000000000000
-      internalID: 7362819853917186987
+      spriteID: 64af401f0a8f5a74cadc5bf63d9025ba
+      internalID: -244166047
       vertices: []
       indices: 
       edges: []
@@ -300,7 +292,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 56e0d93cc231a6c468c384afae208422
+    spriteID: 830e00fce033e0c42af787cc3d7d4252
     internalID: 0
     vertices: []
     indices: 
@@ -310,14 +302,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      playerCTRLZ_run_0: -8874844834464953493
-      playerCTRLZ_run_1: 9010976714677904161
-      playerCTRLZ_run_2: -6900318130210280923
-      playerCTRLZ_run_3: 5321305758361600680
-      playerCTRLZ_run_4: 5680186599024566321
-      playerCTRLZ_run_5: 2200310720728433386
-      playerCTRLZ_run_6: -76358088240132748
-      playerCTRLZ_run_7: 7362819853917186987
+      Scanner_0: -9155275520581837022
+      Scanner_1: -247892565
+      Scanner_2: 144247292
+      Scanner_3: -1667952542
+      Scanner_4: -318249685
+      Scanner_5: -2089547728
+      Scanner_6: 974146842
+      Scanner_7: -244166047
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
