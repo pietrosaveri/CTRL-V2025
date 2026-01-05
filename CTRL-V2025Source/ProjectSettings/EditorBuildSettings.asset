@@ -50,6 +50,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/UI/GameOverScene_Realistic.unity
     guid: 6ab1bf6c233f442969b45f2fbcdd2e67
+  - enabled: 1
+    path: Assets/Scenes/UI/WebVersionInfoScene.unity
+    guid: 9873ae6d71e684ba2a52b87aef9d6254
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
