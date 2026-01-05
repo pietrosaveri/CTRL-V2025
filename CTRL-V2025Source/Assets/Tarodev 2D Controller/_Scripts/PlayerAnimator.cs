@@ -191,7 +191,7 @@ namespace TarodevController
         
         private void HandleArmVisibility()
         {
-            bool ctrlHeld = Input.GetKey(KeyCode.LeftControl);
+            bool ctrlHeld = _playerAbilities.ShowCtrlOverlay;
 
             _spriteArm.enabled = !ctrlHeld;
             _deviceArm.enabled = ctrlHeld;
