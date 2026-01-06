@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
   m_Name: Core_cables
   m_EditorClassIdentifier: 
-  m_DefaultSprite: {fileID: -2122014311, guid: a520d16f84f6f9a4d98e1cc830ca92b1, type: 3}
+  m_DefaultSprite: {fileID: -339647284, guid: a520d16f84f6f9a4d98e1cc830ca92b1, type: 3}
   m_DefaultGameObject: {fileID: 0}
   m_DefaultColliderType: 1
   m_TilingRules:
