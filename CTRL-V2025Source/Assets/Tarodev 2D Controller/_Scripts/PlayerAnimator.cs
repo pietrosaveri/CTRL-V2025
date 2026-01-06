@@ -53,6 +53,7 @@ namespace TarodevController
         private AudioSource _source;
         private PlayerController _player;
         private bool _grounded;
+        
         private ParticleSystem.MinMaxGradient _currentGradient;
 
         
@@ -106,6 +107,8 @@ namespace TarodevController
             HandleArmVisibility();
             
             HandleScannerVisibility();
+            
+            HandleFallingState();
             
             _anim.SetFloat(SpeedX, Math.Abs(_player._frameVelocity.x));
             _animArm.SetFloat(SpeedX, Math.Abs(_player._frameVelocity.x));
@@ -302,14 +305,20 @@ namespace TarodevController
                 _armAim = ArmAim.Horizontal;
             }
         }
-
-
+        
+        private void HandleFallingState()
+        {
+            bool isFalling = !_grounded && _player._frameVelocity.y < -0.1f;
+            _anim.SetBool(FallKey, isFalling);
+            _animArm.SetBool(FallKey, isFalling);
+        }
 
 
         private static readonly int GroundedKey = Animator.StringToHash("Grounded");
         private static readonly int IdleSpeedKey = Animator.StringToHash("IdleSpeed");
         private static readonly int JumpKey = Animator.StringToHash("Jump");
         private static readonly int SpeedX = Animator.StringToHash("SpeedX");
+        private static readonly int FallKey = Animator.StringToHash("Fall");
     }
     
     
