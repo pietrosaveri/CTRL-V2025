@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7ea7c8800c0ca144091d32274b9e11fa
+guid: 610549a0cbf24784bbd9ee33ee8afff0
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,7 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Jump_0
+      name: playerCTRLZ_JumpingArm_0
       rect:
         serializedVersion: 2
         x: 0
@@ -125,14 +125,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f4bc673f88025e4f8af5e287997df09
-      internalID: 19301532
+      spriteID: 586fe5fadf068d14b8c83c1d3a9047ac
+      internalID: 1055213688
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_1
+      name: playerCTRLZ_JumpingArm_1
       rect:
         serializedVersion: 2
         x: 32
@@ -147,14 +147,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6f898e9f83181a4b8dde69548338816
-      internalID: -1377153659
+      spriteID: 8936a91a3bfbd594c962980b236855c6
+      internalID: 12093893
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_2
+      name: playerCTRLZ_JumpingArm_2
       rect:
         serializedVersion: 2
         x: 64
@@ -169,14 +169,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c93c6e672f110cc449c06b966bbe9bdd
-      internalID: 660723036
+      spriteID: 71bd877b90d34224f9343e5cb08f1906
+      internalID: 2144547050
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_3
+      name: playerCTRLZ_JumpingArm_3
       rect:
         serializedVersion: 2
         x: 96
@@ -191,14 +191,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91035d18540087c4db6d3e1170bf510e
-      internalID: -1801546850
+      spriteID: 0225edca772d71544be5c2350852deb5
+      internalID: 709320787
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_4
+      name: playerCTRLZ_JumpingArm_4
       rect:
         serializedVersion: 2
         x: 128
@@ -213,14 +213,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b03e7f591d21b846b7226c6218974fb
-      internalID: 1826184177
+      spriteID: 48ee5bd2653d82e44b8c4fe7587046ad
+      internalID: -1879035405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump_5
+      name: playerCTRLZ_JumpingArm_5
       rect:
         serializedVersion: 2
         x: 160
@@ -235,8 +235,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1474e427739c7f941b3c489034a666d5
-      internalID: 600274148
+      spriteID: 9fc007edb1758a146a57463e7f699fe5
+      internalID: -1591168905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerCTRLZ_JumpingArm_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 32
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a5125f888c951c419f1f4cd39a5d8e8
+      internalID: -1319406132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: playerCTRLZ_JumpingArm_7
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 32
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c49731acc650a04dbc29d353c2556c9
+      internalID: 608190459
       vertices: []
       indices: 
       edges: []
@@ -245,7 +289,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: fb91785cada750f4db35b703b2b3275e
+    spriteID: 1e183608bc67ab34f85e16777fadafee
     internalID: 0
     vertices: []
     indices: 
@@ -255,12 +299,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Jump_0: 19301532
-      Jump_1: -1377153659
-      Jump_2: 660723036
-      Jump_3: -1801546850
-      Jump_4: 1826184177
-      Jump_5: 600274148
+      playerCTRLZ_JumpingArm_0: 1055213688
+      playerCTRLZ_JumpingArm_1: 12093893
+      playerCTRLZ_JumpingArm_2: 2144547050
+      playerCTRLZ_JumpingArm_3: 709320787
+      playerCTRLZ_JumpingArm_4: -1879035405
+      playerCTRLZ_JumpingArm_5: -1591168905
+      playerCTRLZ_JumpingArm_6: -1319406132
+      playerCTRLZ_JumpingArm_7: 608190459
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
