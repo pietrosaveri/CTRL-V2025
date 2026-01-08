@@ -112,7 +112,10 @@ namespace TarodevController
 
             HandleIdleSpeed();
 
-            HandleCharacterTilt();
+            if (_ropeSwing == null || !_ropeSwing.IsAttached())
+            {
+                HandleCharacterTilt();
+            }
             
             UpdateArmAim();
             
