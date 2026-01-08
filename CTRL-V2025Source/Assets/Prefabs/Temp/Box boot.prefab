@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3561013999555896266}
   - component: {fileID: 4672189107960727343}
   m_Layer: 6
-  m_Name: Box red
+  m_Name: Box boot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
