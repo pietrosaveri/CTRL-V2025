@@ -6327,6 +6327,7 @@ MonoBehaviour:
   _deviceHorizontal: {fileID: -6930148706045914999, guid: 16c738ad0ada17d42874fe1de8465ff4, type: 3}
   _deviceUp: {fileID: 1377791255, guid: 16c738ad0ada17d42874fe1de8465ff4, type: 3}
   _deviceDown: {fileID: -5389815250982078727, guid: 16c738ad0ada17d42874fe1de8465ff4, type: 3}
+  _ropeHangingSprite: {fileID: 21300000, guid: 731c69a1022e5b9418db80896bd28434, type: 3}
   _maxIdleSpeed: 2
   _maxTilt: 3
   _tiltSpeed: 20
