@@ -191,9 +191,11 @@ namespace GameManagement.Audio
         public void StopMusic()
         {
             isManuallyPaused = false;
-            musicSource.Stop();
-            //musicSource.clip = null;
+
+            if (musicSource != null)
+                musicSource.Stop();
         }
+
         
         public void PauseMusic()
         {
