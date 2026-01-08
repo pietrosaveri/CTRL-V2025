@@ -175,9 +175,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0.035185184
-    width: 1.575
-    height: 1.5749999
+    y: 0.27962962
+    width: 0.38802084
+    height: 0.3880208
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -356,6 +356,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 563937709}
   m_CullTransparentMesh: 1
+--- !u!1 &592840572 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7244745168466507706, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+  m_PrefabInstance: {fileID: 1842636281}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &592840575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592840572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59b51091cd964427b263cf368eac473, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  category: 1
 --- !u!1 &697270931
 GameObject:
   m_ObjectHideFlags: 0
@@ -1066,6 +1084,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1573330641}
   m_CullTransparentMesh: 1
+--- !u!1 &1632603564 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7244745169479261202, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+  m_PrefabInstance: {fileID: 1842636281}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1632603566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1632603564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59b51091cd964427b263cf368eac473, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  category: 0
 --- !u!1001 &1842636281
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1121,7 +1157,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7244745169479261202, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1632603566}
+    - targetCorrespondingSourceObject: {fileID: 7244745168466507706, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 592840575}
   m_SourcePrefab: {fileID: 100100000, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
