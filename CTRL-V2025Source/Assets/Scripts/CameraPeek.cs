@@ -17,7 +17,9 @@ public class CameraPeek : MonoBehaviour
     private CinemachineCamera cam;
     private CinemachinePositionComposer positionComposer;
 
-    private float restingOffsetY;
+    private float _baseOffsetY;      // The original offset from the composer
+    private float _zoneOffsetY;      // Additional offset from camera zones
+    private float restingOffsetY;    // Combined: _baseOffsetY + _zoneOffsetY
     private float targetOffsetY;
 
     private float holdTimer;
@@ -57,11 +59,28 @@ public class CameraPeek : MonoBehaviour
             return;
         }
 
-        restingOffsetY = positionComposer.TargetOffset.y;
+        _baseOffsetY = positionComposer.TargetOffset.y;
+        _zoneOffsetY = 0f;
+        restingOffsetY = _baseOffsetY;
         targetOffsetY = restingOffsetY;
 
         originalDamping = positionComposer.Damping;
     }
+
+    /// <summary>
+    /// Called by CinemachineCameraZone to adjust the camera's resting offset.
+    /// </summary>
+    /// <param name="zoneOffset">The offset to add (negative = look down, positive = look up)</param>
+    public void SetZoneOffset(float zoneOffset)
+    {
+        _zoneOffsetY = zoneOffset;
+        restingOffsetY = _baseOffsetY + _zoneOffsetY;
+    }
+
+    /// <summary>
+    /// Get the base offset (without zone adjustments)
+    /// </summary>
+    public float GetBaseOffset() => _baseOffsetY;
 
     void LateUpdate()
     {

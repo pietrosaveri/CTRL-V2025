@@ -4,27 +4,23 @@ using Unity.Cinemachine;
 /// <summary>
 /// Trigger zone that shifts the Cinemachine camera offset when the player enters.
 /// Perfect for vertical parkour sections where you need to see more below the player.
+/// Works WITH CameraPeek script - modifies its resting offset instead of fighting it.
 /// </summary>
 [RequireComponent(typeof(Collider2D))]
 public class CinemachineCameraZone : MonoBehaviour
 {
-    [Header("Cinemachine Reference")]
-    [Tooltip("The Cinemachine Camera to modify (will auto-find if null)")]
-    [SerializeField] private CinemachineCamera targetCamera;
-
     [Header("Vertical Offset Settings")]
-    [Tooltip("Y offset when in this zone (negative = see more below, positive = see more above)")]
-    [SerializeField] private float targetOffsetY = -3f;
+    [Tooltip("Y offset to ADD when in this zone (negative = see more below, positive = see more above)")]
+    [SerializeField] private float zoneOffsetY = -3f;
 
     [Header("Transition")]
     [Tooltip("How quickly to transition to zone settings")]
-    [SerializeField] private float transitionSpeed = 3f;
+    [SerializeField] private float transitionSpeed = 5f;
 
-    private CinemachinePositionComposer _positionComposer;
-    private float _originalOffsetY;
+    private CameraPeek _cameraPeek;
     private bool _playerInZone = false;
-    
-    private float _currentOffsetY;
+    private float _currentZoneOffset = 0f;
+    private float _targetZoneOffset = 0f;
 
     private void Awake()
     {
@@ -38,34 +34,17 @@ public class CinemachineCameraZone : MonoBehaviour
 
     private void Start()
     {
-        // Auto-find camera if not assigned
-        if (targetCamera == null)
-        {
-            targetCamera = FindFirstObjectByType<CinemachineCamera>();
-        }
+        // Find CameraPeek script (should be on the CinemachineCamera)
+        _cameraPeek = FindFirstObjectByType<CameraPeek>();
 
-        if (targetCamera == null)
+        if (_cameraPeek == null)
         {
-            Debug.LogError("[CinemachineCameraZone] No CinemachineCamera found!");
+            Debug.LogError("[CinemachineCameraZone] No CameraPeek script found! This zone works with CameraPeek.");
             enabled = false;
             return;
         }
 
-        // Get the PositionComposer component
-        _positionComposer = targetCamera.GetCinemachineComponent(CinemachineCore.Stage.Body) as CinemachinePositionComposer;
-
-        if (_positionComposer == null)
-        {
-            Debug.LogError("[CinemachineCameraZone] CinemachineCamera needs a PositionComposer!");
-            enabled = false;
-            return;
-        }
-
-        // Store original values
-        _originalOffsetY = _positionComposer.TargetOffset.y;
-        _currentOffsetY = _originalOffsetY;
-
-        Debug.Log($"[CinemachineCameraZone] Initialized. Original offset Y: {_originalOffsetY}");
+        Debug.Log($"[CinemachineCameraZone] Initialized. Zone offset: {zoneOffsetY}");
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -73,7 +52,8 @@ public class CinemachineCameraZone : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             _playerInZone = true;
-            Debug.Log($"[CinemachineCameraZone] Player ENTERED zone '{gameObject.name}' - shifting camera offset to {targetOffsetY}");
+            _targetZoneOffset = zoneOffsetY;
+            Debug.Log($"[CinemachineCameraZone] Player ENTERED zone '{gameObject.name}' - adding offset {zoneOffsetY}");
         }
     }
 
@@ -82,23 +62,20 @@ public class CinemachineCameraZone : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             _playerInZone = false;
-            Debug.Log($"[CinemachineCameraZone] Player EXITED zone '{gameObject.name}' - returning to original offset {_originalOffsetY}");
+            _targetZoneOffset = 0f;
+            Debug.Log($"[CinemachineCameraZone] Player EXITED zone '{gameObject.name}' - removing offset");
         }
     }
 
-    private void Update()
+    private void LateUpdate()
     {
-        if (_positionComposer == null) return;
+        if (_cameraPeek == null) return;
 
-        float goalOffsetY = _playerInZone ? targetOffsetY : _originalOffsetY;
+        // Smoothly transition the zone offset
+        _currentZoneOffset = Mathf.MoveTowards(_currentZoneOffset, _targetZoneOffset, Time.deltaTime * transitionSpeed);
 
-        // Smoothly interpolate offset
-        _currentOffsetY = Mathf.Lerp(_currentOffsetY, goalOffsetY, Time.deltaTime * transitionSpeed);
-
-        // Apply the offset
-        Vector3 offset = _positionComposer.TargetOffset;
-        offset.y = _currentOffsetY;
-        _positionComposer.TargetOffset = offset;
+        // Tell CameraPeek to use this offset
+        _cameraPeek.SetZoneOffset(_currentZoneOffset);
     }
 
     // Visual debugging in editor
@@ -114,7 +91,7 @@ public class CinemachineCameraZone : MonoBehaviour
         // Draw arrow showing camera shift direction
         Gizmos.color = Color.yellow;
         Vector3 center = col.bounds.center;
-        Vector3 arrowEnd = center + Vector3.up * targetOffsetY;
+        Vector3 arrowEnd = center + Vector3.up * zoneOffsetY;
         Gizmos.DrawLine(center, arrowEnd);
     }
 }
