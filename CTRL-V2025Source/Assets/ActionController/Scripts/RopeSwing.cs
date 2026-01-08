@@ -244,5 +244,11 @@ namespace ActionController.Scripts
 
             isClimbing = false;
         }
+        
+        // Add this method anywhere in the RopeSwing class
+        public bool IsAttached()
+        {
+            return attached;
+        }
     }
 }
