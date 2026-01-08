@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1709588428708862098}
   - component: {fileID: 1801034084716629819}
   - component: {fileID: 8981323424909153581}
+  - component: {fileID: 918459438537052518}
   m_Layer: 6
   m_Name: Trojan
   m_TagString: Untagged
@@ -212,3 +213,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minOffset: 0
   maxOffset: 1
+--- !u!114 &918459438537052518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9075513307197966011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eddb600ea01a32845ad38736bd1f70f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 1, g: 1, b: 1, a: 1}
