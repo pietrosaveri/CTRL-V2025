@@ -2,6 +2,8 @@ using System;
 using ActionController.Scripts;
 using UnityEngine;
 using Random = UnityEngine.Random;
+// Custom
+using UnityEngine.Tilemaps;
 
 namespace TarodevController
 {
@@ -176,7 +178,7 @@ namespace TarodevController
             }
         }
 
-        private void DetectGroundColor()
+        /*private void DetectGroundColor()
         {
             var hit = Physics2D.Raycast(transform.position, Vector3.down, 2);
 
@@ -184,7 +186,30 @@ namespace TarodevController
             var color = r.color;
             _currentGradient = new ParticleSystem.MinMaxGradient(color * 0.9f, color * 1.2f);
             SetColor(_moveParticles);
+        }*/
+        
+        // Custom ***************************************************************************************************************************************
+        private void DetectGroundColor()
+        {
+            var hit = Physics2D.Raycast(transform.position, Vector2.down, 2f);
+            if (!hit || hit.collider.isTrigger) return;
+
+            if (hit.collider.TryGetComponent(out SurfaceColor surface))
+            {
+                ApplyColor(surface.Color);
+            }
         }
+
+        private void ApplyColor(Color c)
+        {
+            _currentGradient = new ParticleSystem.MinMaxGradient(
+                c * 0.9f,
+                c * 1.2f
+            );
+            SetColor(_moveParticles);
+        }
+
+        // **********************************************************************************************************************************************
 
         private void SetColor(ParticleSystem ps)
         {
