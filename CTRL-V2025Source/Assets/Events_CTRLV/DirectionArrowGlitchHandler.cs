@@ -12,6 +12,8 @@ namespace Events_CTRLV
 
         private Transform target;        // Runtime target passed from GameObjectEventChannel (Passed Enemy_DeadPixel)
         private Vector3 originalScale;
+        
+        [SerializeField] private float centerYOffset = 0.4f; // center of the player
 
         private void Awake()
         {
@@ -48,13 +50,16 @@ namespace Events_CTRLV
         private void Update()
         {
             if (target == null || arrowRenderer == null) return;
-
+            
+            // From center of the player
+            Vector3 playerCenter = transform.position + Vector3.up * centerYOffset;
+            
             // Direction towards target
-            Vector2 dir = (target.position - transform.position).normalized;
-
+            Vector2 dir = (target.position - playerCenter).normalized;
+            
             // Position around player
             Vector2 offset = dir * baseRadius;
-            arrowRenderer.transform.position = transform.position + (Vector3)offset;
+            arrowRenderer.transform.position = playerCenter + (Vector3)offset;
 
             // Rotation towards target
             float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
