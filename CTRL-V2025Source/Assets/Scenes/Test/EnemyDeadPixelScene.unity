@@ -1318,6 +1318,22 @@ PrefabInstance:
       propertyPath: playerAbilities
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 573970034364739365, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 573970034364739365, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 573970034364739365, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 573970034364739365, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1894829245749667040, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_Name
       value: AbilityIndicators
@@ -1337,6 +1353,22 @@ PrefabInstance:
     - target: {fileID: 2897648217095823462, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_ReferenceResolution.x
       value: 800
+      objectReference: {fileID: 0}
+    - target: {fileID: 3003397699178081585, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3003397699178081585, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3003397699178081585, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3003397699178081585, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3091228683999929264, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: playerAbilities
