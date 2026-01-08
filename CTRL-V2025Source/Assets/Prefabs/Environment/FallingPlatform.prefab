@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6341948050809285409}
   - component: {fileID: 4227122897219649952}
   - component: {fileID: 5236719448047121783}
+  - component: {fileID: -1607076033420473281}
   m_Layer: 0
   m_Name: FallingPlatform
   m_TagString: Untagged
@@ -212,3 +213,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &-1607076033420473281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1126567271179266962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eddb600ea01a32845ad38736bd1f70f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 1, g: 1, b: 1, a: 1}
