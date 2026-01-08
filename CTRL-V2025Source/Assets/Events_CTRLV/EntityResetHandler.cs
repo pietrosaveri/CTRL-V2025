@@ -5,18 +5,14 @@ namespace Events_CTRLV
     public class EntityResetHandler : MonoBehaviour
     {
         private Vector3 initialPosition;
-        private SpriteRenderer sr;
+        private SpriteRenderer[] spriteRenderers;
         private Collider2D[] colliders;
-        private Color originalColor;
 
         void Awake()
         {
             initialPosition = transform.position;
-            sr = GetComponent<SpriteRenderer>();
+            spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
             colliders = GetComponents<Collider2D>(); // Get every collider (trigger and not trigger)
-            
-            if (sr)
-                originalColor = sr.color;
         }
 
         public void HideEntity(GameObject go)
@@ -39,7 +35,8 @@ namespace Events_CTRLV
             }
 
             // Disable entity colliders and sprite
-            if (sr) sr.enabled = false;
+            foreach (var sr in spriteRenderers)
+                if (sr) sr.enabled = false;
             foreach (var c in colliders)
                 if (c) c.enabled = false;
         }
@@ -65,7 +62,8 @@ namespace Events_CTRLV
             }
 
             // Enable entity colliders and sprite
-            if (sr) sr.enabled = true;
+            foreach (var sr in spriteRenderers)
+                if (sr) sr.enabled = true;
             foreach (var c in colliders)
                 if (c) c.enabled = true;
         }
@@ -104,12 +102,13 @@ namespace Events_CTRLV
         
         private void SetOpacity(float alpha)
         {
-            if (!sr) return;
-
-            Color c = sr.color;
-            c.a = alpha;
-            sr.color = c;
+            foreach (var sr in spriteRenderers)
+            {
+                if (!sr) continue;
+                Color c = sr.color;
+                c.a = alpha;
+                sr.color = c;
+            }
         }
-
     }
 }
