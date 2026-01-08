@@ -1112,6 +1112,7 @@ MonoBehaviour:
   baseRadius: 1
   scaleAmplitude: 0.1
   scaleSpeed: 2
+  centerYOffset: 0.4
 --- !u!1 &1594480959922264546
 GameObject:
   m_ObjectHideFlags: 0
@@ -21577,7 +21578,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5337553939751704799}
   - component: {fileID: 2673320176702338904}
-  - component: {fileID: 8397113336058861627}
   m_Layer: 3
   m_Name: Arrow
   m_TagString: Untagged
@@ -21655,28 +21655,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &8397113336058861627
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6581267351674081330}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 23c52a4edb85a6345888f1d1bf67686d, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7547829330576834231
 GameObject:
   m_ObjectHideFlags: 0
