@@ -46,7 +46,7 @@ Material:
     - _GlitchStrength: 0.02
     - _GridSize: 32
     - _Noise: 0.12
-    - _Progress: 0
+    - _Progress: 0.39491755
     - _Radius: 0.24197924
     - _ZWrite: 0
     m_Colors:
