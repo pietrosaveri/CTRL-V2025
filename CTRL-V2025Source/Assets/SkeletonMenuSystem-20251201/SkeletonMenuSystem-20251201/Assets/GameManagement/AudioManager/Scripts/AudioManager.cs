@@ -50,6 +50,9 @@ namespace GameManagement.Audio
 
         public void SetMusicVolume(float volume)
         {
+            if (musicSource == null) 
+                return;
+            
             if (useMixer)
             {
                 float mixerVolume = AudioManager.SliderToDB(volume, audioManagerSettingsSo.MusicMaxDb);
@@ -196,14 +199,18 @@ namespace GameManagement.Audio
                 musicSource.Stop();
         }
 
-        
+
         public void PauseMusic()
         {
-            if (!musicSource.isPlaying)
+            if (musicSource == null || !musicSource.isPlaying)
                 return;
 
             isManuallyPaused = true;
-            musicSource.Pause();
+
+            if (musicSource.clip != null)
+            {
+                musicSource.Pause();
+            }
         }
 
         public void ResumeMusic()
