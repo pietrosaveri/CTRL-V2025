@@ -275,7 +275,7 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Solved single frame collision (Tarodev controller)
 - Bug attaches to player
 
-### Dicember 2th
+### Dicember 2nd
 
 - Implemented enemy follow player
 - Implemented capacitor kill enemies
@@ -292,9 +292,9 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 
 - Turrets puts destroyed objects in stack (CTRL+Z)
 
-### Dicember 23th
+### Dicember 23rd
 
-### January 3th
+### January 3rd
 
 - Added glitchEffect (shader)
 - Added pixel effect to glitchEffect
