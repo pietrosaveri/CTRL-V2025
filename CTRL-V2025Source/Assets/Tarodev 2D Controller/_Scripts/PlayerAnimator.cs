@@ -37,6 +37,11 @@ namespace TarodevController
         [SerializeField] private Sprite _deviceHorizontal;
         [SerializeField] private Sprite _deviceUp;
         [SerializeField] private Sprite _deviceDown;
+        
+        [Header("Rope Hanging")]
+        [SerializeField] private Sprite _ropeHangingSprite;
+        private Sprite _originalSprite;
+        private RopeSwing _ropeSwing;
 
         [Header("Settings")] [SerializeField, Range(1f, 3f)]
         private float _maxIdleSpeed = 2;
@@ -74,6 +79,9 @@ namespace TarodevController
             _player = GetComponentInParent<PlayerController>();
 
             _playerAbilities = FindFirstObjectByType<PlayerAbilities>();
+            
+            _ropeSwing = GetComponentInParent<RopeSwing>();
+            _originalSprite = _sprite.sprite;
         }
 
         private void OnEnable()
@@ -95,6 +103,8 @@ namespace TarodevController
         private void Update()
         {
             if (_player == null) return;
+            
+            HandleRopeHangingSprite();
 
             DetectGroundColor();
 
@@ -102,7 +112,10 @@ namespace TarodevController
 
             HandleIdleSpeed();
 
-            HandleCharacterTilt();
+            if (_ropeSwing == null || !_ropeSwing.IsAttached())
+            {
+                HandleCharacterTilt();
+            }
             
             UpdateArmAim();
             
@@ -336,6 +349,29 @@ namespace TarodevController
             bool isFalling = !_grounded && _player._frameVelocity.y < -0.1f;
             _anim.SetBool(FallKey, isFalling);
             _animArm.SetBool(FallKey, isFalling);
+        }
+        
+        private void HandleRopeHangingSprite()
+        {
+            if (_ropeSwing != null && _ropeSwing.IsAttached())
+            {
+                // On rope - show hanging sprite and hide normal arm
+                _sprite.sprite = _ropeHangingSprite;
+                _spriteArm.enabled = false; // NEW: Hide the normal arm
+                _anim.enabled = false;
+                _animArm.enabled = false;
+            }
+            else
+            {
+                // Not on rope - restore normal sprite and animations
+                if (!_anim.enabled)
+                {
+                    _sprite.sprite = _originalSprite;
+                    _anim.enabled = true;
+                    _animArm.enabled = true;
+                    // Normal arm visibility will be handled by HandleArmVisibility()
+                }
+            }
         }
 
 
