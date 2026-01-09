@@ -125,6 +125,7 @@ namespace TarodevController
             var keyBindingsManager = KeyBindingsManager.Instance;
             
             // Override/add custom keys from KeyBindingsManager
+            /*
             if ((keyBindingsManager.GetKey(PlayerAction.MoveRight) != KeyCode.D 
                  || keyBindingsManager.GetKey(PlayerAction.MoveRight) == KeyCode.RightArrow) &&
                 Input.GetKey(keyBindingsManager.GetKey(GameSettings.PlayerAction.MoveRight))
@@ -145,6 +146,17 @@ namespace TarodevController
                 Input.GetKey(keyBindingsManager.GetKey(GameSettings.PlayerAction.LookDown))
                )
                 y -= 1f;
+            */
+
+            if (Input.GetKey(keyBindingsManager.GetKey(PlayerAction.MoveRight)))
+                x += 1;
+            if (Input.GetKey(keyBindingsManager.GetKey(PlayerAction.MoveLeft)))
+                x -= 1;
+
+            if (Input.GetKey(keyBindingsManager.GetKey(PlayerAction.LookUp)))
+                y += 1;
+            if (Input.GetKey(keyBindingsManager.GetKey(PlayerAction.LookDown)))
+                y -= 1;
 
             // Clamp the vector to avoid >1 magnitude diagonals
             return Vector2.ClampMagnitude(new Vector2(x, y), 1f);
