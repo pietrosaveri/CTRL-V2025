@@ -9,6 +9,8 @@ namespace Environment
         public static bool IsCheckpointActive = false;
         private static string lastSceneName = "";
 
+        [SerializeField] private Animator animator;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatic()
         {
@@ -36,6 +38,7 @@ namespace Environment
             {
                 LastCheckpointPosition = transform.position;
                 IsCheckpointActive = true;
+                animator.SetTrigger("Activate");
                 Debug.Log($"Checkpoint reached at: {LastCheckpointPosition}");
             }
         }
