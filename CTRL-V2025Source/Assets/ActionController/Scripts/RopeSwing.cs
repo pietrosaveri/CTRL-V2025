@@ -244,13 +244,15 @@ namespace ActionController.Scripts
                 Vector3 currentOldPos = oldSeg.gameObject.transform.position;
                 Vector3 targetPos = currentOldPos + initialOffset;
         
-                transform.position = Vector3.Lerp(currentOldPos, targetPos, t);
+                // Use MovePosition instead of directly setting transform.position
+                // This respects collisions even for Kinematic bodies
+                playerRb.MovePosition(Vector3.Lerp(currentOldPos, targetPos, t));
 
                 yield return null;
             }
 
-            // Snap exactly to final position
-            transform.position = newSeg.transform.position;
+            // Snap to final position using MovePosition to respect collisions
+            playerRb.MovePosition(newSeg.transform.position);
 
             // Re-enable attachments correctly
             oldSeg.isPlayerAttached = false;
