@@ -24,6 +24,9 @@ namespace ActionController.Scripts
         private float attachedAtTime;
         [SerializeField] private float timeToEnableJump = 0.2f;
         private int _playerDirection = 0;
+        
+        [Header("Visual Rotation")]
+        [SerializeField] private Transform visualTransform;
 
 
     void Awake()
@@ -36,6 +39,13 @@ namespace ActionController.Scripts
         {
             if (attached) gameObject.GetComponent<PlayerController>().enabled = false;
             else gameObject.GetComponent<PlayerController>().enabled = true;
+    
+            // Match rope segment rotation
+            if (attached && playerHj.connectedBody != null && visualTransform != null)
+            {
+                visualTransform.rotation = playerHj.connectedBody.transform.rotation;
+            }
+    
             CheckPlayerInputs();
         }
         
@@ -126,8 +136,14 @@ namespace ActionController.Scripts
                 if (seg)
                     seg.isPlayerAttached = false;
             }
-            
+    
             cachedVelocity = playerRb.linearVelocity;
+
+            // Reset visual rotation to upright
+            if (visualTransform != null)
+            {
+                visualTransform.rotation = Quaternion.identity;
+            }
 
             // Disable joint
             playerHj.enabled = false;
@@ -167,12 +183,11 @@ namespace ActionController.Scripts
             // --------- CLIMB UP ----------
             if (direction > 0)
             {
-                // If at the top of the rope (above is null or is the hook), detach from rope
+                // If at the top of the rope (above is null or is the hook), don't allow climbing
                 if (currentSeg.ropeConnectedAbove == null || 
                     !currentSeg.ropeConnectedAbove.GetComponent<RopeSegment>())
                 {
-                    Detach();
-                    return;
+                    return; // Just return, don't detach
                 }
 
                 newSeg = currentSeg.ropeConnectedAbove;
@@ -216,8 +231,8 @@ namespace ActionController.Scripts
 
             playerRb.bodyType = RigidbodyType2D.Kinematic;
 
-            Vector3 startPos = transform.position;
-            Vector3 endPos = newSeg.transform.position;
+            // Calculate the initial offset between segments (they're moving together)
+            Vector3 initialOffset = newSeg.transform.position - oldSeg.gameObject.transform.position;
             float elapsed = 0f;
 
             while (elapsed < climbDuration)
@@ -225,13 +240,17 @@ namespace ActionController.Scripts
                 elapsed += Time.deltaTime;
                 float t = elapsed / climbDuration;
 
-                transform.position = Vector3.Lerp(startPos, endPos, t);
+                // Follow the old segment's current position and smoothly lerp toward the offset
+                Vector3 currentOldPos = oldSeg.gameObject.transform.position;
+                Vector3 targetPos = currentOldPos + initialOffset;
+        
+                transform.position = Vector3.Lerp(currentOldPos, targetPos, t);
 
                 yield return null;
             }
 
             // Snap exactly to final position
-            transform.position = endPos;
+            transform.position = newSeg.transform.position;
 
             // Re-enable attachments correctly
             oldSeg.isPlayerAttached = false;
@@ -243,6 +262,12 @@ namespace ActionController.Scripts
             playerHj.enabled = true;
 
             isClimbing = false;
+        }
+        
+        // Add this method anywhere in the RopeSwing class
+        public bool IsAttached()
+        {
+            return attached;
         }
     }
 }

@@ -137,5 +137,5 @@ MonoBehaviour:
   - {fileID: 6133605571139388884, guid: 7f3e6e7f745d9844cbe209115fb4b150, type: 3}
   - {fileID: 6133605571139388884, guid: 8842562b35cf65744bc5929d64d9a94a, type: 3}
   finalRopeSegment: {fileID: 6133605571139388884, guid: 08e379c098fb84f40ab2b08f2c163ec9, type: 3}
-  numLinks: 8
-  ropeFlexibility: 15
+  numLinks: 4
+  ropeFlexibility: 5

@@ -433,6 +433,8 @@ GameObject:
   - component: {fileID: 6689047159197359644}
   - component: {fileID: 6958240892313198757}
   - component: {fileID: 8093506974162629641}
+  - component: {fileID: 5238010807170159342}
+  - component: {fileID: 5865517390441589473}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -466,7 +468,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1544650614272011804}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f61c64124c8575748994f087b9dc1b8a, type: 3}
   m_Name: 
@@ -510,7 +512,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 1
   m_AngularDamping: 0.05
-  m_GravityScale: 0
+  m_GravityScale: 1
   m_Material: {fileID: 6200000, guid: a081f785d315a2b43966f129ce852878, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -856,6 +858,7 @@ MonoBehaviour:
   jumpBoostFromRope: 20
   climbDuration: 0.15
   timeToEnableJump: 0.2
+  visualTransform: {fileID: 2969068311962969430}
 --- !u!114 &2326219311310296015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1113,6 +1116,51 @@ MonoBehaviour:
   scaleAmplitude: 0.1
   scaleSpeed: 2
   centerYOffset: 0.4
+--- !u!233 &5238010807170159342
+HingeJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 0
+  serializedVersion: 4
+  m_EnableCollision: 0
+  m_ConnectedRigidBody: {fileID: 0}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_AutoConfigureConnectedAnchor: 0
+  m_Anchor: {x: 0, y: 0}
+  m_ConnectedAnchor: {x: 0, y: 0}
+  m_UseConnectedAnchor: 1
+  m_UseMotor: 0
+  m_Motor:
+    m_MotorSpeed: 0
+    m_MaximumMotorForce: 10000
+  m_UseLimits: 0
+  m_AngleLimits:
+    m_LowerAngle: 0
+    m_UpperAngle: 359
+--- !u!114 &5865517390441589473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544650614272011804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c48c503707bd47c0aebc7091053aae32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerRb: {fileID: 0}
+  swingForce: 75
+  attachedTo: {fileID: 0}
+  jumpBoostFromRope: 40
+  climbDuration: 0.15
+  timeToEnableJump: 0.2
+  visualTransform: {fileID: 0}
 --- !u!1 &1594480959922264546
 GameObject:
   m_ObjectHideFlags: 0
@@ -6327,6 +6375,7 @@ MonoBehaviour:
   _deviceHorizontal: {fileID: -6930148706045914999, guid: 16c738ad0ada17d42874fe1de8465ff4, type: 3}
   _deviceUp: {fileID: 1377791255, guid: 16c738ad0ada17d42874fe1de8465ff4, type: 3}
   _deviceDown: {fileID: -5389815250982078727, guid: 16c738ad0ada17d42874fe1de8465ff4, type: 3}
+  _ropeHangingSprite: {fileID: 21300000, guid: 731c69a1022e5b9418db80896bd28434, type: 3}
   _maxIdleSpeed: 2
   _maxTilt: 3
   _tiltSpeed: 20
