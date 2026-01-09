@@ -227,7 +227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxLength: 50
-  growSpeed: 20
+  growSpeed: 25
   laserWidth: 1
   direction: 3
   originOffset: 0.45
