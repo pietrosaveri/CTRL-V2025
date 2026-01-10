@@ -108,7 +108,7 @@ namespace Environment.InteractableText
 
             tmpText = textGO.AddComponent<TextMeshProUGUI>();
             tmpText.fontSize = 36;
-            tmpText.color = Color.black;
+            tmpText.color = Color.white;
             tmpText.alignment = TextAlignmentOptions.Center;
             tmpText.enableWordWrapping = true;
             tmpText.text = "";
