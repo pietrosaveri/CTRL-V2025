@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace UI.Scripts
 {
@@ -7,32 +8,49 @@ namespace UI.Scripts
         public ImageCutscene cutsceneToPlayOnStart;
         public CutscenePlayer cutscenePlayer;
 
+        [Header("Scene Flow")]
+        public string sceneToLoadAfter; // leave empty if you don't want auto-load
+
         bool isPlaying;
 
         void Start()
         {
             if (cutsceneToPlayOnStart != null)
-                Play(cutsceneToPlayOnStart);
+                Play(cutsceneToPlayOnStart, sceneToLoadAfter);
         }
 
-        public void Play(ImageCutscene cutscene)
+        public void Play(ImageCutscene cutscene, string sceneAfter = null)
         {
             if (isPlaying) return;
 
             isPlaying = true;
+            sceneToLoadAfter = sceneAfter;
+
             cutscenePlayer.Play(cutscene, OnFinished);
         }
 
         void OnFinished()
         {
             isPlaying = false;
-            // optional: notify scene, enable input, load next scene, etc.
+            LoadNextSceneIfAny();
         }
 
         public void Skip()
         {
-            if (isPlaying)
-                cutscenePlayer.Skip();
+            if (!isPlaying) return;
+
+            cutscenePlayer.Skip();
+            isPlaying = false;
+
+            LoadNextSceneIfAny();
+        }
+
+        void LoadNextSceneIfAny()
+        {
+            if (!string.IsNullOrEmpty(sceneToLoadAfter))
+            {
+                SceneManager.LoadScene(sceneToLoadAfter);
+            }
         }
     }
 }
