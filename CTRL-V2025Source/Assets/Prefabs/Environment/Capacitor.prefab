@@ -248,8 +248,9 @@ MonoBehaviour:
   explosionSound: {fileID: 0}
   timerActiveColor: {r: 0.096918695, g: 0.6415094, b: 0.08170167, a: 1}
   timerInactiveColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  timerOffsetY: 0.8
-  timerFontSize: 10
+  timerOffsetY: 1
+  timerFontSize: 8
+  fontAsset: {fileID: 11400000, guid: f1bfe217e3a2c4a10b7dacaf672fe6af, type: 2}
   playerDeathEvent: {fileID: 11400000, guid: eeaf7bfb9aeaa394ebf7faa1f38f1b9b, type: 2}
   gameCompletedEvent: {fileID: 11400000, guid: 8a10119f590634a4797b55874c1a8bab, type: 2}
   _currentCountdown: 0
