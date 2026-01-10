@@ -96424,11 +96424,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 531.9055
+      value: 496.88943
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.9620652
+      value: 1.254014
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.z
@@ -96436,7 +96436,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 8.4375
+      value: 9.260417
       objectReference: {fileID: 0}
     - target: {fileID: 4111984767364543762, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: boundsCollider
@@ -96548,11 +96548,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 531.89
+      value: 496.89
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 11.025
+      value: 1.0250001
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.z
@@ -98102,11 +98102,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4631039866477152279, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: m_Size.y
-      value: 18.935478
+      value: 16.975655
       objectReference: {fileID: 0}
     - target: {fileID: 4631039866477152279, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: m_Offset.y
-      value: 9.247742
+      value: 8.26783
       objectReference: {fileID: 0}
     - target: {fileID: 4986024051772198708, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: distanceMax
@@ -123716,6 +123716,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fan (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4631039866477152279, guid: 110213649f233e3479e501318af55a29, type: 3}
+      propertyPath: m_Size.y
+      value: 14.5222845
+      objectReference: {fileID: 0}
+    - target: {fileID: 4631039866477152279, guid: 110213649f233e3479e501318af55a29, type: 3}
+      propertyPath: m_Offset.y
+      value: 7.041145
+      objectReference: {fileID: 0}
     - target: {fileID: 4986024051772198708, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: distanceMax
       value: 12
@@ -142529,11 +142537,11 @@ PrefabInstance:
       objectReference: {fileID: 1792494080}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 533
+      value: 498
       objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -147257,6 +147265,14 @@ PrefabInstance:
     - target: {fileID: 1581901416420225495, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: m_Name
       value: Fan
+      objectReference: {fileID: 0}
+    - target: {fileID: 4631039866477152279, guid: 110213649f233e3479e501318af55a29, type: 3}
+      propertyPath: m_Size.y
+      value: 13.542373
+      objectReference: {fileID: 0}
+    - target: {fileID: 4631039866477152279, guid: 110213649f233e3479e501318af55a29, type: 3}
+      propertyPath: m_Offset.y
+      value: 6.551189
       objectReference: {fileID: 0}
     - target: {fileID: 4986024051772198708, guid: 110213649f233e3479e501318af55a29, type: 3}
       propertyPath: distanceMax
