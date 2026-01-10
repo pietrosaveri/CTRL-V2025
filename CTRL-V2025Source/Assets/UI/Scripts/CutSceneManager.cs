@@ -9,7 +9,7 @@ namespace UI.Scripts
         public CutscenePlayer cutscenePlayer;
 
         [Header("Scene Flow")]
-        public string sceneToLoadAfter; // leave empty if you don't want auto-load
+        public string sceneToLoadAfter;
 
         bool isPlaying;
 
@@ -32,25 +32,24 @@ namespace UI.Scripts
         void OnFinished()
         {
             isPlaying = false;
-            LoadNextSceneIfAny();
+
+            if (!string.IsNullOrEmpty(sceneToLoadAfter))
+            {
+                SceneManager.LoadScene(sceneToLoadAfter);
+            }
+            else
+            {
+                cutscenePlayer.gameObject.SetActive(false);
+            }
         }
 
         public void Skip()
         {
             if (!isPlaying) return;
 
-            cutscenePlayer.Skip();
             isPlaying = false;
 
-            LoadNextSceneIfAny();
-        }
-
-        void LoadNextSceneIfAny()
-        {
-            if (!string.IsNullOrEmpty(sceneToLoadAfter))
-            {
-                SceneManager.LoadScene(sceneToLoadAfter);
-            }
+            cutscenePlayer.Skip(OnFinished);
         }
     }
 }
