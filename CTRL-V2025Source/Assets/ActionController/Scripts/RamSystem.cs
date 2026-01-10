@@ -10,6 +10,9 @@ namespace ActionController.Scripts
         [Header("Block RAM Settings")]
         [SerializeField] private int totalBlocks = 10;
         [SerializeField] private float blockLifetime = 5f;
+        
+        [Header("Critical Animation")]
+        [SerializeField] private GameObject ramOverloadedObject;
 
         private bool[] blocks;       // true = filled, false = empty
         private float[] timers;      // per-block decay
@@ -23,6 +26,21 @@ namespace ActionController.Scripts
 
         private void Start()
         {
+            if (ramOverloadedObject == null)
+            {
+                ramOverloadedObject = GameObject.Find("UI/UICanvas/RamOverload");
+        
+                if (ramOverloadedObject == null)
+                {
+                    Debug.LogWarning("RamOverload GameObject not found in scene!");
+                }
+                else
+                {
+                    // Make sure it starts hidden
+                    ramOverloadedObject.SetActive(false);
+                }
+            }
+            
             blocks = new bool[totalBlocks];
             timers = new float[totalBlocks];
 
@@ -41,6 +59,8 @@ namespace ActionController.Scripts
 
         private void Update()
         {
+            bool wasCritical = IsCritical;
+    
             // Decay only full blocks with timers
             for (int i = 0; i < totalBlocks; i++)
             {
@@ -56,6 +76,11 @@ namespace ActionController.Scripts
 
             // Critical threshold uses percentage
             IsCritical = RamCapacity >= settings.criticalThreshold;
+    
+            if (IsCritical != wasCritical && ramOverloadedObject != null)
+            {
+                ramOverloadedObject.SetActive(IsCritical);
+            }
         }
 
         public enum Ability
