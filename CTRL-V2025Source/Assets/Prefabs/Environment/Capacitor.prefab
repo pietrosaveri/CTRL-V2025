@@ -243,7 +243,7 @@ MonoBehaviour:
   explosionRadius: 5.94
   activationRadius: 5.2
   sparksEffect: {fileID: 0}
-  explosionPrefab: {fileID: 0}
+  explosionPrefab: {fileID: 6851198333491374096, guid: 2da199b900787a8468b9dcc5b59c8abb, type: 3}
   tickSound: {fileID: 0}
   explosionSound: {fileID: 0}
   timerActiveColor: {r: 0.096918695, g: 0.6415094, b: 0.08170167, a: 1}
@@ -252,7 +252,6 @@ MonoBehaviour:
   timerFontSize: 10
   playerDeathEvent: {fileID: 11400000, guid: eeaf7bfb9aeaa394ebf7faa1f38f1b9b, type: 2}
   gameCompletedEvent: {fileID: 11400000, guid: 8a10119f590634a4797b55874c1a8bab, type: 2}
-  CapacitorExplodedEvent: {fileID: 11400000, guid: 40f6a6aa9505695498fa3bc238748968, type: 2}
   _currentCountdown: 0
   _isActive: 0
   _hasExploded: 0
