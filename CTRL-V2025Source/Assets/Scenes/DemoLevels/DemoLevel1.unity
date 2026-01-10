@@ -18312,8 +18312,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: "You can also highlight blocks above you.\nUse your movement keys to
-        scan in its \ndirection."
+      value: 'You can also highlight blocks above you.
+
+        Use {LOOK_UP} {MOVE_LEFT}
+        {LOOK_DOWN} {MOVE_RIGHT} to scan in all directions.'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36220,10 +36222,10 @@ PrefabInstance:
       value: 'Jump on the cable and use it to reach the other side.
 
         Use
-        your movement keys to swing, then press
+        {LOOK_UP} {MOVE_LEFT} {LOOK_DOWN} {MOVE_RIGHT} to swing, then press
 
-        Space to jump when you are
-        ready!'
+        {JUMP}
+        to jump when you are ready!'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -37714,7 +37716,7 @@ PrefabInstance:
         If they catch you, you can''t use your abilities!
 
         Use
-        F a bunch of times to fix them'
+        {FIX_BUG} a bunch of times to fix them'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -38420,12 +38422,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: 'While holding CTRL:
+      value: 'While holding {CTRL}:
 
-        - Press C to copy the highlighted block
+        - Press {COPY} to copy the highlighted
+        block
 
-        -
-        Press V to paste the highlighted block'
+        - Press {PASTE} to paste the highlighted block'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -103597,7 +103599,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: You can jump with Space
+      value: You can jump with {JUMP}
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -150671,7 +150673,7 @@ PrefabInstance:
       propertyPath: text
       value: 'This is a copyable block.
 
-        Hold CTRL while it''s in the scanner
+        Hold {CTRL} while it''s in the scanner
         to highlight it'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -156271,7 +156273,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: Move left and right using  {MOVE_LEFT} and {MOVE_RIGHT}
+      value: Move left and right using {MOVE_LEFT} and {MOVE_RIGHT}
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

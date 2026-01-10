@@ -303,6 +303,7 @@ namespace GameSettings
                 case "CUT": return PlayerAction.Cut;
                 case "UNDO": return PlayerAction.Undo;
                 case "SHOW_MAP": return PlayerAction.ShowMap;
+                case "FIX_BUG": return PlayerAction.FixBug;
                 default: return null;
             }
         }
