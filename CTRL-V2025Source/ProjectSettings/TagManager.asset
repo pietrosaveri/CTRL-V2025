@@ -10,6 +10,7 @@ TagManager:
   - Rope
   - Turret
   - Destroyable
+  - FinalEnemyDestroyable
   layers:
   - Default
   - TransparentFX

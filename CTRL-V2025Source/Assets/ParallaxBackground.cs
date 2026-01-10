@@ -3,6 +3,7 @@ using Unity.Cinemachine;
 
 public class ParallaxCinemachine : MonoBehaviour
 {
+    [SerializeField] private Transform start;
     [System.Serializable]
     public class ParallaxLayer
     {
@@ -12,9 +13,13 @@ public class ParallaxCinemachine : MonoBehaviour
 
     public ParallaxLayer[] layers;
 
-    private Vector3 previousCameraPos;
-    private bool initialized = false;
-
+    void OnAwake()
+    {
+        if (start == null)
+        {
+            start = transform;
+        }
+    }
     void OnEnable()
     {
         CinemachineCore.CameraUpdatedEvent.AddListener(OnCameraUpdated);
@@ -30,23 +35,11 @@ public class ParallaxCinemachine : MonoBehaviour
         // brain.OutputCamera is the active camera after the virtual camera has updated
         UnityEngine.Camera cam = brain.OutputCamera;
 
-        if (!initialized)
-        {
-            previousCameraPos = cam.transform.position;
-            initialized = true;
-            return;
-        }
-
-        Vector3 camPos = cam.transform.position;
-        Vector3 delta = camPos - previousCameraPos;
-
         // Apply parallax movement
         foreach (var layer in layers)
         {
-            if (layer.layerTransform != null)
-                layer.layerTransform.position += delta * layer.parallaxFactor;
+            
+            layer.layerTransform.position = Vector3.Lerp(start.position, cam.transform.position, layer.parallaxFactor);
         }
-
-        previousCameraPos = camPos;
     }
 }
