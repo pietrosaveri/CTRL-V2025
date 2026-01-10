@@ -75,6 +75,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3550755d502831c07bb91d767325448a, type: 2}
   - {fileID: 11400000, guid: 4af9e2875e8d6f34c8deb4baff370616, type: 2}
   - {fileID: 11400000, guid: 71679d0e396a431d5b25ae3cbcc3279a, type: 2}
+  - {fileID: 11400000, guid: f947a823082b4739c9fc7110cdb49f66, type: 2}
+  - {fileID: 11400000, guid: 69fe06b95db9c0ae2a3c06ddad06122e, type: 2}
+  - {fileID: 11400000, guid: 47e1b12d3d9538b9eb6fb02e85f37b49, type: 2}
+  - {fileID: 11400000, guid: ede49e1068289c8a4849c9ee0ca4b0b9, type: 2}
 --- !u!1 &3094399960654577634
 GameObject:
   m_ObjectHideFlags: 0
