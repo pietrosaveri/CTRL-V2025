@@ -7299,7 +7299,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: Block the incoming Virus! CTRL + Z to undo an action.
+      value: Block the incoming Virus! {CTRL} {UNDO} to undo an action.
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7438,7 +7438,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: Be careful with the RAM! CTR + Z is quite expensive!
+      value: Be careful with the RAM! {CTRL} {UNDO} is quite expensive!
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -229677,7 +229677,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: CTRL + Z allows you to restore the falling platforms!
+      value: '{CTRL} {UNDO} allows you to restore the falling platforms!'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
