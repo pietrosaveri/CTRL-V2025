@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8709874225898258280}
   - component: {fileID: 7463162793979211870}
   - component: {fileID: 131638657550976580}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: FinalEnemy
   m_TagString: FinalEnemyDestroyable
   m_Icon: {fileID: 0}
