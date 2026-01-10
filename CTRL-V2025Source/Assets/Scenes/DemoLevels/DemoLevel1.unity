@@ -19650,6 +19650,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4672189107960727343, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: canCut
       value: 0
@@ -36316,6 +36340,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4672189107960727343, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: canCut
       value: 0
@@ -36858,6 +36906,30 @@ PrefabInstance:
     - target: {fileID: 782685608333721453, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4672189107960727343, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: canCut
@@ -38871,6 +38943,30 @@ PrefabInstance:
     - target: {fileID: 782685608333721453, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4672189107960727343, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: canCut
@@ -41259,6 +41355,30 @@ PrefabInstance:
     - target: {fileID: 782685608333721453, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4672189107960727343, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: canCut
@@ -104480,11 +104600,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 533.89185
+      value: -58.6032
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.9631371
+      value: 1.6435089
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.z
@@ -104492,7 +104612,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 10.375
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4111984767364543762, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: boundsCollider
@@ -104612,11 +104732,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 533.89
+      value: -70.11
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.025
+      value: 2.025
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.z
@@ -106950,6 +107070,30 @@ PrefabInstance:
     - target: {fileID: 782685608333721453, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4672189107960727343, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: canCut
@@ -132168,6 +132312,30 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4672189107960727343, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: canCut
       value: 0
@@ -148473,6 +148641,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4672189107960727343, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: canCut
       value: 0
@@ -148713,6 +148905,30 @@ PrefabInstance:
     - target: {fileID: 782685608333721453, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4672189107960727343, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: canCut
@@ -150772,11 +150988,11 @@ PrefabInstance:
       objectReference: {fileID: 1792494080}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 535
+      value: -69
       objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -154288,6 +154504,30 @@ PrefabInstance:
     - target: {fileID: 782685608333721453, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3561013999555896266, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4672189107960727343, guid: 97cf3a9be12ab864a871cdff284309a7, type: 3}
       propertyPath: canCut
