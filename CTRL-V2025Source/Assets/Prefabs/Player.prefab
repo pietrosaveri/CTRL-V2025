@@ -648,6 +648,7 @@ MonoBehaviour:
   settings: {fileID: 11400000, guid: cf86d107f1edfc3cfb4300a71fd2d7ab, type: 2}
   totalBlocks: 10
   blockLifetime: 5
+  ramOverloadedObject: {fileID: 0}
 --- !u!114 &1691757977623835300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1155,9 +1156,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerRb: {fileID: 0}
-  swingForce: 75
+  swingForce: 20
   attachedTo: {fileID: 0}
-  jumpBoostFromRope: 40
+  jumpBoostFromRope: 30
   climbDuration: 0.15
   timeToEnableJump: 0.2
   visualTransform: {fileID: 0}
