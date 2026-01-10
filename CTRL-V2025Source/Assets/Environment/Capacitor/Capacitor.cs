@@ -34,6 +34,7 @@ namespace Environment.Capacitor
         [SerializeField] private Color timerInactiveColor = Color.gray;
         [SerializeField] private float timerOffsetY = 0.8f;
         [SerializeField] private float timerFontSize = 3f;
+        [SerializeField] private TMP_FontAsset fontAsset;
 
         [Header("Events")]
         [SerializeField] private Events_CTRLV.VoidEventChannelSO playerDeathEvent;
@@ -49,6 +50,8 @@ namespace Environment.Capacitor
         // Freeze state for clipboard (serialized to preserve when copied/cut)
         [SerializeField, HideInInspector] private bool _isFrozen;
 
+        private GameObject _timerObj;
+
         private void Awake()
         {
             _audioSource = gameObject.AddComponent<AudioSource>();
@@ -59,7 +62,8 @@ namespace Environment.Capacitor
             _triggerCollider.isTrigger = true;
             _triggerCollider.radius = activationRadius;
 
-            CreateTimerDisplay();
+            if (!_isFrozen)
+                CreateTimerDisplay();
 
             if (_currentCountdown <= 0f)
             {
@@ -86,19 +90,24 @@ namespace Environment.Capacitor
         private void CreateTimerDisplay()
         {
             Transform existingTimer = transform.Find("Timer");
-            if (existingTimer != null) return;
+            if (existingTimer != null)
+            {
+                _timerObj = existingTimer.gameObject;
+                return;
+            }
 
-            GameObject timerObj = new GameObject("Timer");
-            timerObj.transform.SetParent(transform);
-            timerObj.transform.localPosition = Vector3.zero;
+            _timerObj = new GameObject("Timer");
+            _timerObj.transform.SetParent(transform);
+            _timerObj.transform.localPosition = Vector3.zero;
 
-            TextMeshPro tmp = timerObj.AddComponent<TextMeshPro>();
+            TextMeshPro tmp = _timerObj.AddComponent<TextMeshPro>();
+            tmp.font = fontAsset;
             tmp.fontSize = timerFontSize;
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.color = timerActiveColor;
             tmp.sortingOrder = 10;
 
-            CapacitorTimer timer = timerObj.AddComponent<CapacitorTimer>();
+            CapacitorTimer timer = _timerObj.AddComponent<CapacitorTimer>();
             timer.SetColors(timerActiveColor, timerInactiveColor);
             timer.SetOffset(timerOffsetY);
         }
@@ -199,7 +208,20 @@ namespace Environment.Capacitor
         public float GetRemainingTime() => _currentCountdown;
         public float GetCountdownTime() => countdownTime;
         public bool IsActive() => _isActive;
-        public void Disable() => _isFrozen = true;
+
+        public void Disable()
+        {
+            _isFrozen = true;
+            
+            if (_timerObj == null)
+            {
+                Transform t = transform.Find("Timer");
+                if (t != null) _timerObj = t.gameObject;
+            }
+
+            if (_timerObj != null)
+                _timerObj.SetActive(false);
+        }
 
         private void OnDrawGizmosSelected()
         {
