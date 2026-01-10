@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a79568193c98704fb9a238badbbf80c, type: 3}
   m_Name: CutsceneLevel1
   m_EditorClassIdentifier: 
-  images: []
-  imageDuration: 2
+  images:
+  - {fileID: 7028842072390148906, guid: 49668319e99c74cf28d99281f59f8970, type: 3}
+  - {fileID: 6241213509393573642, guid: df412d65e15c1155fae0e19a308f812d, type: 3}
+  imageDuration: 3
   fadeDuration: 0.5
