@@ -18312,10 +18312,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: 'You can also highlight blocks above you.
-
-        Use {LOOK_UP} {MOVE_LEFT}
-        {LOOK_DOWN} {MOVE_RIGHT} to scan in all directions.'
+      value: "You can also highlight blocks above you.\nUse your movement keys to
+        scan in its \ndirection."
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36238,10 +36236,10 @@ PrefabInstance:
       value: 'Jump on the cable and use it to reach the other side.
 
         Use
-        {LOOK_UP} {MOVE_LEFT} {LOOK_DOWN} {MOVE_RIGHT} to swing, then press
+        your movement keys to swing, then press
 
-        {JUMP}
-        to jump when you are ready!'
+        Space to jump when you are
+        ready!'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36665,6 +36663,10 @@ PrefabInstance:
     - target: {fileID: 3596884034007917099, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: numLinks
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596884034007917099, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
+      propertyPath: ropeFlexibility
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 4954533703104522708, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: m_ConnectedAnchor.x
@@ -37796,7 +37798,7 @@ PrefabInstance:
         If they catch you, you can''t use your abilities!
 
         Use
-        {FIX_BUG} a bunch of times to fix them'
+        F a bunch of times to fix them'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -38502,12 +38504,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: 'While holding {CTRL}:
+      value: 'While holding CTRL:
 
-        - Press {COPY} to copy the highlighted
-        block
+        - Press C to copy the highlighted block
 
-        - Press {PASTE} to paste the highlighted block'
+        -
+        Press V to paste the highlighted block'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39523,6 +39525,10 @@ PrefabInstance:
     - target: {fileID: 3596884034007917099, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: numLinks
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3596884034007917099, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
+      propertyPath: ropeFlexibility
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 4954533703104522708, guid: a607d70643ff2ef409ec4dd6eece1226, type: 3}
       propertyPath: m_ConnectedAnchor.x
@@ -103727,7 +103733,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: You can jump with {JUMP}
+      value: You can jump with Space
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -104311,14 +104317,6 @@ PrefabInstance:
         They
         can be useful sometimes, but be careful around them.'
       objectReference: {fileID: 0}
-    - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: spriteAssets.Array.size
-      value: 21
-      objectReference: {fileID: 0}
-    - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
-      propertyPath: 'spriteAssets.Array.data[20]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 61fff9bdca38ac725a4fc1788992170c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -104482,11 +104480,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -58.605965
+      value: 533.89185
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.009156
+      value: 1.9631371
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.z
@@ -104494,7 +104492,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 8.4375
+      value: 10.375
       objectReference: {fileID: 0}
     - target: {fileID: 4111984767364543762, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: boundsCollider
@@ -104614,11 +104612,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -70.11
+      value: 533.89
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.0250001
+      value: 3.025
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.z
@@ -150774,11 +150772,11 @@ PrefabInstance:
       objectReference: {fileID: 1792494080}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -69
+      value: 535
       objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -150885,7 +150883,7 @@ PrefabInstance:
       propertyPath: text
       value: 'This is a copyable block.
 
-        Hold {CTRL} while it''s in the scanner
+        Hold CTRL while it''s in the scanner
         to highlight it'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -156517,7 +156515,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: Move left and right using {MOVE_LEFT} and {MOVE_RIGHT}
+      value: "Move left and right using  \u2190 and \u2192, or A and D"
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
