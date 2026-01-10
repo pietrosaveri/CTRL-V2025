@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4d3b9d45b5befa6c92dbd245847246b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speechBubbleSprite: {fileID: -631933987, guid: ed9b607cb80da1e469e3fdf0433d5bb3, type: 3}
+  speechBubbleSprite: {fileID: -309776720, guid: 5325269cb933e194386180c61a6988d6, type: 3}
   text: Hi I'm a sign!
   displayMode: 0
   triggerRadius: 2

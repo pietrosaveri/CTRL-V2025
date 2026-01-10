@@ -91,7 +91,7 @@ namespace Environment.InteractableText
             }
 
             VerticalLayoutGroup layout = bgGO.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(20, 20, 10, 10);
+            layout.padding = new RectOffset(20, 20, 30, 10);
             layout.childAlignment = TextAnchor.MiddleCenter;
             layout.childControlWidth = true;
             layout.childControlHeight = true;
@@ -108,7 +108,7 @@ namespace Environment.InteractableText
 
             tmpText = textGO.AddComponent<TextMeshProUGUI>();
             tmpText.fontSize = 36;
-            tmpText.color = Color.white;
+            tmpText.color = Color.black;
             tmpText.alignment = TextAlignmentOptions.Center;
             tmpText.enableWordWrapping = true;
             tmpText.text = "";
