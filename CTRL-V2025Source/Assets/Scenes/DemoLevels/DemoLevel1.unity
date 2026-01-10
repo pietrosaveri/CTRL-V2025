@@ -104173,15 +104173,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: 'This is a Fan.<sprite name=keyboard_tab_0>
+      value: 'This is a Fan.
 
 
-        It can push you
-        up in the air or even horizontally.
+        It can push you up in the air or even horizontally.
 
-        They can be useful sometimes,
-        but be careful around them.'
+        They
+        can be useful sometimes, but be careful around them.'
       objectReference: {fileID: 0}
+    - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
+      propertyPath: spriteAssets.Array.size
+      value: 21
+      objectReference: {fileID: 0}
+    - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
+      propertyPath: 'spriteAssets.Array.data[20]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 61fff9bdca38ac725a4fc1788992170c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -104345,11 +104352,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 496.88943
+      value: -58.605965
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.254014
+      value: 1.009156
       objectReference: {fileID: 0}
     - target: {fileID: 1847866571632025499, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.z
@@ -104477,7 +104484,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 496.89
+      value: -70.11
       objectReference: {fileID: 0}
     - target: {fileID: 8919060428656590368, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.y
@@ -150553,7 +150560,7 @@ PrefabInstance:
       objectReference: {fileID: 1792494080}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 498
+      value: -69
       objectReference: {fileID: 0}
     - target: {fileID: 1544650614272011795, guid: 88097b566ad1fdd489d7ee77465b57aa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -156264,7 +156271,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: "Move left and right using  \u2190 and \u2192, or A and D"
+      value: Move left and right using  {MOVE_LEFT} and {MOVE_RIGHT}
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

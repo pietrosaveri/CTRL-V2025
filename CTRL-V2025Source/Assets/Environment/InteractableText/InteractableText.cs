@@ -1,5 +1,6 @@
 using System.Collections;
-using System.Text.RegularExpressions; // For placeholder replacement
+using System.Text.RegularExpressions;
+using GameSettings; // For placeholder replacement
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -170,7 +171,7 @@ namespace Environment.InteractableText
                 // ⚡ PLACEHOLDER: Call your KeyBindingsManager here
                 // Example: string spriteTag = KeyBindingsManager.Instance.GetKeyIcon(keyName);
                 // It should return a string like "<sprite name=Key_Space>"
-                string spriteTag = null; // <-- replace this line with your function call
+                string spriteTag = "<sprite name=" + KeyBindingsManager.Instance.GetKeySpriteName(keyName) + ">"; // <-- replace this line with your function call
 
                 // fallback to original text if not found
                 return spriteTag ?? match.Value;
