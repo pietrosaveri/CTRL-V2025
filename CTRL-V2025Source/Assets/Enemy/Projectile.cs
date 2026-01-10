@@ -14,10 +14,15 @@ namespace Enemy
         [SerializeField] private Events_CTRLV.VoidEventChannelSO playerDeathEvent;
         [SerializeField] private Events_CTRLV.GameObjectEventChannelSO objectDestroyedEvent;
 
+        private SpriteRenderer sr;
+
         public void Initialize(Vector2 direction, float speed)
         {
             _direction = direction;
             _speed = speed;
+            
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0f, 0f, angle);
             Destroy(gameObject, lifetime);
         }
 
