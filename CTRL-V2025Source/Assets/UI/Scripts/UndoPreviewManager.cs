@@ -212,7 +212,7 @@ namespace UI.Scripts
                 collider.enabled = true;
             }
 
-            dummyObj.layer = LayerMask.NameToLayer("NoPasteOver");
+            //dummyObj.layer = LayerMask.NameToLayer("NoPasteOver");
             dummyObj.transform.position = realObj.transform.position;
             dummyObj.transform.localScale = realObj.transform.localScale;
 
