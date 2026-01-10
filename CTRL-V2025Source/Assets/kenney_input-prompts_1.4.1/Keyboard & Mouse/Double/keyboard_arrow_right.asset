@@ -90,8 +90,8 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 98
       m_Height: 98
-      m_HorizontalBearingX: -49
-      m_HorizontalBearingY: 49
+      m_HorizontalBearingX: 11
+      m_HorizontalBearingY: 90
       m_HorizontalAdvance: 98
     m_GlyphRect:
       m_X: 15
