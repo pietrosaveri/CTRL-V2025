@@ -77,6 +77,12 @@ namespace Environment.Capacitor
             }
         }
 
+        // private void OnEnable()
+        // {
+        //     _currentCountdown = countdownTime;
+        //     _hasExploded = false;
+        // }
+
         private void CreateTimerDisplay()
         {
             Transform existingTimer = transform.Find("Timer");
