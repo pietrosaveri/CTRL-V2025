@@ -39,7 +39,7 @@ public class ParallaxCinemachine : MonoBehaviour
         foreach (var layer in layers)
         {
             
-            layer.layerTransform.position = Vector3.Lerp(start.position, cam.transform.position, layer.parallaxFactor);
+            layer.layerTransform.position = Vector2.Lerp(start.position, cam.transform.position, layer.parallaxFactor);
         }
     }
 }

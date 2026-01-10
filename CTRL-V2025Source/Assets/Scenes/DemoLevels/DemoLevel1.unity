@@ -96443,6 +96443,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 717109519}
     - target: {fileID: 5729395030627762059, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: start
+      value: 
+      objectReference: {fileID: 1800213970}
+    - target: {fileID: 5729395030627762059, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: layers.Array.data[0].layerTransform
       value: 
       objectReference: {fileID: 1049689270}
@@ -96986,8 +96990,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -2097757513
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 8dba836657f7c8f46884224662f138e6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -97009,7 +97013,7 @@ Transform:
   m_GameObject: {fileID: 1049689268}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -37, y: 6, z: 0}
+  m_LocalPosition: {x: -58, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143892,6 +143896,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2336134043437044139, guid: 53397654da2c24068923174b9303181a, type: 3}
   m_PrefabInstance: {fileID: 2146330474}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1800213969
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1800213970}
+  m_Layer: 0
+  m_Name: Start Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1800213970
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800213969}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -62.649025, y: 0.4887689, z: -0.064047076}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1803483873 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7228554520451490418, guid: 6a78b20208a0aad34ab907383477e7ed, type: 3}
@@ -148342,3 +148377,4 @@ SceneRoots:
   - {fileID: 1645598311}
   - {fileID: 1381287852}
   - {fileID: 1049689270}
+  - {fileID: 1800213970}
