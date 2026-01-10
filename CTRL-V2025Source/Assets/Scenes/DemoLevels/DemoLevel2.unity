@@ -51495,7 +51495,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 4.875
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_BackGroundColor.b
@@ -54354,11 +54354,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5559490507242576410, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7
+      value: 6.5381775
       objectReference: {fileID: 0}
     - target: {fileID: 5559490507242576410, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 2.064331
       objectReference: {fileID: 0}
     - target: {fileID: 7707972179702908751, guid: 05015528bd3f46b44ade92ac92128ffa, type: 3}
       propertyPath: m_LocalPosition.x
@@ -192645,7 +192645,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3436002313112091458, guid: 16ac4ae0252dc46c386103651c03a4a2, type: 3}
       propertyPath: respawnDistanceBehindPlayer
-      value: 15
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7287597082617911361, guid: 16ac4ae0252dc46c386103651c03a4a2, type: 3}
+      propertyPath: m_Color.a
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
