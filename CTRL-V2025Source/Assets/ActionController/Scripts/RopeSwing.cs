@@ -45,7 +45,11 @@ namespace ActionController.Scripts
             {
                 visualTransform.rotation = playerHj.connectedBody.transform.rotation;
             }
-    
+        }
+        
+        private void FixedUpdate()
+        {
+            // Physics forces MUST be in FixedUpdate for consistency
             CheckPlayerInputs();
         }
         
