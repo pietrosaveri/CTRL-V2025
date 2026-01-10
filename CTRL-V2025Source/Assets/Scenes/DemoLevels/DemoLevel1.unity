@@ -158385,7 +158385,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994668891586893312, guid: d60748417a0ed18f7b9d9add57081b22, type: 3}
       propertyPath: text
-      value: Move left and right using  {MOVE_LEFT} and {MOVE_RIGHT}
+      value: Move left and right using {MOVE_LEFT} and {MOVE_RIGHT}
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
