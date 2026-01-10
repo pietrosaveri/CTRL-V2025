@@ -54,6 +54,31 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   typingSpeed: 0.02
+  spriteAssets:
+  - {fileID: 11400000, guid: 3550755d502831c07bb91d767325448a, type: 2}
+  - {fileID: 11400000, guid: e3a2c02a3fef7d1f7ad9228895469f6b, type: 2}
+  - {fileID: 11400000, guid: a37d5a2954de0939cb8766ae7e6367e7, type: 2}
+  - {fileID: 11400000, guid: 4f458aaeb7b0101c38ad934987a41132, type: 2}
+  - {fileID: 11400000, guid: 65914c9b498d345bb842613bb493651b, type: 2}
+  - {fileID: 11400000, guid: f7103ae7900503a7b83e2b3a8a39442d, type: 2}
+  - {fileID: 11400000, guid: fe5a8392a0cf1c5848e58a5a6e762722, type: 2}
+  - {fileID: 11400000, guid: 61fff9bdca38ac725a4fc1788992170c, type: 2}
+  - {fileID: 11400000, guid: 7c7611fd0189960328d8f8c7c1fe453d, type: 2}
+  - {fileID: 11400000, guid: 58a4e384de32c38a6a69b6c32fa58415, type: 2}
+  - {fileID: 11400000, guid: ab529bee15bd6798983c86362feb9951, type: 2}
+  - {fileID: 11400000, guid: 88c7c5c5c32f35599863e36c00ed746c, type: 2}
+  - {fileID: 11400000, guid: 1c2bfda74b22a6aa0ac0ff2903ef9da1, type: 2}
+  - {fileID: 11400000, guid: d6adf92e87f35b5b1962f67062de4d3b, type: 2}
+  - {fileID: 11400000, guid: 1067566b0325aab98a52556f58104b08, type: 2}
+  - {fileID: 11400000, guid: 417d7d0b1afec829893529216dd6f073, type: 2}
+  - {fileID: 11400000, guid: 0788d180b11a874e7a92b646c73532ee, type: 2}
+  - {fileID: 11400000, guid: 3550755d502831c07bb91d767325448a, type: 2}
+  - {fileID: 11400000, guid: 4af9e2875e8d6f34c8deb4baff370616, type: 2}
+  - {fileID: 11400000, guid: 71679d0e396a431d5b25ae3cbcc3279a, type: 2}
+  - {fileID: 11400000, guid: f947a823082b4739c9fc7110cdb49f66, type: 2}
+  - {fileID: 11400000, guid: 69fe06b95db9c0ae2a3c06ddad06122e, type: 2}
+  - {fileID: 11400000, guid: 47e1b12d3d9538b9eb6fb02e85f37b49, type: 2}
+  - {fileID: 11400000, guid: ede49e1068289c8a4849c9ee0ca4b0b9, type: 2}
 --- !u!1 &3094399960654577634
 GameObject:
   m_ObjectHideFlags: 0

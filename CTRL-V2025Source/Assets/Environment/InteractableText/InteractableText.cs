@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Text.RegularExpressions;
+using GameSettings; // For placeholder replacement
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,7 +16,7 @@ namespace Environment.InteractableText
         }
         
         [Header("Visuals")]
-        public Sprite speechBubbleSprite; // Assign your 9-slice bubble sprite in Inspector
+        public Sprite speechBubbleSprite;
 
         [Header("Text")]
         [TextArea(2, 5)]
@@ -31,6 +33,10 @@ namespace Environment.InteractableText
         private Canvas canvas;
         private TMP_Text tmpText;
         private Coroutine typingRoutine;
+        
+        [Header("Sprite Assets")]
+        public TMP_SpriteAsset[] spriteAssets; // assign all global TMP Sprite Assets here
+
 
         void Awake()
         {
@@ -58,8 +64,8 @@ namespace Environment.InteractableText
         {
             GameObject canvasGO = new GameObject("TextCanvas");
             canvasGO.transform.SetParent(transform);
-            canvasGO.transform.localPosition = Vector3.up * 1.8f; // Slightly above object
-            canvasGO.transform.localScale = Vector3.one * 0.01f;  // World-space scaling
+            canvasGO.transform.localPosition = Vector3.up * 1.8f;
+            canvasGO.transform.localScale = Vector3.one * 0.01f;
 
             canvas = canvasGO.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
@@ -76,15 +82,14 @@ namespace Environment.InteractableText
             if (speechBubbleSprite != null)
             {
                 bg.sprite = speechBubbleSprite;
-                bg.type = Image.Type.Sliced; // Essential for 9-slice scaling
-                bg.color = Color.white;      // Use white to keep sprite colors intact
+                bg.type = Image.Type.Sliced;
+                bg.color = Color.white;
             }
             else
             {
-                bg.color = new Color(0, 0, 0, 0.7f); // fallback if no sprite
+                bg.color = new Color(0, 0, 0, 0.7f);
             }
 
-            // Layout + padding
             VerticalLayoutGroup layout = bgGO.AddComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(20, 20, 10, 10);
             layout.childAlignment = TextAnchor.MiddleCenter;
@@ -103,14 +108,22 @@ namespace Environment.InteractableText
 
             tmpText = textGO.AddComponent<TextMeshProUGUI>();
             tmpText.fontSize = 36;
-            tmpText.color = Color.white; // Usually black text over white bubble
+            tmpText.color = Color.white;
             tmpText.alignment = TextAlignmentOptions.Center;
             tmpText.enableWordWrapping = true;
             tmpText.text = "";
+            
+            if (spriteAssets != null && spriteAssets.Length > 0)
+            {
+                tmpText.spriteAsset = spriteAssets[0];
+                for (int i = 1; i < spriteAssets.Length; i++)
+                {
+                    tmpText.spriteAsset.fallbackSpriteAssets.Add(spriteAssets[i]);
+                }
+            }
 
-            // Limit width so long text wraps nicely
             RectTransform textRT = textGO.GetComponent<RectTransform>();
-            textRT.sizeDelta = new Vector2(250, 0); // adjust max width as needed
+            textRT.sizeDelta = new Vector2(250, 0);
         }
 
         public void ShowText()
@@ -120,14 +133,13 @@ namespace Environment.InteractableText
             if (typingRoutine != null)
                 StopCoroutine(typingRoutine);
 
+            // ✅ Convert all placeholders like {JUMP} into TMP sprite tags
+            string finalText = ConvertPlaceholders(text);
+
             if (displayMode == DisplayMode.Instant)
-            {
-                tmpText.text = text;
-            }
+                tmpText.text = finalText;
             else
-            {
-                typingRoutine = StartCoroutine(TypeText());
-            }
+                typingRoutine = StartCoroutine(TypeText(finalText));
         }
 
         public void HideText()
@@ -139,14 +151,31 @@ namespace Environment.InteractableText
             tmpText.text = "";
         }
 
-        IEnumerator TypeText()
+        IEnumerator TypeText(string fullText)
         {
             tmpText.text = "";
-            foreach (char c in text)
+            foreach (char c in fullText)
             {
                 tmpText.text += c;
                 yield return new WaitForSeconds(typingSpeed);
             }
+        }
+
+        // Converts {PLACEHOLDER} into TMP <sprite name=> tags
+        private string ConvertPlaceholders(string input)
+        {
+            return Regex.Replace(input, @"\{(\w+)\}", match =>
+            {
+                string keyName = match.Groups[1].Value;
+
+                // ⚡ PLACEHOLDER: Call your KeyBindingsManager here
+                // Example: string spriteTag = KeyBindingsManager.Instance.GetKeyIcon(keyName);
+                // It should return a string like "<sprite name=Key_Space>"
+                string spriteTag = "<sprite name=" + KeyBindingsManager.Instance.GetKeySpriteName(keyName) + ">"; // <-- replace this line with your function call
+
+                // fallback to original text if not found
+                return spriteTag ?? match.Value;
+            });
         }
     }
 }
