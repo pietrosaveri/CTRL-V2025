@@ -31,12 +31,12 @@ namespace UI.Scripts
             playRoutine = StartCoroutine(PlayRoutine(cutscene, onFinished));
         }
 
-        public void Skip()
+        public void Skip(System.Action onSkipped = null)
         {
             if (playRoutine != null)
                 StopCoroutine(playRoutine);
 
-            Finish();
+            onSkipped?.Invoke(); // manager will decide what to do
         }
 
         IEnumerator PlayRoutine(ImageCutscene cutscene, System.Action onFinished)
@@ -64,8 +64,7 @@ namespace UI.Scripts
                 useA = !useA;
             }
 
-            Finish();
-            onFinished?.Invoke();
+            onFinished?.Invoke(); // DO NOT disable here
         }
 
         IEnumerator Fade(CanvasGroup outG, CanvasGroup inG, float t)
@@ -82,11 +81,6 @@ namespace UI.Scripts
 
             inG.alpha = 1;
             outG.alpha = 0;
-        }
-
-        void Finish()
-        {
-            gameObject.SetActive(false);
         }
     }
 }
