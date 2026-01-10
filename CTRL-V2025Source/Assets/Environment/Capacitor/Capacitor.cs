@@ -77,11 +77,11 @@ namespace Environment.Capacitor
             }
         }
 
-        private void OnEnable()
-        {
-            _currentCountdown = countdownTime;
-            _hasExploded = false;
-        }
+        // private void OnEnable()
+        // {
+        //     _currentCountdown = countdownTime;
+        //     _hasExploded = false;
+        // }
 
         private void CreateTimerDisplay()
         {
