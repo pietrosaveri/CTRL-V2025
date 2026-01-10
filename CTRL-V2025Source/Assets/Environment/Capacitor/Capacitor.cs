@@ -1,3 +1,4 @@
+using System;
 using ActionController.Scripts;
 using Capacitor;
 using TMPro;
@@ -16,7 +17,6 @@ namespace Environment.Capacitor
         [Header("Countdown Settings")]
         [SerializeField] private float countdownTime = 5f;
         [SerializeField] private float explosionRadius = 3f;
-        [SerializeField] private LayerMask playerLayer;
         
         [Header("Detection Settings")]
         [SerializeField] private float activationRadius = 2f;
@@ -37,6 +37,7 @@ namespace Environment.Capacitor
 
         [Header("Events")]
         [SerializeField] private Events_CTRLV.VoidEventChannelSO playerDeathEvent;
+        [SerializeField] private Events_CTRLV.VoidEventChannelSO gameCompletedEvent;
         
         // State tracking (serialized to preserve state when copied/cut)
         [SerializeField, HideInInspector] private float _currentCountdown;
@@ -60,7 +61,7 @@ namespace Environment.Capacitor
 
             CreateTimerDisplay();
 
-            if (_currentCountdown == 0f)
+            if (_currentCountdown <= 0f)
             {
                 _currentCountdown = countdownTime;
             }
@@ -75,6 +76,12 @@ namespace Environment.Capacitor
                 sparksEffect.Stop();
             }
         }
+
+        // private void OnEnable()
+        // {
+        //     _currentCountdown = countdownTime;
+        //     _hasExploded = false;
+        // }
 
         private void CreateTimerDisplay()
         {
@@ -146,8 +153,6 @@ namespace Environment.Capacitor
 
             _hasExploded = true;
 
-            Debug.Log("Capacitor exploded!");
-
             if (explosionSound != null)
             {
                 AudioSource.PlayClipAtPoint(explosionSound, transform.position);
@@ -162,7 +167,13 @@ namespace Environment.Capacitor
 
             foreach (var hit in hits)
             {
-                // 🔥 Kill player with Event Channel
+                // End game
+                if (hit.CompareTag("FinalEnemyDestroyable"))
+                {
+                    gameCompletedEvent?.RaiseEvent();
+                }
+                
+                // Kill player with Event Channel
                 if (hit.CompareTag("Player"))
                 {
                     playerDeathEvent?.RaiseEvent();
@@ -175,32 +186,14 @@ namespace Environment.Capacitor
                 }
             }
 
-            Destroy(gameObject, 0.1f);
-        }
-
-        public void OnCopiedToClipboard()
-        {
-            _isFrozen = true;
-            if (sparksEffect != null) sparksEffect.Pause();
-        }
-
-        public void OnPastedFromClipboard()
-        {
-            _isFrozen = false;
-            if (_isActive && sparksEffect != null) sparksEffect.Play();
-        }
-
-        public void ResetToFreshState()
-        {
-            _currentCountdown = countdownTime;
-            _isActive = false;
-            _hasExploded = false;
-            _isFrozen = false;
-
-            if (sparksEffect != null)
+            if (gameObject.activeInHierarchy)
             {
-                sparksEffect.Stop();
+                Debug.Log("Capacitor exploded!");
+                gameObject.SetActive(false);
             }
+            
+            Destroy(gameObject, 0.1f);
+  
         }
 
         public float GetRemainingTime() => _currentCountdown;

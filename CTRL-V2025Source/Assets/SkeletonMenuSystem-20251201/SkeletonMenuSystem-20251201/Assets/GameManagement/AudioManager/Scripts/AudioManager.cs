@@ -100,8 +100,15 @@ namespace GameManagement.Audio
                 return;
 
             AudioClip clip = GetMusicClipForScene(sceneName);
+            // If scene has no music, stop current track
             if (clip == null)
+            {
+                if (musicSource.isPlaying)
+                    musicSource.Stop();
+
+                musicSource.clip = null;
                 return;
+            }
 
             if (musicSource.clip == clip && musicSource.isPlaying)
                 return;
@@ -130,9 +137,11 @@ namespace GameManagement.Audio
                 case "DemoLevel4":
                     return level4Music;
 
-                //case "SpeedRun":
-                //case "SandBox":
-                    //return level1Music; // or whichever fits best
+                case "CutSceneLevel1" 
+                    or "CutSceneLevel2" 
+                    or "CutSceneLevel3" 
+                    or "CutSceneLevel4":
+                    return null;
 
                 default:
                     return menuMusic;
