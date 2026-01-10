@@ -38,7 +38,6 @@ namespace Environment.Capacitor
         [Header("Events")]
         [SerializeField] private Events_CTRLV.VoidEventChannelSO playerDeathEvent;
         [SerializeField] private Events_CTRLV.VoidEventChannelSO gameCompletedEvent;
-        [SerializeField] private Events_CTRLV.GameObjectEventChannelSO CapacitorExplodedEvent;
         
         // State tracking (serialized to preserve state when copied/cut)
         [SerializeField, HideInInspector] private float _currentCountdown;
@@ -193,7 +192,7 @@ namespace Environment.Capacitor
                 gameObject.SetActive(false);
             }
             
-            CapacitorExplodedEvent?.RaiseEvent(gameObject);
+            Destroy(gameObject, 0.1f);
   
         }
 
