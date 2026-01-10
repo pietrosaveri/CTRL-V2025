@@ -31,6 +31,10 @@ namespace Environment.InteractableText
         private Canvas canvas;
         private TMP_Text tmpText;
         private Coroutine typingRoutine;
+        
+        [Header("Sprite Assets")]
+        public TMP_SpriteAsset[] spriteAssets; // assign all global TMP Sprite Assets here
+
 
         void Awake()
         {
@@ -107,6 +111,16 @@ namespace Environment.InteractableText
             tmpText.alignment = TextAlignmentOptions.Center;
             tmpText.enableWordWrapping = true;
             tmpText.text = "";
+            
+            if (spriteAssets != null && spriteAssets.Length > 0)
+            {
+                tmpText.spriteAsset = spriteAssets[0]; // assign the first as main
+                for (int i = 1; i < spriteAssets.Length; i++)
+                {
+                    tmpText.spriteAsset.fallbackSpriteAssets.Add(spriteAssets[i]);
+                }
+            }
+
 
             // Limit width so long text wraps nicely
             RectTransform textRT = textGO.GetComponent<RectTransform>();
