@@ -79,28 +79,33 @@ namespace Environment.Laser
         {
             // apply initial delay
             if (initialDelay > 0f)
+            {
+                SetTriggerSafe("Activate");
+                animator.SetFloat("Speed", 1 / initialDelay);
+                
                 yield return new WaitForSeconds(initialDelay);
-
+                SetTriggerSafe("Firing");
+            }
+            
             while (true)
             {
                 yield return FireLaser();
+                
+                SetTriggerSafe("Activate");
+                animator.SetFloat("Speed", 1 / offTime);
+                
                 yield return new WaitForSeconds(offTime);
+                SetTriggerSafe("Firing");
             }
         }
 
         IEnumerator FireLaser()
         {
-            // ---- ANIMATION: CHARGE ----
-            SetTriggerSafe("Charge");
-
             float currentLength = 0f;
             float timer = 0f;
 
             col.enabled = true;
             sr.enabled = true;
-
-            // ---- ANIMATION: FIRE ----
-            SetTriggerSafe("Fire");
 
             while (timer < holdTime)
             {
@@ -150,9 +155,6 @@ namespace Environment.Laser
 
             col.enabled = false;
             sr.enabled = false;
-
-            // ---- ANIMATION: IDLE ----
-            SetTriggerSafe("Idle");
         }
 
         void UpdateLaser(float currentLength)
@@ -212,9 +214,8 @@ namespace Environment.Laser
                 return;
 
             // reset all triggers to avoid conflicts
-            animator.ResetTrigger("Idle");
-            animator.ResetTrigger("Charge");
-            animator.ResetTrigger("Fire");
+            animator.ResetTrigger("Activate");
+            animator.ResetTrigger("Firing");
 
             animator.SetTrigger(triggerName);
         }
