@@ -88,6 +88,7 @@ namespace UI.Scripts
         public void LoadMenu(string menuSceneName)
         {
             TutorialManager.Instance?.ResetTutorialState(); 
+            Environment.Checkpoint.ResetStatic();
             FreezeState.TutorialActive = false; 
             FreezeState.PauseActive = false; 
             FreezeState.UpdateTimeScale(); 
@@ -107,6 +108,7 @@ namespace UI.Scripts
         public void QuitGame()
         {
             TutorialManager.Instance?.ResetTutorialState(); 
+            Environment.Checkpoint.ResetStatic();
             FreezeState.TutorialActive = false; 
             FreezeState.PauseActive = false; 
             FreezeState.UpdateTimeScale(); 
