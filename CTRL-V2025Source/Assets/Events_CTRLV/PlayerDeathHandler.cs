@@ -30,6 +30,8 @@ namespace Events_CTRLV
             
             Debug.Log("Player death triggered.");
             ShowGameOverUI();
+            
+            AudioManager.Instance.PlayFromEvent(AudioClipEnum.Death);
         }
 
         private void ShowGameOverUI()

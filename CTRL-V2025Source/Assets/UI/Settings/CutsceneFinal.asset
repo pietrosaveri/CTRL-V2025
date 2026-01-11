@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: CutsceneFinal
   m_EditorClassIdentifier: 
   images:
-  - {fileID: 21300000, guid: 783d0bb64cb00436290e263f7f9f7f9c, type: 3}
-  - {fileID: 21300000, guid: 9ed1946dacdbb40c99cc8809c8303d17, type: 3}
+  - {fileID: 21300000, guid: 30b3f9a61edf5bacd9d8395a6d6a41ab, type: 3}
   imageDuration: 3
   fadeDuration: 0.5

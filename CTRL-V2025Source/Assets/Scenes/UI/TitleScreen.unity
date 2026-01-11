@@ -175,9 +175,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 1
-    height: 1
+    y: 0.34814814
+    width: 0.25208336
+    height: 0.25208333
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -1114,6 +1114,74 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: cutSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c16e2e99e73ad504dab2df3daa853f4b, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: copySound
+      value: 
+      objectReference: {fileID: 8300000, guid: c16e2e99e73ad504dab2df3daa853f4b, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: undoSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 2b6bf73e3e95312a596e57a29c1c8351, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: deathSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a774859040d774415913a4630c5e5cc7, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: pasteSound
+      value: 
+      objectReference: {fileID: 8300000, guid: eb056cc70eedad791bdc786b200427da, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: fixBugSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 530d8f5c4e6fd467283270817d852e99, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: jumpSounds.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: walkSounds.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: 'jumpSounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 6e172df02aa75397b9d3efab32aa2678, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: 'walkSounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: e5c7adea896f31e95acc58dab10b96c9, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: 'walkSounds.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 4471c21efca9a80ef9289e3619f01d2b, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: 'walkSounds.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 8b8b6c33de00e278da79cf8a4e8ab629, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: 'walkSounds.Array.data[3]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 961ce64916290b365822fbf2e938c50e, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: 'walkSounds.Array.data[4]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 5737bd205dacf15e9b3766338f642273, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: 'walkSounds.Array.data[5]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 2bbdbbee2dde9e5fda5b415f1783420d, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: 'walkSounds.Array.data[6]'
+      value: 
+      objectReference: {fileID: 8300000, guid: c8f0270ed29ef4a549686aa0180d0bbf, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: 'walkSounds.Array.data[7]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 41eaecb81c83deeaead95409f736c0de, type: 3}
     - target: {fileID: 7244745169426321223, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
       propertyPath: m_Name
       value: AudioManager
