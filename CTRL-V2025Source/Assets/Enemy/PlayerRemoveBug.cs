@@ -1,5 +1,6 @@
 using ActionController.Scripts;
 using Events_CTRLV;
+using GameManagement.Audio;
 using GameSettings;
 using UnityEngine;
 
@@ -41,6 +42,7 @@ namespace Enemy
 
                 if (counter >= clickCount)
                 {
+                    AudioManager.Instance.PlayFromEvent(AudioClipEnum.FixBug);
                     ResetCounter();
                     onBugRemoved?.RaiseEvent(currentBug);
                 }
