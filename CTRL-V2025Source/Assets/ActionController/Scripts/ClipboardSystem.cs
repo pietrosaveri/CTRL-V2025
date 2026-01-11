@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using ActionController.Settings;
+using GameManagement.Audio;
 using UI.Scripts;
 using Quaternion = UnityEngine.Quaternion;
 using Vector2 = UnityEngine.Vector2;
@@ -64,10 +65,6 @@ namespace ActionController.Scripts
         [SerializeField] private RamSystem ramSystem;
         public RamSystem RamSystem => ramSystem;
 
-        [Header("Audio")]
-        [SerializeField] private AudioClip pasteSound;
-        private AudioSource _audioSource;
-
         private GameObject _copiedObject;         // Copied object
         public GameObject CopiedObject => _copiedObject;
         private Vector2 _copiedSize; // Copied object size
@@ -89,10 +86,6 @@ namespace ActionController.Scripts
             }
 
             Instance = this;
-            
-            // Initialize AudioSource
-            _audioSource = gameObject.AddComponent<AudioSource>();
-            _audioSource.playOnAwake = false;
         }
 
         // Copy
@@ -129,6 +122,8 @@ namespace ActionController.Scripts
             // Add Copy cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Copy);
             Debug.Log($"Copied: {target.name} with size {_copiedSize}");
+            
+            AudioManager.Instance.PlayFromEvent(AudioClipEnum.Copy);
         }
 
         // Cut
@@ -166,6 +161,8 @@ namespace ActionController.Scripts
 
             // Add Cut cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Cut);
+            
+            AudioManager.Instance.PlayFromEvent(AudioClipEnum.Cut);
         }
 
         public void UpdatePastePosition(Vector3 origin, Vector2 lookDirection, DetectSettings settings)
@@ -274,15 +271,11 @@ namespace ActionController.Scripts
             // Add to undo stack
             _undoSequence.Push(new UndoData(clone, UndoData.ActionType.Paste));
             Debug.Log($"Pasted {clone.name} at {pasteResult.Value.Position}");
-            
-            // Play paste sound effect
-            if (pasteSound != null && _audioSource != null)
-            {
-                _audioSource.PlayOneShot(pasteSound);
-            }
 
             // Add Paste cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Paste);
+            
+            AudioManager.Instance.PlayFromEvent(AudioClipEnum.Paste);
             
             var timed = clone.GetComponent<TimedDestroyUndoable>();
             if (timed == null)
@@ -331,6 +324,8 @@ namespace ActionController.Scripts
             
             // Add Undo cost to RAM
             ramSystem.IncrementRam(RamSystem.Ability.Undo);
+            
+            AudioManager.Instance.PlayFromEvent(AudioClipEnum.Undo);
         }
 
         private void CleanupOwnedPrototype()
