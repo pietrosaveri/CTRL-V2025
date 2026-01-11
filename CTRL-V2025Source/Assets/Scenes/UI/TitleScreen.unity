@@ -1129,7 +1129,7 @@ PrefabInstance:
     - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
       propertyPath: deathSound
       value: 
-      objectReference: {fileID: 8300000, guid: d1fe14998dff4bb5692115048d21956f, type: 3}
+      objectReference: {fileID: 8300000, guid: a774859040d774415913a4630c5e5cc7, type: 3}
     - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
       propertyPath: pasteSound
       value: 
