@@ -23,6 +23,12 @@ namespace Environment.InteractableText
         public string text;
         public DisplayMode displayMode = DisplayMode.Typewriter;
 
+        [Header("Alternative Text")]
+        [Tooltip(
+            "This text will be shown in the MacOS version of the game. If empty, the normal text will be shown instead")]
+        [TextArea(2, 5)]
+        public string altText;
+
         [Header("Trigger")]
         public float triggerRadius = 2f;
         public LayerMask playerLayer;
@@ -38,6 +44,12 @@ namespace Environment.InteractableText
         public TMP_SpriteAsset[] spriteAssets; // assign all global TMP Sprite Assets here
 
 
+        void Start()
+        {
+            if (altText.Length == 0)
+                altText = text;
+        }
+        
         void Awake()
         {
             CreateTrigger();
@@ -132,9 +144,17 @@ namespace Environment.InteractableText
 
             if (typingRoutine != null)
                 StopCoroutine(typingRoutine);
+            
+            string finalText = "";
 
+            // Use appropriate text based on platform
+#if UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
             // ✅ Convert all placeholders like {JUMP} into TMP sprite tags
-            string finalText = ConvertPlaceholders(text);
+            finalText = ConvertPlaceholders(altText);
+#else
+            // ✅ Convert all placeholders like {JUMP} into TMP sprite tags
+            finalText = ConvertPlaceholders(text);
+#endif
 
             if (displayMode == DisplayMode.Instant)
                 tmpText.text = finalText;
