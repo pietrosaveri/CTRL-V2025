@@ -34,11 +34,35 @@ namespace UI.Scripts
 
         private void Start()
         {
-            // Optional: initialize slider to current value
-            // If you later add PlayerPrefs, this is where you load them
-            slider.value = 1f;
-            ApplyVolume(slider.value);
+            if (AudioManager.Instance == null) return;
+
+            float dbValue = 0f;
+            float sliderValue = 1f;
+
+            switch (volumeType)
+            {
+                case VolumeType.Master:
+                    AudioManager.Instance.audioMixer.GetFloat("MasterVolume", out dbValue);
+                    sliderValue = AudioManager.DBToSlider(dbValue, 
+                        AudioManager.Instance.audioManagerSettingsSo.MasterMaxDb);
+                    break;
+
+                case VolumeType.Music:
+                    AudioManager.Instance.audioMixer.GetFloat("MusicVolume", out dbValue);
+                    sliderValue = AudioManager.DBToSlider(dbValue, 
+                        AudioManager.Instance.audioManagerSettingsSo.MusicMaxDb);
+                    break;
+
+                case VolumeType.SFX:
+                    AudioManager.Instance.audioMixer.GetFloat("SFXVolume", out dbValue);
+                    sliderValue = AudioManager.DBToSlider(dbValue, 
+                        AudioManager.Instance.audioManagerSettingsSo.SfxMaxDb);
+                    break;
+            }
+
+            slider.SetValueWithoutNotify(sliderValue);
         }
+
 
         private void OnSliderValueChanged(float value)
         {
