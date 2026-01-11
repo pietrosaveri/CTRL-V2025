@@ -280,14 +280,14 @@ public class TutorialPopup : MonoBehaviour
                 while (true)
                 {
                     // Fill from 1 to 8
-                    for (int blocks = 1; blocks <= 8; blocks++)
+                    for (int blocks = 1; blocks <= 9; blocks++)
                     {
                         ramController.SetRamBlocks(blocks);
                         yield return WaitWhileUnpaused(ramFillSpeed);
 
                     }
                     
-                    for (int blocks = 8; blocks >= 1; blocks--)
+                    for (int blocks = 9; blocks >= 1; blocks--)
                     {
                             ramController.SetRamBlocks(blocks);
                             yield return WaitWhileUnpaused(ramFillSpeed);
@@ -298,14 +298,14 @@ public class TutorialPopup : MonoBehaviour
                 
             case RamAnimationType.FillToCritical:
                 // Fill to 9 (critical)
-                ramController.SetRamBlocks(9);
+                ramController.SetRamBlocks(10);
                 yield return WaitWhileUnpaused(ramFillSpeed);
 
                 break;
                 
             case RamAnimationType.EmptyOut:
                 // Empty from 9 to 0
-                for (int blocks = 9; blocks >= 0; blocks--)
+                for (int blocks = 10; blocks >= 0; blocks--)
                 {
                     ramController.SetRamBlocks(blocks);
                     yield return WaitWhileUnpaused(ramFillSpeed);
