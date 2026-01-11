@@ -12,13 +12,13 @@ namespace Environment
         [SerializeField] private Animator animator;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatic()
+        public static void ResetStatic()
         {
             IsCheckpointActive = false;
             LastCheckpointPosition = Vector3.zero;
             lastSceneName = "";
         }
-
+        
         private void Awake()
         {
             // Reset checkpoint data when entering a new scene
