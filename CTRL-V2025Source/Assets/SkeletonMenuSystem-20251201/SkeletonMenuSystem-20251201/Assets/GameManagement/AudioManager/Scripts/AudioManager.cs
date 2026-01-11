@@ -192,7 +192,6 @@ namespace GameManagement.Audio
             return minDB + volume * dbRange;
         }
         
-        //
         public void PlayFromEvent(AudioClipEnum sound)
         {
             switch (sound)
@@ -207,11 +206,11 @@ namespace GameManagement.Audio
                     PlayGameMusicLoop();
                     break;
                 case AudioClipEnum.Walk:
-                    if (walkSounds.Length == 0) return;
+                    if (walkSounds == null || walkSounds.Length == 0) return;
                     sfxSource.PlayOneShot(walkSounds[UnityEngine.Random.Range(0, walkSounds.Length)]);
                     break;
                 case AudioClipEnum.Jump:
-                    if (jumpSounds.Length == 0) return;
+                    if (jumpSounds == null || jumpSounds.Length == 0) return;
                     sfxSource.PlayOneShot(jumpSounds[UnityEngine.Random.Range(0, jumpSounds.Length)]);
                     break;
                 case AudioClipEnum.Death:
