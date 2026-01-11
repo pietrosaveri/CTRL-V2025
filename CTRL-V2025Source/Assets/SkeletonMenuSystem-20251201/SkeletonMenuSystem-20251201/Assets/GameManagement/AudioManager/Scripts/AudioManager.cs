@@ -11,7 +11,7 @@ namespace GameManagement.Audio
 {
     public class AudioManager : Singleton<AudioManager>
     {
-        [SerializeField] private AudioMixer audioMixer; 
+        [SerializeField] public AudioMixer audioMixer; 
 
         [SerializeField] private AudioSource musicSource;
 
@@ -19,7 +19,7 @@ namespace GameManagement.Audio
 
         [FormerlySerializedAs("soundBank")] [SerializeField] private SoundBankSO soundBankSo;
 
-        [FormerlySerializedAs("audioManagerSettings")] [SerializeField] private AudioManagerSettingsSO audioManagerSettingsSo;
+        [FormerlySerializedAs("audioManagerSettings")] [SerializeField] public AudioManagerSettingsSO audioManagerSettingsSo;
 
         [SerializeField] private bool useMixer = true;
 
@@ -191,6 +191,13 @@ namespace GameManagement.Audio
             float dbRange = maxDB - minDB;
             return minDB + volume * dbRange;
         }
+        
+        public static float DBToSlider(float db, float maxDB = -10, float minDB = -80)
+        {
+            float dbRange = maxDB - minDB;
+            return (db - minDB) / dbRange;
+        }
+
         
         public void PlayFromEvent(AudioClipEnum sound)
         {
