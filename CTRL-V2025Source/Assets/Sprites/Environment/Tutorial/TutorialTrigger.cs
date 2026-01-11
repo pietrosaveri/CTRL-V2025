@@ -33,19 +33,22 @@ public class TutorialTrigger : MonoBehaviour
     void Update()
     {
         if (!isTutorialLevel) return;
-        
-        if (TutorialManager.Instance != null && TutorialManager.Instance.HasShownClipboardTutorial()) 
+
+        // NEW: If permanently disabled, never show again
+        if (TutorialManager.Instance != null && TutorialManager.Instance.IsTutorialPermanentlyDisabled())
             return;
-        
-        bool isClipboardEmpty = IsClipboardEmpty();
-        
+
+        if (TutorialManager.Instance != null && TutorialManager.Instance.HasShownClipboardTutorial())
+            return;
+
+        bool isClipboardEmpty = clipboardSystem == null || clipboardSystem.CopiedObject == null;
+
         if (wasClipboardEmpty && !isClipboardEmpty)
-        {
             ShowTutorial();
-        }
-        
+
         wasClipboardEmpty = isClipboardEmpty;
     }
+
     
     private bool IsClipboardEmpty()
     {
