@@ -36,6 +36,8 @@ namespace Environment
         {
             if (other.CompareTag("Player"))
             {
+                TutorialManager.Instance?.DisableTutorialPermanently();
+
                 LastCheckpointPosition = transform.position;
                 IsCheckpointActive = true;
                 animator.SetTrigger("Activate");
