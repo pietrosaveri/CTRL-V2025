@@ -91,7 +91,7 @@ namespace Environment.InteractableText
             }
 
             VerticalLayoutGroup layout = bgGO.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(20, 20, 30, 10);
+            layout.padding = new RectOffset(20, 20, 50, 30);
             layout.childAlignment = TextAnchor.MiddleCenter;
             layout.childControlWidth = true;
             layout.childControlHeight = true;
