@@ -18,4 +18,4 @@ MonoBehaviour:
   undoCost: 4
   decreasePerSecond: 10
   initialRam: 0
-  criticalThreshold: 90
+  criticalThreshold: 100
