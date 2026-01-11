@@ -2385,7 +2385,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3777364545024133210, guid: e9259b745cc3b4c469ff4e51ca893d43, type: 3}
       propertyPath: m_TileSpriteArray.Array.size
-      value: 20
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 3777364545024133210, guid: e9259b745cc3b4c469ff4e51ca893d43, type: 3}
       propertyPath: m_Tiles.Array.data[0].first.x
