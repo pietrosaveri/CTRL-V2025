@@ -1114,6 +1114,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: cutSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c16e2e99e73ad504dab2df3daa853f4b, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: copySound
+      value: 
+      objectReference: {fileID: 8300000, guid: c16e2e99e73ad504dab2df3daa853f4b, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: undoSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 2b6bf73e3e95312a596e57a29c1c8351, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: deathSound
+      value: 
+      objectReference: {fileID: 8300000, guid: d1fe14998dff4bb5692115048d21956f, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: pasteSound
+      value: 
+      objectReference: {fileID: 8300000, guid: eb056cc70eedad791bdc786b200427da, type: 3}
+    - target: {fileID: 7244745169426321222, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
+      propertyPath: fixBugSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 530d8f5c4e6fd467283270817d852e99, type: 3}
     - target: {fileID: 7244745169426321223, guid: bb1b0c1ba44724d57a36d67d10b3e991, type: 3}
       propertyPath: m_Name
       value: AudioManager
