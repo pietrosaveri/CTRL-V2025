@@ -41,14 +41,13 @@ namespace UI.Scripts
 
             // Smoothly interpolate current fill towards target
             ramBar.fillAmount = _targetCapacity; 
-
         
             // Calculate appropriate GUI color
             var color = GetBarColor();
         
             // Update the Image's color
             //ramBar.color = color;
-            ramBar.color = Color.Lerp(ramBar.color, color, Time.deltaTime * speed);
+            ramBar.color = Color.Lerp(ramBar.color, color, Time.unscaledDeltaTime * speed);
         }
     
         // Calculates the appropriate color for the GUI

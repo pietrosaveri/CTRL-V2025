@@ -28,7 +28,8 @@ namespace UI.Scripts
         {
             if (mode == LoadSceneMode.Single)
             {
-                Time.timeScale = 1f;
+                FreezeState.PauseActive = false; 
+                FreezeState.UpdateTimeScale();
                 IsPaused = false;
                 _blockEscExit = false;
             }
@@ -54,7 +55,8 @@ namespace UI.Scripts
         public void Resume()
         {
             pauseMenuUI.SetActive(false);
-            Time.timeScale = 1f;
+            FreezeState.PauseActive = false;
+            FreezeState.UpdateTimeScale();
             IsPaused = false;
             
             // Resumes the music
@@ -63,7 +65,8 @@ namespace UI.Scripts
 
         public void Pause()
         {
-            Time.timeScale = 0f;
+            FreezeState.PauseActive = true; 
+            FreezeState.UpdateTimeScale();
             pauseMenuUI.SetActive(true);
             IsPaused = true;
             
@@ -75,13 +78,19 @@ namespace UI.Scripts
         {
             AudioManager.Instance.ClearManualMusicPause();
             
-            Time.timeScale = 1f;
+            TutorialManager.Instance?.ResetTutorialState(); 
+            FreezeState.TutorialActive = false; 
+            FreezeState.PauseActive = false; 
+            FreezeState.UpdateTimeScale(); 
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         public void LoadMenu(string menuSceneName)
         {
-            Time.timeScale = 1f;
+            TutorialManager.Instance?.ResetTutorialState(); 
+            FreezeState.TutorialActive = false; 
+            FreezeState.PauseActive = false; 
+            FreezeState.UpdateTimeScale(); 
             SceneManager.LoadScene(menuSceneName);
         }
 
@@ -97,7 +106,10 @@ namespace UI.Scripts
 
         public void QuitGame()
         {
-            Time.timeScale = 1f;
+            TutorialManager.Instance?.ResetTutorialState(); 
+            FreezeState.TutorialActive = false; 
+            FreezeState.PauseActive = false; 
+            FreezeState.UpdateTimeScale(); 
             IsPaused = false;
             AudioManager.Instance.ClearManualMusicPause();
             SceneManager.LoadScene("TitleScreen");
