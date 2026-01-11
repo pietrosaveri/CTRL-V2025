@@ -42,6 +42,26 @@ Tilemap:
   m_GameObject: {fileID: 1461395382855124517}
   m_Enabled: 1
   m_Tiles:
+  - first: {x: -1, y: -1, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 2
+      m_TileSpriteIndex: 2
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 0
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
+  - first: {x: 0, y: -1, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 3
+      m_TileSpriteIndex: 3
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 0
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741826
   - first: {x: -1, y: 0, z: 0}
     second:
       serializedVersion: 2
@@ -68,13 +88,21 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 2b3eaac8073203640b2376d90328af98, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 2781181a7954c1b4a9b1625115e6def9, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: f86a886b89d9d984bbfdff23144c70f9, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 060b017589cb3194c90dfdf57dae1403, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 1
     m_Data: {fileID: -885839263, guid: f938ab49be9e0bc4198535263f57a887, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -2137429676, guid: 80b5f6721b8dc2046899f40047ceac58, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: -725605565, guid: dc42b829de7de6c419c9b5f98798e0d1, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: -509894628, guid: 8986759b2c3871148a01f0a1e55155cf, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 2
+  - m_RefCount: 4
     m_Data:
       e00: 1
       e01: 0
@@ -93,15 +121,15 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 2
+  - m_RefCount: 4
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray:
-  - m_RefCount: 2
+  - m_RefCount: 4
     m_Data: {fileID: 906799964024590513, guid: 53397654da2c24068923174b9303181a, type: 3}
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Origin: {x: -1, y: 0, z: 0}
-  m_Size: {x: 2, y: 1, z: 1}
+  m_Origin: {x: -1, y: -1, z: 0}
+  m_Size: {x: 2, y: 2, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -218,7 +246,7 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &8310260393511864221
+--- !u!114 &4475891870682051499
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -37,8 +37,8 @@ MonoBehaviour:
     - {fileID: -1275537495, guid: 80b5f6721b8dc2046899f40047ceac58, type: 3}
     - {fileID: 304768567, guid: 80b5f6721b8dc2046899f40047ceac58, type: 3}
     m_GameObject: {fileID: 906799964024590513, guid: 53397654da2c24068923174b9303181a, type: 3}
-    m_MinAnimationSpeed: 1
-    m_MaxAnimationSpeed: 2
+    m_MinAnimationSpeed: 2
+    m_MaxAnimationSpeed: 4
     m_PerlinScale: 0.5
     m_Output: 2
     m_ColliderType: 1
