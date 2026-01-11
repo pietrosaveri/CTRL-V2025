@@ -102,10 +102,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 128
-        height: 118
+        width: 77
+        height: 77
       alignment: 9
-      pivot: {x: 0.5, y: 0.5423729}
+      pivot: {x: 0.41558442, y: 0.41558442}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -122,12 +122,12 @@ TextureImporter:
       name: lampy_1
       rect:
         serializedVersion: 2
-        x: 128
+        x: 77
         y: 0
-        width: 128
-        height: 118
+        width: 77
+        height: 77
       alignment: 9
-      pivot: {x: 0.5, y: 0.5423729}
+      pivot: {x: 0.41558442, y: 0.41558442}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
