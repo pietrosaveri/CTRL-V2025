@@ -1042,7 +1042,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5985623329012881350, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -75.099976
+      value: -75.1001
       objectReference: {fileID: 0}
     - target: {fileID: 6595701370467695887, guid: 918f8dcb6e7ede941862ec8b72250685, type: 3}
       propertyPath: m_SizeDelta.y
@@ -1892,6 +1892,14 @@ PrefabInstance:
       propertyPath: onPlayerTouched.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1185140237}
+    - target: {fileID: 6863798125133005095, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: MaxDistance
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6863798125133005095, guid: 53397654da2c24068923174b9303181a, type: 3}
+      propertyPath: rolloffMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
