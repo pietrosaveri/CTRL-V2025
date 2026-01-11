@@ -28,6 +28,8 @@ namespace UI.Scripts
 
         private void Update()
         {
+            
+            
             bool ctrlHeld = playerAbilities.ShowCtrlOverlay;
 
             bool copy = Input.GetKeyDown(KeyBindingsManager.Instance.GetKey(PlayerAction.Copy));
@@ -51,8 +53,11 @@ namespace UI.Scripts
             if (CanUseAbility())
                 Show();
             else
+            {
                 Hide();
-            
+                return;
+            }
+
             // If abilities are globally enabled
             if (playerAbilities.enabled)
             {
