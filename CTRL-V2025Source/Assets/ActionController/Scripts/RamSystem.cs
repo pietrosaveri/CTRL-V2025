@@ -16,11 +16,15 @@ namespace ActionController.Scripts
 
         private bool[] blocks;       // true = filled, false = empty
         private float[] timers;      // per-block decay
+        private int overflowBlocks;  // blocks beyond totalBlocks
 
         public bool IsCritical { get; private set; }
 
-        // UI-readable percentage
+        // Actual RAM percentage (can exceed 100%)
         public float RamCapacity => (UsedBlocks / (float)totalBlocks) * 100f;
+        
+        // UI-readable percentage (capped at 100% for display)
+        public float RamCapacityUI => Mathf.Min(RamCapacity, 100f);
 
         public int UsedBlocks { get; private set; }
 
@@ -55,13 +59,37 @@ namespace ActionController.Scripts
             }
 
             UsedBlocks = startBlocks;
+            overflowBlocks = 0;
         }
 
         private void Update()
         {
             bool wasCritical = IsCritical;
     
-            // Decay only full blocks with timers
+            // First decay overflow blocks (invisible blocks beyond max)
+            if (overflowBlocks > 0)
+            {
+                // Decay overflow at the same rate as regular blocks
+                float decayAmount = Time.deltaTime / blockLifetime;
+                float blocksToDecay = decayAmount * overflowBlocks;
+                
+                if (blocksToDecay >= overflowBlocks)
+                {
+                    UsedBlocks -= overflowBlocks;
+                    overflowBlocks = 0;
+                }
+                else
+                {
+                    int wholeBlocks = Mathf.FloorToInt(blocksToDecay);
+                    if (wholeBlocks > 0)
+                    {
+                        overflowBlocks -= wholeBlocks;
+                        UsedBlocks -= wholeBlocks;
+                    }
+                }
+            }
+            
+            // Then decay only full blocks with timers
             for (int i = 0; i < totalBlocks; i++)
             {
                 if (!blocks[i]) continue;
@@ -105,14 +133,19 @@ namespace ActionController.Scripts
 
         public bool CanPerform(Ability ability)
         {
-            int need = Cost(ability);
-            return (totalBlocks - UsedBlocks) >= need;
+            // Block abilities when in critical state
+            if (IsCritical)
+                return false;
+            
+            // Otherwise always allow - actions can go over max RAM
+            return true;
         }
 
         public void IncrementRam(Ability ability)
         {
             int need = Cost(ability);
 
+            // First fill available blocks up to totalBlocks
             for (int i = 0; i < totalBlocks && need > 0; i++)
             {
                 if (!blocks[i])
@@ -122,6 +155,13 @@ namespace ActionController.Scripts
                     UsedBlocks++;
                     need--;
                 }
+            }
+            
+            // If still need more, add to overflow
+            if (need > 0)
+            {
+                overflowBlocks += need;
+                UsedBlocks += need;
             }
         }
     }

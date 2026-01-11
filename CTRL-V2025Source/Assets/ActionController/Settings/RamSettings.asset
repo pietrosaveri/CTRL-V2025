@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   copyCost: 1
   pasteCost: 2
-  cutCost: 3
-  undoCost: 4
+  cutCost: 1
+  undoCost: 3
   decreasePerSecond: 10
   initialRam: 0
   criticalThreshold: 100
