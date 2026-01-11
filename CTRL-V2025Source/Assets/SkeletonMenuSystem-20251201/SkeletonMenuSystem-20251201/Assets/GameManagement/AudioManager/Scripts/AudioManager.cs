@@ -11,7 +11,7 @@ namespace GameManagement.Audio
 {
     public class AudioManager : Singleton<AudioManager>
     {
-        [SerializeField] private AudioMixer audioMixer; 
+        [SerializeField] public AudioMixer audioMixer; 
 
         [SerializeField] private AudioSource musicSource;
 
@@ -19,7 +19,7 @@ namespace GameManagement.Audio
 
         [FormerlySerializedAs("soundBank")] [SerializeField] private SoundBankSO soundBankSo;
 
-        [FormerlySerializedAs("audioManagerSettings")] [SerializeField] private AudioManagerSettingsSO audioManagerSettingsSo;
+        [FormerlySerializedAs("audioManagerSettings")] [SerializeField] public AudioManagerSettingsSO audioManagerSettingsSo;
 
         [SerializeField] private bool useMixer = true;
 
@@ -29,6 +29,16 @@ namespace GameManagement.Audio
         [SerializeField] private AudioClip level4Music;
         
         [SerializeField] private AudioClip menuMusic;
+
+        [SerializeField] private AudioClip[] walkSounds;
+        [SerializeField] private AudioClip[] jumpSounds;
+        [SerializeField] private AudioClip deathSound;
+        [SerializeField] private AudioClip copySound;
+        [SerializeField] private AudioClip pasteSound;
+        [SerializeField] private AudioClip cutSound;
+        [SerializeField] private AudioClip undoSound;
+        [SerializeField] private AudioClip fixBugSound;
+        [SerializeField] private AudioClip winSound;
         
         private bool isManuallyPaused = false;
         
@@ -182,7 +192,13 @@ namespace GameManagement.Audio
             return minDB + volume * dbRange;
         }
         
-        //
+        public static float DBToSlider(float db, float maxDB = -10, float minDB = -80)
+        {
+            float dbRange = maxDB - minDB;
+            return (db - minDB) / dbRange;
+        }
+
+        
         public void PlayFromEvent(AudioClipEnum sound)
         {
             switch (sound)
@@ -195,6 +211,42 @@ namespace GameManagement.Audio
                     break;
                 case AudioClipEnum.GameplayBackgroundMusic:
                     PlayGameMusicLoop();
+                    break;
+                case AudioClipEnum.Walk:
+                    if (walkSounds == null || walkSounds.Length == 0) return;
+                    sfxSource.PlayOneShot(walkSounds[UnityEngine.Random.Range(0, walkSounds.Length)]);
+                    break;
+                case AudioClipEnum.Jump:
+                    if (jumpSounds == null || jumpSounds.Length == 0) return;
+                    sfxSource.PlayOneShot(jumpSounds[UnityEngine.Random.Range(0, jumpSounds.Length)]);
+                    break;
+                case AudioClipEnum.Death:
+                    if (deathSound)
+                        sfxSource.PlayOneShot(deathSound);
+                    break;
+                case AudioClipEnum.Copy:
+                    if (copySound)
+                        sfxSource.PlayOneShot(copySound);
+                    break;
+                case AudioClipEnum.Paste:
+                    if (pasteSound)
+                        sfxSource.PlayOneShot(pasteSound);
+                    break;
+                case AudioClipEnum.Cut:
+                    if (cutSound)
+                        sfxSource.PlayOneShot(cutSound);
+                    break;
+                case AudioClipEnum.Undo:
+                    if (undoSound)
+                        sfxSource.PlayOneShot(undoSound);
+                    break;
+                case AudioClipEnum.FixBug:
+                    if (fixBugSound)
+                        sfxSource.PlayOneShot(fixBugSound);
+                    break;
+                case AudioClipEnum.Win:
+                    if (winSound)
+                        sfxSource.PlayOneShot(winSound);
                     break;
             }
             
