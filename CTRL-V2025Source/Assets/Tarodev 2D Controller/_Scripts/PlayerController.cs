@@ -1,5 +1,6 @@
 using System;
 using ActionController.Scripts;
+using GameManagement.Audio;
 using GameSettings;
 using UI.Scripts;
 using UnityEngine;
@@ -31,6 +32,8 @@ namespace TarodevController
         [SerializeField] private PauseManager pauseManager;
 
         [SerializeField] private PlayerAbilities playerAbilities;
+        
+        private float _nextStepTime;
         // *********************************************************************************************************************
         
         #region Interface
@@ -285,6 +288,10 @@ namespace TarodevController
             _bufferedJumpUsable = false;
             _coyoteUsable = false;
             _frameVelocity.y = _stats.JumpPower;
+            
+            // CUSTOM - Audio
+            AudioManager.Instance.PlayFromEvent(AudioClipEnum.Jump);
+            
             Jumped?.Invoke();
         }
 
@@ -302,6 +309,13 @@ namespace TarodevController
             else
             {
                 _frameVelocity.x = Mathf.MoveTowards(_frameVelocity.x, _frameInput.Move.x * _stats.MaxSpeed, _stats.Acceleration * Time.fixedDeltaTime);
+            }
+            
+            // CUSTOM - Audio
+            if (_grounded && Mathf.Abs(_frameVelocity.x) > 0.1f && Time.time >= _nextStepTime)
+            {
+                AudioManager.Instance.PlayFromEvent(AudioClipEnum.Walk);
+                _nextStepTime = Time.time + 0.25f; // step interval, tweak
             }
         }
 
