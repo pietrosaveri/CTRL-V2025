@@ -8083,7 +8083,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3769009317148425137, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: orthographic size
-      value: 8.4375
+      value: 5.078125
       objectReference: {fileID: 0}
     - target: {fileID: 4111984767364543762, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: boundsCollider
@@ -8152,6 +8152,10 @@ PrefabInstance:
     - target: {fileID: 7209737315427408346, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: OversizeWindow.MaxWindowSize
       value: 7.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 7592580298780463869, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8552762640913156574, guid: 2a14518a9d43ceb45b9588c973f9d079, type: 3}
       propertyPath: m_LocalPosition.x
