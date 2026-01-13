@@ -317,6 +317,10 @@ PrefabInstance:
       value: CutSceneEnding_Video
       objectReference: {fileID: 0}
     - target: {fileID: 6177886245098221974, guid: 537cb1a2ad5a80fbeb241e2676c20cfc, type: 3}
+      propertyPath: sceneToLoadAfterAlt
+      value: TitleScreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 6177886245098221974, guid: 537cb1a2ad5a80fbeb241e2676c20cfc, type: 3}
       propertyPath: cutsceneToPlayOnStart
       value: 
       objectReference: {fileID: 11400000, guid: c49234c19e45dbe0aacc4cc34bb5e806, type: 2}
