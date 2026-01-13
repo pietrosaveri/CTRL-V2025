@@ -20,7 +20,8 @@ namespace UI.Scripts
         {
             // Open Alt scene for Web version
 #if UNITY_WEBGL
-            sceneToLoadAfter = sceneToLoadAfterAlt;
+            if (sceneToLoadAfterAlt != null)
+                sceneToLoadAfter = sceneToLoadAfterAlt;
 #endif
             
             if (cutsceneToPlayOnStart != null)
