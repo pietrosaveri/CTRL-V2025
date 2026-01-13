@@ -313,6 +313,10 @@ PrefabInstance:
       value: DemoLevel2
       objectReference: {fileID: 0}
     - target: {fileID: 6177886245098221974, guid: 537cb1a2ad5a80fbeb241e2676c20cfc, type: 3}
+      propertyPath: sceneToLoadAfterAlt
+      value: DemoLevel2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6177886245098221974, guid: 537cb1a2ad5a80fbeb241e2676c20cfc, type: 3}
       propertyPath: cutsceneToPlayOnStart
       value: 
       objectReference: {fileID: 11400000, guid: d6ef4dd0247a54fa998229ebdbcebe42, type: 2}
