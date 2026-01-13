@@ -120,7 +120,7 @@ namespace GameManagement.Audio
                 return;
             }
 
-            if (musicSource.clip == clip && musicSource.isPlaying)
+            if (musicSource.clip == clip)
                 return;
 
             musicSource.clip = clip;
@@ -150,7 +150,9 @@ namespace GameManagement.Audio
                 case "CutSceneLevel1" 
                     or "CutSceneLevel2" 
                     or "CutSceneLevel3" 
-                    or "CutSceneLevel4":
+                    or "CutSceneLevel4"
+                    or "GameOverScene"
+                    or "GameOverScene_Realistic":
                     return null;
 
                 default:
