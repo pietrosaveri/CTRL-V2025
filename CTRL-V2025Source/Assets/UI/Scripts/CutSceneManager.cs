@@ -10,12 +10,19 @@ namespace UI.Scripts
         public CutscenePlayer cutscenePlayer;
 
         [Header("Scene Flow")]
-        public string sceneToLoadAfter;
+        [SerializeField] private string sceneToLoadAfter;
+
+        [SerializeField] private string sceneToLoadAfterAlt;
 
         bool isPlaying;
 
         void Start()
         {
+            // Open Alt scene for Web version
+#if UNITY_WEBGL
+            sceneToLoadAfter = sceneToLoadAfterAlt;
+#endif
+            
             if (cutsceneToPlayOnStart != null)
                 Play(cutsceneToPlayOnStart, sceneToLoadAfter);
             
