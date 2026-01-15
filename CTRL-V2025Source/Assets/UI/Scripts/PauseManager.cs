@@ -77,6 +77,7 @@ namespace UI.Scripts
         public void Restart()
         {
             AudioManager.Instance.ClearManualMusicPause();
+            AudioManager.Instance.StopMusic();
             
             TutorialManager.Instance?.ResetTutorialState(); 
             FreezeState.TutorialActive = false; 
