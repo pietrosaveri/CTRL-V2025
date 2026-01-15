@@ -113,14 +113,16 @@ namespace GameManagement.Audio
             // If scene has no music, stop current track
             if (clip == null)
             {
-                if (musicSource.isPlaying)
+                if (musicSource != null && musicSource.isPlaying)
                     musicSource.Stop();
-
-                musicSource.clip = null;
+                
+                if (musicSource != null)
+                    musicSource.clip = null;
+                
                 return;
             }
 
-            if (musicSource.clip == clip)
+            if (musicSource.clip == clip && musicSource.isPlaying)
                 return;
 
             musicSource.clip = clip;
