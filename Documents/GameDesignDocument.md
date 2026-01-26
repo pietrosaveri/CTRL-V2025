@@ -113,7 +113,6 @@ Possible Items (more to be defined):
   - To regain their abilities, the player must rapidly press a sequence of keys (or a single key) to shake the bug off.
   - The player cannot use its abilites until it correctly shakes the bug off.
 - _List:_
-
   - A long-distance enemy.
   - Shoots projectiles shaped like `0` and `1`.
   - Projectiles kill the player instantly on contact.
@@ -127,7 +126,6 @@ Possible Items (more to be defined):
 - _Virus :_
   - An enemy that kills the player on contact.
 - DeadPixel:
-
   - A flying enemy that disrupts the player’s visibility. If it touches the player, the screen glitches, making navigation more difficult. To recover, the player must reach a designated “fix” point.
 
 - BOSS:
@@ -254,57 +252,56 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 
 ### November 4th
 
-- First implementation of CTRL+C/CTRL+V
+- First implementation of CTRL+C/CTRL+V (Simone Rodari, Cristian Summa)
 
 ### November 11th
 
-- Added object highlighted by the player
+- Added object highlighted by the player (Simone Rodari, Cristian Summa)
 
 ### November 18th
 
-- Changed paste position (directly near player, no stacking)
+- Changed paste position (directly near player, no stacking) (Simone Rodari, Cristian Summa)
 
 ### November 25th
 
-- Added enemy movement
-- Added virus enemy
-- Added bug enemy
-- Added turret enemy
-- Updated how to define if objects are copyable (ClipboardCapabilities)
-- Added NoPasteZone
-- Solved single frame collision (Tarodev controller)
-- Bug attaches to player
+- Added enemy movement (Simone Rodari)
+- Added virus enemy (Simone Rodari)
+- Added bug enemy (Simone Rodari, Cristian Summa)
+- Added turret enemy (Simone Rodari)
+- Updated how to define if objects are copyable (ClipboardCapabilities) (Simone Rodari, Cristian Summa)
+- Added NoPasteZone (Simone Rodari, Cristian Summa)
+- Solved single frame collision (Tarodev controller) (Simone Rodari)
+- Bug attaches to player (Simone Rodari)
 
 ### Dicember 2nd
 
-- Implemented enemy follow player
-- Implemented capacitor kill enemies
-- Events refactor (EventChannels)?????????????????????????????
+- Implemented enemy follow player (Simone Rodari)
+- Implemented capacitor kill enemies (Simone Rodari)
+- Events refactor (EventChannels) (Simone Rodari)
 
 ### Dicember 9th
 
-- Added deadPixel/PurificationPoint
-- Added glitchEffect (prototype)
-- Hide other DeadPixels/Bugs
-- Added laser
+- Added deadPixel/PurificationPoint (Simone Rodari)
+- Added glitchEffect (prototype) (Simone Rodari)
+- Hide other DeadPixels/Bugs (Simone Rodari)
+- Added laser (Simone Rodari)
 
 ### Dicember 16th
 
-- Turrets puts destroyed objects in stack (CTRL+Z)
+- Turrets puts destroyed objects in stack (CTRL+Z) (Simone Rodari)
 
 ### Dicember 23rd
 
 ### January 3rd
 
-- Added glitchEffect (shader)
-- Added pixel effect to glitchEffect
-- Added arrow for purificationPoint
-- Added RGB effect to tiles (shader)
+- Added glitchEffect (shader) (Simone Rodari)
+- Added arrow for purificationPoint (Simone Rodari)
+- Added RGB effect to tiles (shader) (Simone Rodari)
 
 ### January 8th
 
-- Added bug dialogue
-- Updated dust trails
+- Added bug dialogue (Simone Rodari, Cristian Summa)
+- Updated dust trails (Simone Rodari)
 
 ## Deadlines
 
