@@ -250,6 +250,11 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Rebalanced both player actions and enemies
 - Introduced first base draft for the story
 
+### November 3rd
+
+- Worked on the GDD draft. See the related deadline below:
+  [GDD First Submission](#gdd-first-submission-november-3rd)
+
 ### November 4th
 
 - First implementation of CTRL+C/CTRL+V (Simone Rodari, Cristian Summa)
@@ -261,6 +266,7 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 ### November 18th
 
 - Changed paste position (directly near player, no stacking) (Simone Rodari, Cristian Summa)
+- Added Clipboard HUD (Cristian Summa)
 
 ### November 25th
 
@@ -272,36 +278,69 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added NoPasteZone (Simone Rodari, Cristian Summa)
 - Solved single frame collision (Tarodev controller) (Simone Rodari)
 - Bug attaches to player (Simone Rodari)
+- Added RAM bar HUD (Cristian Summa)
+- Added KeyBinding remapping (Cristian Summa)
 
-### Dicember 2nd
+### December 2nd
 
 - Implemented enemy follow player (Simone Rodari)
 - Implemented capacitor kill enemies (Simone Rodari)
 - Events refactor (EventChannels) (Simone Rodari)
+- Added Action key hints HUD (Cristian Summa)
+- Added Game Over screen (Cristian Summa)
+- Added Pause Menu feature and UI (Cristian Summa)
+- Added Settings UI (Cristian Summa)
+- Added TitleScreen and Level Selector UI (Cristian Summa)
+- Added Google Form scene for prototype feedback (Cristian Summa)
+- Added level and menu musics (Cristian Summa)
 
-### Dicember 9th
+### December 7th
+- Released the alpha version for playtest. See more below: [Alpha release](#alpha-submission-deadline-december-7th)
+
+### December 9th
 
 - Added deadPixel/PurificationPoint (Simone Rodari)
 - Added glitchEffect (prototype) (Simone Rodari)
 - Hide other DeadPixels/Bugs (Simone Rodari)
 - Added laser (Simone Rodari)
+- Proposed some HUD concept arts (Cristian Summa)
+- Decided which design to use for the HUD (all)
 
-### Dicember 16th
+### December 16th
 
 - Turrets puts destroyed objects in stack (CTRL+Z) (Simone Rodari)
+- Redesigned keymapping feature, added proper predefined combinations: `WASD`, `Arrows`, `IJKL` (Cristian Summa)
+- Added `CTRL as Toggle` feature (Cristian Summa)
+- Added `Jump with Up` feature (Cristian Summa)
+- Added `Shift as CTRL` feature (Cristian Summa)
 
-### Dicember 23rd
+### December 23rd
+- Added Settings auto-adjusting for Web Version (Cristian Summa):
+  - `Shift as CTRL` ON for Web, Off for others
+- Added info popup about `Shift` button and compatibility in Web Version (Cristian Summa)
+- Redesigned Settings UI (Cristian Summa)
+- Added Signs (Cristian Summa)
 
 ### January 3rd
 
 - Added glitchEffect (shader) (Simone Rodari)
 - Added arrow for purificationPoint (Simone Rodari)
 - Added RGB effect to tiles (shader) (Simone Rodari)
+- Added new input handling to Cables and Fans (Cristian Summa)
+- Refactored Tarodev to support new keybinding settings (Cristian Summa)
+- Added glyph support in Signs to embed Keyboard icons (Cristian Summa)
 
 ### January 8th
 
 - Added bug dialogue (Simone Rodari, Cristian Summa)
 - Updated dust trails (Simone Rodari)
+- Added final level musics (Cristian Summa)
+- Added Signs to levels (Cristian Summa)
+- Added `Realistic Game Over UI`, previously mentioned in this GDD [here](#no-player-health) (Cristian Summa)
+- Added Fix bug HUD (Cristian Summa)
+
+### January 11th
+- Released the beta version for playtest. See more below: [Beta release](#beta-submission-deadline-january-11th)
 
 ## Deadlines
 
@@ -322,7 +361,7 @@ We don't expect it to be graphically demanding, so hardware requirements should 
   - Early concept arts, if available
   - Preliminary artistic and technical decisions (e.g. pixel-art resolution, color palette, animation style)
 
-### First Beta Submission Deadline (December 7th)
+### Alpha Submission Deadline (December 7th)
 
 The prototype is now in a playable state and has been uploaded on 'itch.io' for testing and online evaluation.
 
@@ -400,4 +439,17 @@ The team split into small groups to implement all the features for this deadline
 
 All features have been implemented mostly completely. A few little bugs were known at the time of submission, with others coming out during online playtesting.
 
-### Playtest feedback (December 18th)
+### Alpha Playtest feedback (December 18th)
+Received and addressed the following feedback:
+- `CTRL` (and `Cmd`) button interfere with browser shortcuts
+- Controls scheme can require too many buttons
+- Player movement is too precise and hard to use at times
+
+### Beta Submission Deadline (January 11th)
+The final prototype is now playable and uploaded on `itch.io` for the final round of testing and evaluation.
+
+It features 4 levels, all planned features and many Quality of Life improvements.
+All feedbacks from the previous playtest have been addressed:
+- `CTRL` key can now be set to `Shift`, as is set so by default in the Web Edition.
+- Accessibility features such as `Jump with Up` and `CTRL as Toggle` have been included.
+- Tweaked Tarodev parameters to improve movement control feeling
