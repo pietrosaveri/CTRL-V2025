@@ -348,6 +348,7 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added bug dialogue (Simone Rodari, Cristian Summa)
 - Updated dust trails (Simone Rodari)
 - Added final level musics (Cristian Summa)
+- Added and integrated sound effects (including paste and Trojan explosion SFX) (Pietro Saveri)
 - Added Signs to levels (Cristian Summa)
 - Added `Realistic Game Over UI`, previously mentioned in this GDD [here](#no-player-health) (Cristian Summa)
 - Added Fix bug HUD (Cristian Summa)
