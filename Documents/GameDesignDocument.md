@@ -262,6 +262,7 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 ### November 11th
 
 - Added object highlighted by the player (Simone Rodari, Cristian Summa)
+- Implemented CTRL+X ability and integrated it with clipboard interactions (Pietro Saveri)
 
 ### November 18th
 
@@ -280,6 +281,8 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Bug attaches to player (Simone Rodari)
 - Added RAM bar HUD (Cristian Summa)
 - Added KeyBinding remapping (Cristian Summa)
+- Introduced the Capacitor object and integrated its prefab/scene setup (Pietro Saveri)
+- Added first Firewall hazard implementation and related prefab setup (Pietro Saveri)
 
 ### December 2nd
 
@@ -293,9 +296,12 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added TitleScreen and Level Selector UI (Cristian Summa)
 - Added Google Form scene for prototype feedback (Cristian Summa)
 - Added level and menu musics (Cristian Summa)
+- Implemented Trojan enemy (initial behavior, prefab integration, and first fixes) (Pietro Saveri)
+- Started level design blockout and flow planning for the 3 prototype levels (Pietro Saveri)
 
 ### December 7th
 - Released the alpha version for playtest. See more below: [Alpha release](#alpha-submission-deadline-december-7th)
+- Continued design and first full implementation pass of the 3 prototype levels (Pietro Saveri)
 
 ### December 9th
 
@@ -305,6 +311,7 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added laser (Simone Rodari)
 - Proposed some HUD concept arts (Cristian Summa)
 - Decided which design to use for the HUD (all)
+- Continued implementation and iteration of the 3 prototype levels (layout, hazards, traversal pacing) (Pietro Saveri)
 
 ### December 16th
 
@@ -313,6 +320,7 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added `CTRL as Toggle` feature (Cristian Summa)
 - Added `Jump with Up` feature (Cristian Summa)
 - Added `Shift as CTRL` feature (Cristian Summa)
+- Continued balancing and technical fixes on prototype levels (Pietro Saveri)
 
 ### December 23rd
 - Added Settings auto-adjusting for Web Version (Cristian Summa):
@@ -320,6 +328,8 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added info popup about `Shift` button and compatibility in Web Version (Cristian Summa)
 - Redesigned Settings UI (Cristian Summa)
 - Added Signs (Cristian Summa)
+- Created and integrated checkpoint objects across levels (Pietro Saveri)
+- Finalized prototype level updates and prepared transition to demo-level production (Pietro Saveri)
 
 ### January 3rd
 
@@ -329,6 +339,9 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added new input handling to Cables and Fans (Cristian Summa)
 - Refactored Tarodev to support new keybinding settings (Cristian Summa)
 - Added glyph support in Signs to embed Keyboard icons (Cristian Summa)
+- Started design blockout of the 4 demo levels and first implementation pass of all scenes (Pietro Saveri)
+- Implemented firewall trigger workflow (firewall starts from a specific location after crossing a trigger object) (Pietro Saveri)
+- Added an invisible camera-zone component to move the camera downward in vertical sections for better visibility (Pietro Saveri)
 
 ### January 8th
 
@@ -338,9 +351,14 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added Signs to levels (Cristian Summa)
 - Added `Realistic Game Over UI`, previously mentioned in this GDD [here](#no-player-health) (Cristian Summa)
 - Added Fix bug HUD (Cristian Summa)
+- Continued implementation, playtesting, and balancing of the 4 demo levels (Pietro Saveri)
 
 ### January 11th
 - Released the beta version for playtest. See more below: [Beta release](#beta-submission-deadline-january-11th)
+- Finalized implementation and polish of the 4 demo levels before beta release (Pietro Saveri)
+- Created all cutscene images (Pietro Saveri)
+- Created all level preview images (Pietro Saveri)
+- Prepared itch.io page text/content (Pietro Saveri)
 
 ## Deadlines
 
@@ -397,6 +415,13 @@ The team split into small groups to implement all the features for this deadline
   <span style="vertical-align:middle;">SimoPolimi</span>
   </a>
   )
+
+- Levels Implementation (  <a href="https://github.com/pietrosaveri" target="_blank">
+  <img src="https://github.com/pietrosaveri.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+  <span style="vertical-align:middle;">pietrosaveri</span>
+  </a>)
+
+
 - Player abilities (
   <a href="https://github.com/SimoPolimi" target="_blank">
   <img src="https://github.com/SimoPolimi.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
@@ -406,6 +431,16 @@ The team split into small groups to implement all the features for this deadline
   <a href="https://github.com/summacristian" target="_blank">
   <img src="https://github.com/summacristian.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
   <span style="vertical-align:middle;">SummaCristian</span>
+  </a>
+  ,
+  <a href="https://github.com/DeltaCharts" target="_blank">
+  <img src="https://github.com/DeltaCharts.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+  <span style="vertical-align:middle;">DeltaCharts</span>
+  </a>
+  ,
+  <a href="https://github.com/pietrosaveri" target="_blank">
+  <img src="https://github.com/pietrosaveri.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
+  <span style="vertical-align:middle;">pietrosaveri</span>
   </a>
   )
 - Enemies (
