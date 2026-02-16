@@ -506,6 +506,7 @@ Received and addressed the following feedback:
 - `CTRL` (and `Cmd`) button interfere with browser shortcuts
 - Controls scheme can require too many buttons
 - Player movement is too precise and hard to use at times
+- Level design too easy, allowing players to skip obstacles and enemies without using the main game mechanics.
 
 ### Beta Submission Deadline (January 11th)
 The final prototype is now playable and uploaded on `itch.io` for the final round of testing and evaluation.
@@ -515,3 +516,4 @@ All feedbacks from the previous playtest have been addressed:
 - `CTRL` key can now be set to `Shift`, as is set so by default in the Web Edition.
 - Accessibility features such as `Jump with Up` and `CTRL as Toggle` have been included.
 - Tweaked Tarodev parameters to improve movement control feeling
+- Completely redesign the levels, making the game mechanics and player abilities central to overcoming enemies and obstacles.
