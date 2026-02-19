@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 using Object = System.Object;
 
 namespace MenuManagement
@@ -45,16 +46,18 @@ namespace MenuManagement
         private IEnumerator FadeAndLoadRoutine()
         {
             yield return new WaitForSeconds(_delay);
+
             _screenFader.FadeOff();
-            
-            // LOAD MAIN MENU LEVEL
-            LevelManager.LoadMainMenuLevel();
-            
             yield return new WaitForSeconds(_screenFader.FadeOnDuration);
 
-            // destroy the splash screen 
-            Destroy(gameObject);
-         }
+            AsyncOperation loadOp = SceneManager.LoadSceneAsync("TitleScreen");
+
+            // Wait until the scene is fully loaded
+            while (!loadOp.isDone)
+            {
+                yield return null;
+            }
+        }
 
         private void InitSplashScreenComponents()
         {
