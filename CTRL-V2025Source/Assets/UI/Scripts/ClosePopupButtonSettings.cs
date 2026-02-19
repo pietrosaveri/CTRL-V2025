@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace UI.Scripts
 {
-    public class ClosePopupButton : MonoBehaviour
+    public class ClosePopupButtonSettings : MonoBehaviour
     {
         public void Close()
         {

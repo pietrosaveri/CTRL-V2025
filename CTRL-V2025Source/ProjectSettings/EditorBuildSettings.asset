@@ -71,6 +71,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CutScenes/CutSceneEnding_Logo_Imgs.unity
     guid: 3f1c9b022f09e699ca7eff71fdc26fb3
+  - enabled: 1
+    path: Assets/Scenes/UI/CreditsScene.unity
+    guid: d631c811d5558946ebd5b6296adbb8a6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
