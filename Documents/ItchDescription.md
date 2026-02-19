@@ -42,7 +42,7 @@ On Mac, all commands can also be performed using the Command (⌘) key instead o
 
 # Meet the incredible team
 
-Pierto Saveri - CEO, github conflicter professionist - Developer
+Pietro Saveri - CEO, github conflicter professionist - Developer
 
 Giolti (Elisa De Benedettis) - Pixelated Artist, Demon of ADHD - Designer
 
