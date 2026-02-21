@@ -22,6 +22,8 @@ namespace MenuManagement
 
         [SerializeField] private float _delay = 1f;
 
+        [SerializeField] private String nextSceneName;
+
         private void Awake()
         {
             _screenFader = GetComponent<ScreenFader>();
@@ -50,7 +52,7 @@ namespace MenuManagement
             _screenFader.FadeOff();
             yield return new WaitForSeconds(_screenFader.FadeOnDuration);
 
-            AsyncOperation loadOp = SceneManager.LoadSceneAsync("TitleScreen");
+            AsyncOperation loadOp = SceneManager.LoadSceneAsync(nextSceneName);
 
             // Wait until the scene is fully loaded
             while (!loadOp.isDone)

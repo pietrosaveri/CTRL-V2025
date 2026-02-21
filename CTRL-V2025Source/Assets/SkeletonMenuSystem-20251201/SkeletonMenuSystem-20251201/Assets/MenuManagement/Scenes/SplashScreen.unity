@@ -491,6 +491,10 @@ PrefabInstance:
       propertyPath: _subtitleText
       value: 
       objectReference: {fileID: 1779953590}
+    - target: {fileID: 948750255, guid: 50255815c61f84321990f2e24fe696f5, type: 3}
+      propertyPath: nextSceneName
+      value: SplashScreen 1
+      objectReference: {fileID: 0}
     - target: {fileID: 948750256, guid: 50255815c61f84321990f2e24fe696f5, type: 3}
       propertyPath: graphicsToFade.Array.size
       value: 3
