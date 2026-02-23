@@ -194,6 +194,7 @@ Levels will be themed after different hardware and software components:
 ## Media list
 
 - 2D Controller: https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller
+- Sound effects: https://nox-sound-design.itch.io/essentials-series-sfx-nox-sound
 - **Sprites**
   - Main character
   - Enemies
@@ -202,12 +203,12 @@ Levels will be themed after different hardware and software components:
   - Foreground
   - Background
 - **Sounds**
-  - Menu?
+  - Menu
   - Main soundtrack
   - Actions SFX
     - Paste
     - Cut
-    - Jump?
+    - Jump
     - Death
 
 ## Technical specification
@@ -414,90 +415,15 @@ It features all key mechanics, most environmental elements such as enemies and i
 
 The team split into small groups to implement all the features for this deadline:
 
-- Graphics design (
-  <a href="https://github.com/Giolti2" target="_blank">
-  <img src="https://github.com/Giolti2.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">Giolti2</span>
-  </a>
-  )
-- Character design (
-  <a href="https://github.com/DeltaCharts" target="_blank">
-  <img src="https://github.com/DeltaCharts.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">DeltaCharts</span>
-  </a>
-  ,
-  <a href="https://github.com/Giolti2" target="_blank">
-  <img src="https://github.com/Giolti2.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">Giolti2</span>
-  </a>
-  )
-- Level design (
-  <a href="https://github.com/pietrosaveri" target="_blank">
-  <img src="https://github.com/pietrosaveri.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">pietrosaveri</span>
-  </a>
-  ,
-  <a href="https://github.com/SimoPolimi" target="_blank">
-  <img src="https://github.com/SimoPolimi.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">SimoPolimi</span>
-  </a>
-  )
-
-- Levels Implementation (  <a href="https://github.com/pietrosaveri" target="_blank">
-  <img src="https://github.com/pietrosaveri.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">pietrosaveri</span>
-  </a>)
-
-
-- Player abilities (
-  <a href="https://github.com/SimoPolimi" target="_blank">
-  <img src="https://github.com/SimoPolimi.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">SimoPolimi</span>
-  </a>
-  ,
-  <a href="https://github.com/summacristian" target="_blank">
-  <img src="https://github.com/summacristian.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">SummaCristian</span>
-  </a>
-  ,
-  <a href="https://github.com/DeltaCharts" target="_blank">
-  <img src="https://github.com/DeltaCharts.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">DeltaCharts</span>
-  </a>
-  ,
-  <a href="https://github.com/pietrosaveri" target="_blank">
-  <img src="https://github.com/pietrosaveri.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">pietrosaveri</span>
-  </a>
-  )
-- Enemies (
-  <a href="https://github.com/SimoPolimi" target="_blank">
-  <img src="https://github.com/SimoPolimi.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">SimoPolimi</span>
-  </a>
-  )
-- Environment objects (
-  <a href="https://github.com/DeltaCharts" target="_blank">
-  <img src="https://github.com/DeltaCharts.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">DeltaCharts</span>
-  </a>
-  ,
-  <a href="https://github.com/pietrosaveri" target="_blank">
-  <img src="https://github.com/pietrosaveri.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">pietrosaveri</span>
-  </a>
-  )
-- HUD and menus (
-  <a href="https://github.com/summacristian" target="_blank">
-  <img src="https://github.com/summacristian.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">SummaCristian</span>
-  </a>)
-- Keyboard input handling and customization (
-  <a href="https://github.com/summacristian" target="_blank">
-  <img src="https://github.com/summacristian.png?size=40" width="20" style="border-radius:50px; vertical-align:middle;" />
-  <span style="vertical-align:middle;">SummaCristian</span>
-  </a>
-  )
+- Graphics design (Elisa De Benedettis)
+- Character design (Marco Caramazza, Elisa De Benedettis)
+- Level design (Pietro Saveri, Simone Rodari)
+- Levels Implementation (Pietro Saveri)
+- Player abilities (Simone Rodari, Cristian Summa, Marco Caramazza, Pietro Saveri)
+- Enemies (Simone Rodari)
+- Environment objects (Marco Caramazza, Pietro Saveri)
+- HUD and menus (Cristian Summa)
+- Keyboard input handling and customization (Cristian Summa)
 
 All features have been implemented mostly completely. A few little bugs were known at the time of submission, with others coming out during online playtesting.
 
