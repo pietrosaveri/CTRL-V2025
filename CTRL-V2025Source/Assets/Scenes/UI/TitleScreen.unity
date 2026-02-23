@@ -175,9 +175,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0.078095235
+    y: 0
     width: 1
-    height: 0.8421428
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -891,9 +891,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3eb637e96dbea0bc7b6b2efeb710f673, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fadeDuration: 1
-  playOnStart: 1
-  panelImage: {fileID: 0}
 --- !u!1 &971729113
 GameObject:
   m_ObjectHideFlags: 0
