@@ -260,12 +260,15 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 
 - First implementation of CTRL+C/CTRL+V (Simone Rodari, Cristian Summa)
 - First implementation of CTRL+Z (Marco Caramazza)
+- Drafted some ideas for main character design (Elisa De Benedettis)
 
 ### November 11th
 
 - Added object highlighted by the player (Simone Rodari, Cristian Summa)
 - Implemented CTRL+X ability and integrated it with clipboard interactions (Pietro Saveri)
 - Integrated CTRL+Z with new clipboard system (Marco Caramazza)
+- Sourced some tileset assets to be used/edited (Elisa De Benedettis)
+- Designed game title logo (Elisa De Benedettis)
 
 ### November 18th
 
@@ -274,13 +277,15 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - First implementation of Fans (Marco Caramazza)
 - First implementation of Ropes (Marco Caramazza)
 - First implementation of Falling Platforms (Marco Caramazza)
+- First character sprite + basic idle animation (Elisa De Benedettis)
+- Added first tileset and implemented tilemap level (Elisa De Benedettis)
 
 ### November 25th
 
 - Added enemy movement (Simone Rodari)
 - Added virus enemy (Simone Rodari)
 - Added bug enemy (Simone Rodari, Cristian Summa)
-- Added turret enemy (Simone Rodari)
+- Added turret enemy and sprite (Simone Rodari, Elisa De Benedettis)
 - Updated how to define if objects are copyable (ClipboardCapabilities) (Simone Rodari, Cristian Summa)
 - Added NoPasteZone (Simone Rodari, Cristian Summa)
 - Solved single frame collision (Tarodev controller) (Simone Rodari)
@@ -291,6 +296,7 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added first Firewall hazard implementation and related prefab setup (Pietro Saveri)
 - General fixes of bugs with ropes (Marco Caramazza)
 - Reworked RAM, blocks disappear over time (Marco Caramazza)
+- Implemented camera parallax and background tileset (Elisa De Benedettis)
 
 ### December 2nd
 
@@ -302,6 +308,7 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added Pause Menu feature and UI (Cristian Summa)
 - Added Settings UI (Cristian Summa)
 - Added TitleScreen and Level Selector UI (Cristian Summa)
+- Added title art and UI elements (Elisa De Benedettis)
 - Added Google Form scene for prototype feedback (Cristian Summa)
 - Added level and menu musics (Cristian Summa)
 - Implemented Trojan enemy (initial behavior, prefab integration, and first fixes) (Pietro Saveri)
@@ -310,6 +317,9 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added noise to fan movements (Marco Caramazza)
 - Finalized design of player character (Marco Caramazza)
 - Finalized Idle and Walking animation of player character (Marco Caramazza)
+- Added sprites for environment (capacitors, fans, falling platforms) (Elisa De Benedettis)
+- Added sprites for enemies (trojans, viruses, bugs) (Elisa De Benedettis)
+- Added particle systems (firewall, checkpoints, clipboard clear zones) (Elisa De Benedettis)
 
 ### December 7th
 - Released the alpha version for playtest. See more below: [Alpha release](#alpha-submission-deadline-december-7th)
@@ -324,6 +334,8 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Proposed some HUD concept arts (Cristian Summa)
 - Decided which design to use for the HUD (all)
 - Continued implementation and iteration of the 3 prototype levels (layout, hazards, traversal pacing) (Pietro Saveri)
+- Implemented character animations (Elisa De Benedettis)
+- 
 
 ### December 16th
 
@@ -344,11 +356,12 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added Signs (Cristian Summa)
 - Created and integrated checkpoint objects across levels (Pietro Saveri)
 - Finalized prototype level updates and prepared transition to demo-level production (Pietro Saveri)
+- Added final tiles for second level (Elisa De Benedettis)
 
 ### January 3rd
 
 - Added glitchEffect (shader) (Simone Rodari)
-- Added arrow for purificationPoint (Simone Rodari)
+- Added arrow and sprites for purificationPoint (Simone Rodari, Elisa De Benedettis)
 - Added RGB effect to tiles (shader) (Simone Rodari)
 - Added new input handling to Cables and Fans (Cristian Summa)
 - Refactored Tarodev to support new keybinding settings (Cristian Summa)
@@ -359,6 +372,7 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Redesigned UI: including ram bar, shortcut keys, clipboard, and other visual elements (Marco Caramazza)
 - Added first Cable design (Marco Caramazza)
 - Designed and implemented of visuals for the arm scanner in all cardinal rotations (Marco Caramazza)
+- Completed tilesets implementation (Elisa De Benedettis)
 
 ### January 8th
 
@@ -380,13 +394,23 @@ We don't expect it to be graphically demanding, so hardware requirements should 
 - Added Clipboard and Ram tutorial to first level (Marco Caramazza)
 - Fixed issue with checkpoint respawns (Marco Caramazza)
 - Added spawner for capacitor at the end of the 4th level (Marco Caramazza)
+- Added sprites and animations to laser emitters and beams (Elisa De Benedettis)
+- Added sprites and animations to dead pixels, guiding arrows and healing spots (Elisa De Benedettis)
+- Designed backgrounds for all levels (Elisa De Benedettis)
 
 ### January 11th
 - Released the beta version for playtest. See more below: [Beta release](#beta-submission-deadline-january-11th)
 - Finalized implementation and polish of the 4 demo levels before beta release (Pietro Saveri)
 - Created all cutscene images (Pietro Saveri)
 - Created all level preview images (Pietro Saveri)
-- Prepared itch.io page text/content (Pietro Saveri)
+- Prepared itch.io page text/content (Pietro Saveri, Elisa De Benedettis)
+- Replaced trojans and falling platforms with final versions over the 4 levels (Elisa De Benedettis)
+- Replaced checkpoints and clipboard clear zones with final versions over the 4 levels (Elisa De Benedettis)
+- Replaced turret and bullets sprites with final versions (Elisa De Benedettis)
+- Added electricty tile and replaced spike objects (Elisa De Benedettis)
+- Added final boss sprite and animations (Elisa De Benedettis)
+- Added end level doors (Elisa De Benedettis)
+- Added scene pre-loading to cutscenes (Elisa De Benedettis)
 
 ## Deadlines
 

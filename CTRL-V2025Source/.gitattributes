@@ -28,7 +28,7 @@
 *.mp3 binary
 *.ogg binary
 *.mp4 binary
-*.mov binary
+*.mov filter=lfs diff=lfs merge=lfs -text
 *.fbx binary
 *.obj binary
 *.blend binary
