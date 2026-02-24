@@ -22,7 +22,7 @@ The shortcuts are your keys to victory: use them wisely to manipulate your surro
 
 CTRL-V is a 2D platformer.
 
-The main movement mechanic is _jumping_. Players press the space bar to jump and move across platforms. No other movement mechanics are currently planned, as the game focuses on environment-altering mechanics.
+The main movement mechanic is _jumping_. Players press the space bar to jump and move across platforms. No other movement mechanics are present, as the game focuses on environment-altering mechanics.
 
 However, certain environmental interactions may affect movement (e.g., a fan could push the player into the air or allow them to float).
 
@@ -34,21 +34,16 @@ The core mechanics revolve around the **CTRL** key.
   - Copies the closest highlighted object in the direction the player is looking.
   - It can copy environmental items or various other objects.
   - The player cannot copy an item that has already been pasted.
-  - This action has no cooldown.
-  - It can be used on enemies.
-  - It cannot copy items that are not “reachable”
+  - It cannot copy items that are not “reachable”.
 - **CTRL-V (Paste):**
   - Pastes the item currently in the clipboard.
-  - It can only paste inside defined areas, such as on platforms or the ground.
+  - It can't paste in some zones.
 - **CTRL-X (Cut):**
   - Cuts and copies an object.
-  - This mechanic has a cooldown.
   - It can be used on environmental objects.
-  - Can be used on the enemies which are highlighted.
 - **CTRL-Z (Undo):**
   - Undoes last event
   - Player events: paste, cut
-  - Enemy events: shot projectiles
   - Environment events: fallen objects
 
 ---
@@ -62,6 +57,7 @@ While the **CTRL** key is pressed, items are automatically selected from those i
 For example, if the player has all abilities, they will see an item with a red* aura, indicating it can be copied or cut by pressing **C** or **X**. They will also see a blue* preview of the clipboard object in its paste position if they press **V**. Simultaneously, another object may have a yellow\* aura, indicating its status will revert to a previous state if the player presses **Z**.
 
 Note: Since controller support is still under consideration, an alternative implementation could use a back trigger (e.g., RT or R2) with the four **ABXY** buttons (or PlayStation equivalent) as the second keys. However, this would require remapping the _jump_ action.
+Note: For improved usability, the default **CTRL** key is set to **Shift** for the web version and can be set to **toggle**.
 
 (\*): Colors have not been decided yet.
 
@@ -76,25 +72,20 @@ Some restrictions are needed in order to avoid the player becoming so powerful t
   - Every time a new object is copied, the previous one is overwritten and therefore lost.
   - Pasting an object does not free the clipboard: objects can be reused.
   - Cutting an object will also result in a copy, just like the real _cut_ action in any OS.
-  - Enemies can also be copied/cut.
-    In most situations copying an enemy doesn’t have any benefit for the player.
-    Cutting an enemy removes it from the environment but overwrites the clipboard’s current content, introducing a strategic trade-off.
   - While this is not a puzzle game, level design will prompt the player to plan in advance what to copy/cut in order to progress in the level, and it will also allow multiple solutions to the same problems.
 - **RAM:**
   - A resource mechanic visualized as a loading bar.
   - Every time the player pastes an item, the bar increases.
   - The bar slowly goes down over time.
-  - If the RAM bar is full, the player (only) freezes for less than 1s, everything else continues at normal speed.
+  - If the RAM bar is full, the player (only) freezes for less than 1s and an overload alert shows up. Everything else continues at normal speed.
     This is a little “punishment” for players that may abuse of their abilities, introducing an extra challenge in the way the game works.
-  - While the “freeze” will not be too long (timing will need to be decided during play-test), it will be something that leaves the player briefly exposed to dangers.
+  - While the “freeze” will not be too long, it will be something that leaves the player briefly exposed to dangers.
   - Players should avoid reaching this punishment state, which means they should not overuse their abilities and plan when and how to use them, or wait for the RAM bar to go down before continuing using their abilities.
 
 ### Environment
 
-Possible Items (more to be defined):
-
 - **Fan:** an environment object that can push the player up in the air.
-  - Can be static (fixed to the environment, can’t be moved, copied or cut) or dynamic.
+  - It is static (fixed to the environment, can’t be moved, copied or cut)ynamic.
   - Could be turned on with some environment mechanic (a button, a switch, or something else).
 - **Cable:**
   - An object that can be used to climb or swing between platforms.
@@ -103,6 +94,27 @@ Possible Items (more to be defined):
   - Once the player approaches it, it starts emitting sparks, meaning the countdown has started. After some seconds, it explodes.
   - The player can copy or cut it, saving it into the clipboard. While in there, the object is “frozen in time”.
   - Once it’s pasted, it continues the countdown from whatever point it was when it was copied, eventually exploding.
+- **Firewall:**
+ - It moves from left to right.
+ - It will kill the player at contact.
+ - When the player respawns, it will restart near the player.
+- **Electricity:**
+  - It is static.
+  - It kills the player at contact.
+- **Laser:**
+  - Intermittent laser fired from emitters.
+  - Can be blocked pasting objects.
+  - It kills the player at contact.
+- **Falling platform:**
+  - Platform that falls soon after the player touches it.
+  - Can be restored using CTRL+Z.
+  - Cannot be copied.
+- **Checkpoint:**
+  - A flag that, when reached, set the player respawn point.
+- **ResetClipboard wall:**
+  - A zone that empties the player's clipboard when traversed.
+- **NoPaste Zone:**
+  - Area in which the player cannot paste objects.
 
 ### Enemies
 
@@ -110,26 +122,25 @@ Possible Items (more to be defined):
   - An insect-like enemy.
   - When it attaches to the player, the player becomes unable to use their abilities.
   - Once it detects the player nearby, it moves toward them.
-  - To regain their abilities, the player must rapidly press a sequence of keys (or a single key) to shake the bug off.
+  - To regain their abilities, the player must rapidly press the fix button "F" to shake the bug off.
   - The player cannot use its abilites until it correctly shakes the bug off.
 - _List:_
   - A long-distance enemy.
-  - Shoots projectiles shaped like `0` and `1`.
+  - Shoots projectiles shaped like `1`.
   - Projectiles kill the player instantly on contact.
-
+  - It can destroy pasted and copyable objects.
 - _Trojan:_
   - A hostile entity that disguises itself as a copyable object.
-  - If a player copies a Trojan, the following occurs:
-    1. The Trojan is copied normally, but when the player pastes it, the Trojan reveals its true form.
-    2. Once pasted, a countdown begins. When the timer reaches zero, the Trojan explodes. Any player within its blast radius is instantly killed.
+  - The Trojan can be copied normally, but once pasted, a countdown begins. When the timer reaches zero, the Trojan explodes. Any player within its blast radius is instantly killed.
   - Although a Trojan imitates other copyable platforms or objects, it always has subtle visual differences. Attentive players can spot these clues and avoid the trap.
 - _Virus :_
   - An enemy that kills the player on contact.
+  - Once it detects the player nearby, it moves toward them.
 - DeadPixel:
   - A flying enemy that disrupts the player’s visibility. If it touches the player, the screen glitches, making navigation more difficult. To recover, the player must reach a designated “fix” point.
-
 - BOSS:
   - The evil digital assistant.
+  - The player will be able to defeat it using the capacitors.
 
 ### No Player Health
 
@@ -139,19 +150,17 @@ On death, a BSOD-like screen is shown as the “Game Over” screen.
 
 ### Levels
 
-- The player unlocks new abilities as they progress through the levels.
+- The player unlocks new abilities as they progress through the levels and new enemies appear.
 - Level concepts include:
   - **LV.1:** Tutorial / BIOS/BOOT - learn movement, CTRL-C, CTRL-V
   - **LV.2:** file explorer/speedrun - learn CTRL-X
   - **LV.3:** GPU-themed - Learn CTRL-Z
-  - **LV.4:** A level possibly featuring all the mechanics together.
-  - **BOSS LEVEL:** Marks the end of the game.
-    Will only be implemented if the team has enough time.
-    The four levels alone should provide 20 minutes of gameplay, as required.
+  - **LV.4:** A level featuring all the mechanics together. The player will encounter the final boss at the end of the level.
+    The four levels should provide 20 minutes of gameplay, as required.
 
 ## Characters
 
-The player controls an avatar, currently envisioned as an antivirus program
+The player controls an avatar, currently envisioned as an antivirus program.
 
 ## Story
 
@@ -160,19 +169,16 @@ The player controls an avatar, currently envisioned as an antivirus program
 The player’s computer gets infected by a malware disguised as a digital assistant / AI that starts corrupting and stealing its data.
 To avoid losing all his data, the player downloads an antivirus program. We play as the antivirus’s avatar, moving through the player’s computer and saving it bit by bit from the malware’s corruption.
 
-### Potential cutscenes
+### Cutscenes
 
 **Beginning of the game:**
-Scene in live action where defective machine is being shown being corrupted (possibly with a narrator talking about the events that have unfolded before this moment).
-
 The user has installed a malevolent digital assistant onto their computer. The digital assistant has begun deleting files and wrecking havoc across the entire platform, and to save their computer the user decides to install an anti-virus named CTRL-V (Control Virus)
 
-The game unfolds as this new application tries to navigate through the system’s corruption, solving it area by area until it can rid the system of the malware.
+**Level transitions**
+The anti-virus goes from one part of the machine to the next one.
 
 **Ending of the game:**
-We defeat the digital assistant and the system restarts. As the restart is happening we switch to live action where we see the system starting back up and the normal windows desktop showing.
-
-Possible narrator for the live action sequences of the game.
+The evil digital assistant is defeated and the system is cleaned.
 
 ## World
 
@@ -188,13 +194,13 @@ Levels will be themed after different hardware and software components:
   - Player learns the **CTRL Z** mechanic
 - **System Core**:
   - Level where the player has unlocked all the shortcuts.
-- **Desktop**:
-  - If implemented, ends with a boss fight against the Digital Assistant.
 
 ## Media list
 
 - 2D Controller: https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller
 - Sound effects: https://nox-sound-design.itch.io/essentials-series-sfx-nox-sound
+                 https://opengameart.org/content/12-player-movement-sfx
+- Controller icons: https://kenney.nl/assets/input-prompts
 - **Sprites**
   - Main character
   - Enemies
@@ -206,17 +212,19 @@ Levels will be themed after different hardware and software components:
   - Menu
   - Main soundtrack
   - Actions SFX
+    - Copy
     - Paste
     - Cut
+    - Undo
     - Jump
     - Death
+    - Walk
+    - Land
+    - Fix bug
 
 ## Technical specification
 
-No specific requirements have been decided yet.
-The game will be a 2D platformer with an art style that is still being decided.
-
-We don't expect it to be graphically demanding, so hardware requirements should be minimal.
+The game will be a 2D platformer with a pixel art style.
 
 ## Team
 
