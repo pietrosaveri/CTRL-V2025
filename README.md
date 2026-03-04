@@ -35,7 +35,7 @@ The shortcuts are your keys to victory: use them wisely to manipulate your surro
 |--------|------|-----------------|
 | <img src="https://github.com/PietroSaveri.png" width="50"/> | [Pietro Saveri](https://github.com/PietroSaveri) | CEO, github conflicter professionist - <b>Developer</b> |
 | <img src="https://github.com/Giolti.png" width="50"/> | [Giolti (Elisa De Benedettis)](https://github.com/Giolti) | Pixelated Artist, Demon of ADHD - <b>Designer</b> |
-| <img src="https://github.com/DeltaCharts.png" width="50"/> | [Delta (Marco Caramazza)](https://github.com/DeltaMarco) | Animated Machine, Professional Undo-er - <b>Developer/Co-Designer</b> |
-| <img src="https://github.com/SimoPolimi.png" width="50"/> | [Blinky (Simone Rodari)](https://github.com/BlinkySimone) | CTO, Keeper of the Code - <b>Developer</b> |
-| <img src="https://github.com/SummaCristian.png" width="50"/> | [Cristian Summa](https://github.com/CrisSumma) | Professional Unity Hater - <b>Developer</b> |
+| <img src="https://github.com/DeltaCharts.png" width="50"/> | [Delta (Marco Caramazza)](https://github.com/DeltaCharts) | Animated Machine, Professional Undo-er - <b>Developer/Co-Designer</b> |
+| <img src="https://github.com/SimoPolimi.png" width="50"/> | [Blinky (Simone Rodari)](https://github.com/SimoPolimi) | CTO, Keeper of the Code - <b>Developer</b> |
+| <img src="https://github.com/SummaCristian.png" width="50"/> | [Cristian Summa](https://github.com/SummaCristian) | Professional Unity Hater - <b>Developer</b> |
 | <img src="https://i1.sndcdn.com/avatars-x9NqqAANzNW7mxnJ-uPJhFA-t200x200.jpg" width="50"/> | [Giovanni Dasti](https://soundcloud.com/giovanni-dasti) | Windows' sounds remixer - <b>Music Composer</b> |
