@@ -33,15 +33,18 @@ The main mechanic are the ability to copy, cut, paste and undo objects, allowing
 
 The shortcuts are your keys to victory: use them wisely to manipulate your surroundings, overcome threats, and restore stability to the system.
 
-<div style="display:flex; align-items: start; justify-content: space-between">
-  In CTRL-V you play as the avatar of an antivirus software, exploring the user's infected PC trying to find a way to defeat the evil Virus that's corrupting everything inside it.
-  <img height="150" src="./Images/Assets/playerSprite.png">
+<div align="center">
+  <img src="./Images/Assets/playerSprite.png" height="150"/>
 </div>
 
-<img src="./Images/Assets/CTRLCPress000.png" width="50"/>
-<img src="./Images/Assets/CTRLVPress000.png" width="50"/>
-<img src="./Images/Assets/CTRLXPress000.png" width="50"/>
-<img src="./Images/Assets/CTRLZPress000.png" width="50"/>
+In CTRL-V you play as the avatar of an antivirus software, exploring the user's infected PC trying to find a way to defeat the evil Virus that's corrupting everything inside it.
+
+<div align="center">
+  <img src="./Images/Assets/CTRLZPress000.png" width="50"/>
+  <img src="./Images/Assets/CTRLXPress000.png" width="50"/>
+  <img src="./Images/Assets/CTRLCPress000.png" width="50"/>
+  <img src="./Images/Assets/CTRLVPress000.png" width="50"/>
+</div>
 
 <p>
   To help you through this journey you have access to the four most powerful abilities inside a PC: <b>COPY</b>, 
